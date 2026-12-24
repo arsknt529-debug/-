@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 xcount-fitness/data/*.sqlite3
 xcount-fitness/.venv/
+hiroba/data/
+hiroba/preview/
+# お客様の顔が写る写真のため、公開リポジトリには入れない
+hiroba/public/photos/

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8COUNT ひろば</title>
+<meta name="claude:search" content="8COUNT ひろばは、静岡県東部の健康と暮らしのコミュニティサイトです。今日の調子をワンタップで伝え、話題の部屋で投稿・共感・返信をし、地域の集まりやジム体験に申し込みます。ジムの写真と紫・コーラル・緑の配色が特徴の掲示板、ランディングページです。">
+<meta name="description" content="静岡県東部で、健康と暮らしを語り合うエイトカウントのコミュニティ。読むだけでも、ワンタップでも参加できます。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="live">
+<header class="top">
+  <a class="logo" href="#top"><b>8</b>8COUNT ひろば</a>
+  <nav aria-label="メイン">
+    <a href="#rooms">話題の部屋</a><a href="#voices">みんなの声</a><a href="#meet">集まり</a><a href="#gym">ジム</a>
+  </nav>
+  <button id="calm" class="plain" aria-pressed="false">文字を大きく</button>
+  <button class="btn" data-post>投稿する</button>
+</header>
+<p id="preview" hidden>プレビュー表示です。投稿や申し込みは試せますが、送信も保存もされません。</p>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <p>静岡県東部の健康コミュニティ</p>
+    <h1>健やかな毎日を、<br>いっしょに。</h1>
+    <p class="lead">運動が得意でなくても、話すのが苦手でも大丈夫。読むだけ、押すだけから、あなたのペースで参加できます。</p>
+    <div class="acts"><a class="btn lime" href="#today">ワンタップで参加する</a><a class="btn line" href="#trial">ジムを体験する</a></div>
+  </div>
+  <img src="photos/smile.jpg" alt="トレーニング器具を頭上に持ち上げて笑う参加者とトレーナー">
+</section>
+
+<section class="today" id="today">
+  <div><h2>今日のからだ、どんな感じ？</h2><p id="moodmsg" role="status">近いものをひとつ押すだけ。名前も文章もいりません。</p></div>
+  <div id="moods"></div>
+</section>
+
+<section class="band" id="rooms">
+  <h2>話題の部屋</h2>
+  <p>気になる部屋をのぞいてみてください。</p>
+  <div id="roomlist"></div>
+</section>
+
+<section class="band feed" id="voices">
+  <div>
+    <h2 id="feedtitle">みんなの声</h2>
+    <div class="chips" id="chips"></div>
+    <button class="ask" data-post>最近の小さな変化を、ひとこと話してみませんか？</button>
+    <p id="err" role="alert"></p>
+    <div id="posts"></div>
+  </div>
+  <aside id="meet">
+    <h2>地域の集まり</h2>
+    <p>企画中です。行ってみたい数が、開催を決める参考になります。</p>
+    <div id="events"></div>
+  </aside>
+</section>
+
+<section class="gym" id="gym">
+  <div class="gymhead">
+    <div><h2>画面の外でも、会えます。</h2><p>ひろばを運営する8COUNTは、静岡県東部のパーソナルジム「Xcount Fitness」も営んでいます。ここにあるのは、いつものジムの風景です。</p></div>
+    <div class="arrows"><button id="prev" aria-label="前の写真">←</button><button id="next" aria-label="次の写真">→</button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="ジムの写真">
+    <figure><img src="photos/together.jpg" alt="トレーナーと並んで笑顔でケーブルを引く様子" loading="lazy"><figcaption>となりで一緒に、一回ずつ。</figcaption></figure>
+    <figure><img src="photos/group.jpg" alt="マットの上で数人がお尻を持ち上げる運動をする様子" loading="lazy"><figcaption>マットの上で、ゆっくり体幹を。</figcaption></figure>
+    <figure><img src="photos/talk.jpg" alt="ボールを膝にはさんで座り、トレーナーの説明を聞く様子" loading="lazy"><figcaption>座ったままできる運動もあります。</figcaption></figure>
+    <figure><img src="photos/coach.jpg" alt="トレーナーが手の位置を教えている様子" loading="lazy"><figcaption>フォームは、その場で確認。</figcaption></figure>
+    <figure><img src="photos/care.jpg" alt="ベッドの上で脚のケアを受ける様子" loading="lazy"><figcaption>からだのケアも、ていねいに。</figcaption></figure>
+  </div>
+</section>
+
+<section class="coach">
+  <img src="photos/trainer.jpg" alt="Xcountのネオンサインの前で腕を組むトレーナー" loading="lazy">
+  <blockquote>
+    <p>身体を動かせること。<br>行きたい場所へ行けること。<br>大切な人と、同じ時間を楽しめること。</p>
+    <footer>伏見店トレーナーのごあいさつより</footer>
+  </blockquote>
+</section>
+
+<section class="trial" id="trial">
+  <div>
+    <h2>まずは、見に来るだけでも。</h2>
+    <p>体験や見学のご希望をお送りください。担当者から折り返しご連絡し、日時を決めます。</p>
+    <ol><li><b>送る</b>このフォームから希望を送信</li><li><b>話す</b>担当者と日時や不安な点を相談</li><li><b>来る</b>動きやすい服装でお店へ</li></ol>
+    <details><summary>運動が苦手でも大丈夫ですか？</summary><p>はい。今の体力や気になることをうかがってから、内容を決めます。</p></details>
+    <details><summary>大きな音や初めての場所が苦手です</summary><p>「伝えておきたいこと」に書いてください。ご来店の前に、対応できることをご相談します。</p></details>
+    <details><summary>治療中・通院中でも参加できますか？</summary><p>先に主治医へご相談ください。ジムやひろばは、医療や療育に代わるものではありません。</p></details>
+  </div>
+  <form id="trialform">
+    <label for="t-who">どなたの体験ですか</label>
+    <select id="t-who" name="who"><option>自分</option><option>子ども</option><option>親・家族</option><option>まだ決めていない</option></select>
+    <label for="t-store">ご希望の店舗</label>
+    <select id="t-store" name="store"><option>相談して決める</option><option>久米田店</option><option>伏見店</option><option>玉川店</option></select>
+    <label for="t-name">お名前（ニックネーム可）</label>
+    <input id="t-name" name="name" required maxlength="40" autocomplete="name">
+    <label for="t-contact">電話番号またはメールアドレス</label>
+    <input id="t-contact" name="contact" required maxlength="120">
+    <label for="t-note">伝えておきたいこと（任意）</label>
+    <textarea id="t-note" name="note" maxlength="500" placeholder="ご都合のよい曜日や、不安なことなど"></textarea>
+    <label class="check" for="t-ok"><input type="checkbox" id="t-ok" required>体験のご連絡に使うことに同意します</label>
+    <button class="btn">体験・見学を申し込む</button>
+    <p id="trialmsg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div><b>8COUNT ひろば</b><p>運営　株式会社8count（静岡県駿東郡清水町）</p></div>
+  <div><b>ひろばの約束</b><p>ちがいを否定しない。診断や病名をたずねない。本名・連絡先・詳しい病歴は書かない。困った投稿は「報告」から知らせてください。</p></div>
+  <button id="mine" class="plain">自分の投稿を見る</button>
+</footer>
+
+<div class="dock"><button class="btn" data-post>投稿する</button><a class="btn lime" href="#trial">ジムを体験</a></div>
+
+<dialog id="dlg" aria-labelledby="dlgtitle"><button class="x" id="close" aria-label="閉じる">×</button><div id="dlgbody"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

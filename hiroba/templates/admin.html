@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>ひろば管理</title>
+<style>body{font:16px/1.6 sans-serif;margin:24px;max-width:1000px}div.i{border-top:1px solid #ccc;padding:12px 0;overflow-wrap:anywhere;white-space:pre-line}.off{opacity:.5}button{min-height:40px}</style>
+<h1>ひろば管理</h1>
+<h2>体験・見学の申し込み</h2>
+{% for t in trials %}<div class="i {{ 'off' if t.done }}"><b>{{ t.name }}</b>　{{ t.contact }}　{{ t.store }}　対象：{{ t.who }}　{{ t.stamp }}
+{{ t.note }}
+<button data-a="done" data-id="{{ t.id }}">{{ '未対応に戻す' if t.done else '対応済みにする' }}</button></div>{% else %}<p>まだありません。</p>{% endfor %}
+<h2>集まりの参加希望</h2><p>朝さんぽ {{ joins.get('e1',0) }}　親子ストレッチ {{ joins.get('e2',0) }}　カフェ会 {{ joins.get('e3',0) }}</p>
+<h2>投稿と返信</h2>
+{% for p in posts %}<div class="i {{ 'off' if p.hidden }}"><b>{{ p.name }}</b>　{{ p.stamp }}　報告 {{ p.reports }}件{{ '　非表示中' if p.hidden }}
+{{ p.body }}
+<button data-a="hide" data-id="{{ p.id }}">{{ '表示に戻す' if p.hidden else '非表示にする' }}</button></div>{% else %}<p>まだありません。</p>{% endfor %}
+<script>document.onclick=async e=>{const d=e.target.dataset;if(!d.a)return;const r=await fetch('/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:d.a,id:d.id})});r.ok?location.reload():alert('保存できませんでした')}</script></html>
