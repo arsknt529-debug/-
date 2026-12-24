@@ -10,6 +10,8 @@ from app import JST, create_app
 class HirobaTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
+        os.environ["HIROBA_PHOTOS"] = os.path.join(self.tmp.name, "photos")
+        os.environ["HIROBA_IP_HEADER"] = "CF-Connecting-IP"
         self.app = create_app(os.path.join(self.tmp.name, "t.sqlite3"))
         self.a, self.b = self.visitor(), self.visitor()
 
@@ -61,6 +63,25 @@ class HirobaTest(unittest.TestCase):
     def test_rate_limit(self):
         codes = [self.post(self.a, kind="post", name="a", body="x", topic=1) for _ in range(9)]
         self.assertEqual(codes, [200] * 8 + [429])
+
+        other = {"CF-Connecting-IP": "203.0.113.9"}
+        self.assertEqual(self.a.post("/api", headers=other, json={"kind": "post", "name": "a", "body": "x", "topic": 1}).status_code, 200)
+        self.assertEqual(self.a.post("/api", headers={"X-Forwarded-For": "9.9.9.9"}, json={"kind": "post", "name": "a", "body": "x", "topic": 1}).status_code, 429)
+
+    def test_photos(self):
+        os.environ["HIROBA_ADMIN_PASSWORD"] = "pw"
+        h = {"Authorization": "Basic " + base64.b64encode(b"x:pw").decode()}
+        jpg = b"\xff\xd8\xff" + b"0" * 200_000
+        put = lambda n, d, **k: self.a.put(f"/admin/photos/{n}", data=d, **k).status_code
+        self.assertEqual(put("smile", jpg), 401)
+        self.assertEqual(self.a.get("/photos/smile.jpg").status_code, 404)
+        self.assertEqual(put("smile", b"<html>", headers=h), 400)
+        self.assertEqual(put("other", jpg, headers=h), 400)
+        self.assertEqual(put("smile", jpg + b"0" * 3_200_000, headers=h), 413)
+        self.assertEqual(put("smile", jpg, headers=h), 200)
+        with self.a.get("/photos/smile.jpg") as res:
+            self.assertEqual(res.data, jpg)
+        self.assertEqual(self.a.get("/healthz").text, "ok")
 
     def test_trial_and_admin(self):
         d = {"who": "自分", "store": "伏見店", "name": "<b>山</b>", "contact": "a@example.com", "note": ""}

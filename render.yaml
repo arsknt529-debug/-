@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: eightcount-hiroba
+    runtime: python
+    plan: starter
+    region: singapore
+    branch: claude/determined-turing-3ojou8
+    autoDeployTrigger: "off"
+    rootDir: hiroba
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "app:create_app()" --workers 1 --threads 8 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    disk:
+      name: hiroba-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: HIROBA_DB
+        value: /var/data/hiroba.sqlite3
+      - key: HIROBA_PHOTOS
+        value: /var/data/photos
+      - key: HIROBA_IP_HEADER
+        value: CF-Connecting-IP
+      - key: HIROBA_ADMIN_PASSWORD
+        generateValue: true

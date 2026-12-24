@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from flask import Flask, Response, g, jsonify, render_template, request
+from flask import Flask, Response, g, jsonify, render_template, request, send_from_directory
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 ROOT = Path(__file__).parent
@@ -17,6 +17,8 @@ JST = timezone(timedelta(hours=9))
 TOPICS = range(1, 6)
 SAMPLES = {f"s{i}" for i in range(1, 6)}
 EVENTS = {"e1", "e2", "e3"}
+PHOTOS = ("smile", "group", "talk", "together", "coach", "care", "trainer",
+          "r-roller", "r-ball", "r-balls", "r-shelf", "r-plant")
 HIDE_AT = 3  # 別々の参加者からこの件数の報告で自動非表示
 
 SCHEMA = """
@@ -34,11 +36,15 @@ CREATE TABLE IF NOT EXISTS trials(
 
 def create_app(db_path=None):
     app = Flask(__name__, static_folder="public", static_url_path="")
-    if os.environ.get("HIROBA_PROXY") == "1":  # 前段プロキシが1台あるときだけ有効にする
-        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+    # 前段プロキシが必ず上書きするヘッダー名だけを指定する(例: CF-Connecting-IP)
+    ip_header = os.environ.get("HIROBA_IP_HEADER", "")
+    if ip_header:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=1, x_host=0)
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
     db_path = Path(db_path or os.environ.get("HIROBA_DB", ROOT / "data" / "hiroba.sqlite3"))
     db_path.parent.mkdir(parents=True, exist_ok=True)
+    photo_dir = Path(os.environ.get("HIROBA_PHOTOS", ROOT / "public" / "photos")).resolve()
+    photo_dir.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(db_path) as con:
         con.executescript(SCHEMA)
     recent = defaultdict(deque)
@@ -70,7 +76,8 @@ def create_app(db_path=None):
         return res
 
     def limited(bucket, count, seconds):
-        q, now = recent[(bucket, request.remote_addr)], time.monotonic()
+        ip = (ip_header and request.headers.get(ip_header)) or request.remote_addr
+        q, now = recent[(bucket, ip)], time.monotonic()
         while q and q[0] < now - seconds:
             q.popleft()
         if len(q) >= count:
@@ -93,6 +100,15 @@ def create_app(db_path=None):
     @app.get("/")
     def index():
         return app.send_static_file("index.html")
+
+    @app.get("/healthz")
+    def health():
+        db().execute("SELECT 1 FROM items LIMIT 1")
+        return "ok"
+
+    @app.get("/photos/<name>.jpg")
+    def photo(name):
+        return send_from_directory(photo_dir, name + ".jpg")
 
     @app.get("/api")
     def listing():
@@ -183,7 +199,21 @@ def create_app(db_path=None):
             "SELECT i.*, (SELECT COUNT(*) FROM items r WHERE r.kind='report' AND r.parent=i.id) reports"
             " FROM items i WHERE kind IN ('post','reply') ORDER BY reports DESC, stamp DESC LIMIT 300").fetchall()
         joins = dict(db().execute("SELECT parent, COUNT(*) FROM items WHERE kind='join' GROUP BY parent").fetchall())
-        return render_template("admin.html", trials=trials, posts=posts, joins=joins)
+        return render_template("admin.html", trials=trials, posts=posts, joins=joins,
+                               photos=[(p, (photo_dir / f"{p}.jpg").exists()) for p in PHOTOS])
+
+    @app.put("/admin/photos/<name>")
+    def admin_photo(name):
+        if (no := denied()):
+            return no
+        request.max_content_length = 3 * 1024 * 1024
+        data = request.get_data()
+        if name not in PHOTOS or not data.startswith(b"\xff\xd8\xff"):
+            return jsonify(error="invalid"), 400
+        tmp = photo_dir / f"{name}.tmp"
+        tmp.write_bytes(data)
+        tmp.replace(photo_dir / f"{name}.jpg")
+        return jsonify(ok=True)
 
     @app.post("/admin")
     def admin_write():

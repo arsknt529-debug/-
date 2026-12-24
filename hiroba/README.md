@@ -23,11 +23,14 @@ http://localhost:5001 がサイト、`/admin` が管理画面です(ユーザー
 `r-roller` `r-ball` `r-balls` `r-shelf` `r-plant`(部屋の写真)。拡張子はすべて `.jpg`。
 撮影時の位置情報(EXIF)は消してから使ってください。
 
-## 公開時の注意
+## 公開(Render)
 
-- `python3 app.py` は確認用です。本番は gunicorn などで `app:create_app()` を**1プロセス**で動かし、HTTPSにします
-  (連投制限をメモリで数えているため)。
-- 前段にプロキシが1台あるホスティングでは `HIROBA_PROXY=1` を設定します。
-- データは `data/hiroba.sqlite3`(`HIROBA_DB` で変更可)。消えない場所に置き、バックアップしてください。
+リポジトリ直下の `render.yaml` に設定があります。有料プランと1GBのディスクを使います。
+管理画面のパスワードは自動で作られ、Render の Environment にある `HIROBA_ADMIN_PASSWORD` で確認できます。
+公開後、`/admin` の「サイトの写真」から写真を入れます(GitHubには入れません)。
+
+- 必ず**1プロセス**で動かします(連投制限をメモリで数えているため)。
+- `HIROBA_IP_HEADER` には、前段が必ず上書きするヘッダーだけを指定します。
+- データは `HIROBA_DB`、写真は `HIROBA_PHOTOS` の場所に保存されます。
 - 別々の参加者3人から報告された投稿は自動で非表示になります(`/admin` で戻せます)。
-- `/api` の形は旧サイトに合わせ、話題5「発達と個性」、`mood`、`report`、`/api/trial` を追加しています。
+- コードの更新は自動では反映されません。Render の Manual Deploy から反映します。
