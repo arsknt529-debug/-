@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>8COUNT ひろば</title>
-<meta name="claude:search" content="8COUNT ひろばは、静岡県東部の健康と暮らしのコミュニティサイトです。今日の調子をワンタップで伝え、話題の部屋で投稿・共感・返信をし、地域の集まりやジム体験に申し込みます。ジムの写真と紫・コーラル・緑の配色が特徴の掲示板、ランディングページです。">
+<meta name="claude:search" content="8COUNT ひろばは、静岡県東部の健康と暮らしのコミュニティサイトです。今日の調子をワンタップで伝え、話題の部屋で投稿・共感・返信をし、地域の集まりやジム体験に申し込みます。ジムの写真とロゴの深い紫と黒、白、明朝体と縦書きの見出しが特徴の掲示板、ランディングページです。">
 <meta name="description" content="静岡県東部で、健康と暮らしを語り合うエイトカウントのコミュニティ。読むだけでも、ワンタップでも参加できます。">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-mode="live">
 <header class="top">
-  <a class="logo" href="#top"><b>8</b>8COUNT ひろば</a>
+  <a class="logo" href="#top"><img src="logo.svg" alt="" width="38" height="36">8COUNT ひろば</a>
   <nav aria-label="メイン">
     <a href="#rooms">話題の部屋</a><a href="#voices">みんなの声</a><a href="#meet">集まり</a><a href="#gym">ジム</a>
   </nav>
@@ -22,13 +24,13 @@
 
 <main id="top">
 <section class="hero">
+  <h1>健やかな毎日を、<br>いっしょに。</h1>
+  <img src="photos/smile.jpg" alt="トレーニング器具を頭上に持ち上げて笑う参加者とトレーナー">
   <div>
     <p>静岡県東部の健康コミュニティ</p>
-    <h1>健やかな毎日を、<br>いっしょに。</h1>
     <p class="lead">運動が得意でなくても、話すのが苦手でも大丈夫。読むだけ、押すだけから、あなたのペースで参加できます。</p>
-    <div class="acts"><a class="btn lime" href="#today">ワンタップで参加する</a><a class="btn line" href="#trial">ジムを体験する</a></div>
+    <div class="acts"><a class="btn inv" href="#today">ワンタップで参加する</a><a class="btn line" href="#trial">ジムを体験する</a></div>
   </div>
-  <img src="photos/smile.jpg" alt="トレーニング器具を頭上に持ち上げて笑う参加者とトレーナー">
 </section>
 
 <section class="today" id="today">
@@ -100,6 +102,7 @@
     <label for="t-note">伝えておきたいこと（任意）</label>
     <textarea id="t-note" name="note" maxlength="500" placeholder="ご都合のよい曜日や、不安なことなど"></textarea>
     <label class="check" for="t-ok"><input type="checkbox" id="t-ok" required>体験のご連絡に使うことに同意します</label>
+    <p class="fine">いただいた情報は、株式会社8countが体験・見学のご連絡のためだけに使います。</p>
     <button class="btn">体験・見学を申し込む</button>
     <p id="trialmsg" role="status"></p>
   </form>
@@ -112,7 +115,7 @@
   <button id="mine" class="plain">自分の投稿を見る</button>
 </footer>
 
-<div class="dock"><button class="btn" data-post>投稿する</button><a class="btn lime" href="#trial">ジムを体験</a></div>
+<div class="dock"><button class="btn" data-post>投稿する</button><a class="btn dark" href="#trial">ジムを体験</a></div>
 
 <dialog id="dlg" aria-labelledby="dlgtitle"><button class="x" id="close" aria-label="閉じる">×</button><div id="dlgbody"></div></dialog>
 <script src="app.js"></script>

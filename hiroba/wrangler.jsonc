@@ -1,0 +1,9 @@
+{
+  // 無料プランで動く構成。DB と PHOTOS は初回の公開時に自動で作られる
+  "name": "eightcount-hiroba",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./public", "run_worker_first": ["/api", "/api/*", "/admin", "/admin/*", "/photos/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "eightcount-hiroba-db" }],
+  "kv_namespaces": [{ "binding": "PHOTOS" }]
+}

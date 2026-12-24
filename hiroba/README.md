@@ -2,35 +2,37 @@
 
 静岡県東部の健康コミュニティサイト。ワンタップの「今日のからだ」、話題別の掲示板、
 地域の集まりの参加希望、ジムの体験・見学申し込みをまとめています。
+Cloudflare Workers の無料プランで動きます(D1 に投稿と申し込み、KV に写真を保存)。
 
-## 起動
+## 公開
 
-```bash
-pip install -r requirements.txt
-HIROBA_ADMIN_PASSWORD=好きなパスワード python3 app.py
-```
+Cloudflare の Workers & Pages で GitHub リポジトリを取り込み、次のように設定します。
 
-http://localhost:5001 がサイト、`/admin` が管理画面です(ユーザー名は任意)。
-申し込みの確認、投稿の非表示、集まりの希望数の確認ができます。申し込みのメール通知はありません。
+- Project name: `eightcount-hiroba`(`wrangler.jsonc` の `name` と同じにする)
+- Root directory: `hiroba`
+- Build command: なし / Deploy command: `npx wrangler deploy`
 
-テスト: `python3 test_app.py`
+データベースと写真の保存場所は初回に自動で作られます。公開後、Settings の Variables and Secrets に
+`HIROBA_ADMIN_PASSWORD`(10文字以上、種類は Secret)を追加すると、`/admin` が使えます(ユーザー名は任意)。
+申し込みの確認、投稿の非表示、写真の登録ができます。申し込みのメール通知はありません。
+
+無料枠(1日10万リクエストなど)を超えると、課金ではなく、枠が戻る日本時間の朝9時までエラーになります。
 
 ## 写真
 
-お客様の顔が写るため、`public/photos/` はリポジトリに含めていません。公開時に次の名前で置いてください。
+お客様の顔が写るため、リポジトリには入れません。`/admin` の「サイトの写真」から、次の名前の JPEG を入れます。
 
 `smile` `group` `talk` `together` `coach` `care` `trainer`(横長 1400px 程度)、
-`r-roller` `r-ball` `r-balls` `r-shelf` `r-plant`(部屋の写真)。拡張子はすべて `.jpg`。
-撮影時の位置情報(EXIF)は消してから使ってください。
+`r-roller` `r-ball` `r-balls` `r-shelf` `r-plant`(部屋の写真)。撮影時の位置情報は消してから使ってください。
 
-## 公開(Render)
+## 開発
 
-リポジトリ直下の `render.yaml` に設定があります。有料プランと1GBのディスクを使います。
-管理画面のパスワードは自動で作られ、Render の Environment にある `HIROBA_ADMIN_PASSWORD` で確認できます。
-公開後、`/admin` の「サイトの写真」から写真を入れます(GitHubには入れません)。
+```bash
+npm install
+echo 'HIROBA_ADMIN_PASSWORD=ローカル用のパスワード' > .dev.vars
+npm run dev
+npm test
+```
 
-- 必ず**1プロセス**で動かします(連投制限をメモリで数えているため)。
-- `HIROBA_IP_HEADER` には、前段が必ず上書きするヘッダーだけを指定します。
-- データは `HIROBA_DB`、写真は `HIROBA_PHOTOS` の場所に保存されます。
-- 別々の参加者3人から報告された投稿は自動で非表示になります(`/admin` で戻せます)。
-- コードの更新は自動では反映されません。Render の Manual Deploy から反映します。
+色はロゴの深紫 `#462a5a` と黒が基準で、`public/style.css` の先頭で変えられます。書体は Shippori Mincho です。
+別々の参加者3人から報告された投稿は自動で非表示になります(`/admin` で戻せます)。
