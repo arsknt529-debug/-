@@ -34,5 +34,5 @@ npm run dev
 npm test
 ```
 
-色はロゴの深紫 `#462a5a` と黒が基準で、`public/style.css` の先頭で変えられます。書体は Shippori Mincho です。
+色はロゴの4色(青 `#306cb2`・緑 `#43964e`・ピンク `#c74d88`・黒 `#211916`)が基準で、`public/style.css` の先頭で変えられます。書体は Shippori Mincho です。
 別々の参加者3人から報告された投稿は自動で非表示になります(`/admin` で戻せます)。

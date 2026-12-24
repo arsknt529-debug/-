@@ -13,7 +13,7 @@ const ROOMS = [
   [4, 'r-shelf', 'いつもの食卓を見せ合う'],
   [5, 'r-plant', '子どもも大人も、その人らしく'],
 ];
-const COLORS = ['#e3d8ec', '#cdb9dd', '#462a5a', '#17101d', '#8a6ba3'];
+const COLORS = ['#306cb2', '#357a3f', '#211916', '#b83c78', '#e4edf7'];
 const MOODS = [['元気', 'M12 24q8 10 16 0'], ['ふつう', 'M13 27h14'], ['おつかれ', 'M13 29q7-6 14 0'], ['動いた', 'M12 23h16q-2 9-8 9t-8-9z'], ['休む日', 'M17 28h6']];
 const SAMPLES = [
   ['さき', '子どもが寝たあと、やっと自分の時間。今日はリビングでスクワットを10回だけ。みなさんは、いつ運動の時間をつくっていますか？', 1],
@@ -78,7 +78,7 @@ function render() {
   $('posts').innerHTML = posts.map(p => {
     const hearts = of('heart', p.id), h = hearts.find(x => x.mine), replies = of('reply', p.id).reverse();
     const when = p.example ? '投稿例' : new Date(p.stamp).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' });
-    return `<article><div class="by"><i style="background:${COLORS[p.topic - 1] || COLORS[0]};color:${p.topic > 2 ? '#fff' : '#17101d'}">${esc([...p.name][0])}</i><b>${esc(p.name)}</b>${when}<span>${esc(TOPICS[p.topic])}</span></div>
+    return `<article><div class="by"><i style="background:${COLORS[p.topic - 1] || COLORS[0]};color:${p.topic === 5 ? '#211916' : '#fff'}">${esc([...p.name][0])}</i><b>${esc(p.name)}</b>${when}<span>${esc(TOPICS[p.topic])}</span></div>
 <p>${esc(p.body)}</p><div class="tools"><button data-heart="${esc(p.id)}" class="${h ? 'on' : ''}" aria-pressed="${!!h}">わかる ${hearts.length}</button><button data-reply="${esc(p.id)}">返信 ${replies.length}</button>${p.example ? '' : p.mine ? `<button class="far" data-del="${esc(p.id)}">削除</button>` : `<button class="far" data-report="${esc(p.id)}">報告</button>`}</div>
 ${replies.map(r => `<div class="reply"><button ${r.mine ? 'data-del' : 'data-report'}="${esc(r.id)}">${r.mine ? '削除' : '報告'}</button><b>${esc(r.name)}</b><p>${esc(r.body)}</p></div>`).join('')}</article>`;
   }).join('') || '<p style="padding:28px 0">まだ投稿はありません。最初のひとことを待っています。</p>';

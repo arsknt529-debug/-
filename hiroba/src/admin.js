@@ -20,7 +20,7 @@ document.getElementById('up').onchange = async e => {
 
 export function adminPage({ trials, posts, joins, photos }) {
   const html = `<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ひろば管理</title>
-<style>body{font:16px/1.7 "Hiragino Mincho ProN","Yu Mincho",serif;margin:24px auto;padding:0 16px;max-width:960px;color:#17101d}h1,h2{color:#462a5a}h2{margin-top:44px}.i{border-top:1px solid #cdb9dd;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}.off{opacity:.5}button{font:inherit;min-height:44px;padding:0 16px;margin:6px 8px 0 0;border:1px solid #462a5a;background:#fff;color:#462a5a;cursor:pointer}</style>
+<style>body{font:16px/1.7 "Hiragino Mincho ProN","Yu Mincho",serif;margin:24px auto;padding:0 16px;max-width:960px;color:#211916}h1,h2{color:#306cb2}h2{margin-top:44px}.i{border-top:1px solid #ddd8d5;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}.off{opacity:.5}button{font:inherit;min-height:44px;padding:0 16px;margin:6px 8px 0 0;border:1px solid #306cb2;background:#fff;color:#306cb2;cursor:pointer}</style>
 <h1>ひろば管理</h1><h2>体験・見学の申し込み</h2>
 ${trials.map(t => `<div class="i ${t.done ? 'off' : ''}"><b>${esc(t.name)}</b>　${esc(t.contact)}　${esc(t.store)}　対象：${esc(t.who)}　${when(t.stamp)}
 ${esc(t.note)}
