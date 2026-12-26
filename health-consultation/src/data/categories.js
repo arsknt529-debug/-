@@ -19,8 +19,10 @@ export const categories = [
 export const categoryById = (id) => categories.find((c) => c.id === id)
 
 // 選んだ悩みは 'diet'（1回目だけ）または 'diet-0'（2回目まで。数字は options の順番）で表します
-export function describeConcern(id) {
+// own は、選択肢にない悩みとして自由に書いていただいた文章です
+export function describeConcern(id, own = '') {
   const [cid, n] = id.split('-')
-  const c = categoryById(cid)
-  return c ? { category: c.title, text: c.options[n] ?? '詳しくは当日お話しします' } : null
+  const c = categoryById(cid), note = own.trim()
+  if (!c) return note ? { category: 'そのほかのお悩み', text: note } : null
+  return { category: c.title, text: [c.options[n], note].filter(Boolean).join('\n') || '詳しくは当日お話しします' }
 }

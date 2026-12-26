@@ -21,7 +21,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
   useEffect(() => { if (!valid && state === 'ready') replace('booking') }, [])
   if (!valid) return null
 
-  const c = describeConcern(concernId)
+  const c = describeConcern(concernId, form.ownConcern)
   const method = s.contactMethods.find((m) => m.id === form.contact)
   const store = storeById(form.storeId)
   const place = `${storeBrand} ${store.name}`
@@ -44,7 +44,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
     setState('sending')
     try {
       await submitBooking({
-        storeId: form.storeId, date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId,
+        storeId: form.storeId, date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId, ownConcern: form.ownConcern.trim(),
         name: form.name.trim(), contact: form.contact, contactValue: form.contactValue.trim(), message: form.message.trim(),
       })
       finish()

@@ -71,7 +71,7 @@ const shots = process.env.SHOTS
     assert.equal(await p.locator('main img[alt$=トレーナーの写真]').evaluateAll((l) => l.filter((i) => i.naturalWidth > 0).length), 4)
     assert.equal(await btn(p, 'このトレーナーに相談する').count(), 1); assert.equal(await pick(p, '山田 健太').count(), 0); await p.getByText('現在、新規受付を休止しています').waitFor(); assert(!(await p.locator('main').innerText()).includes('鈴木'))
     await pick(p, '清水 大智').click(); await p.getByText('担当とご相談内容').waitFor()
-    assert(await p.locator('main img[alt*=店内]').evaluate((i) => i.naturalWidth > 0))
+    assert(await p.locator('main img[alt*=カフェスペース]').evaluate((i) => i.naturalWidth > 0))
     await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6); await shot(p, 'booking-errors')
     for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
     await p.getByText('担当が変わる場合があります').waitFor(); await btn(p, '清水町伏見').click(); assert.equal(await p.getByText('担当が変わる場合があります').count(), 0)
@@ -103,6 +103,33 @@ const shots = process.env.SHOTS
     console.log('予約デモ・直接リンク OK')
   }
 
+  // 自由記入：選ばずに書く・選んだうえで書く → 申し込みまで引き継ぐ
+  const own = async () => {
+    const p = await open(375), NOTE = '孫と走れる身体になりたい'
+    await p.getByLabel('この中にないお悩みは').fill('   '); assert.equal(await btn(p, 'この内容で相談する').count(), 0)
+    await p.locator('#own').fill('急に胸が痛い'); await p.locator('[role=alert]').getByText('119').first().waitFor()
+    await p.locator('#own').fill(NOTE); assert.equal(await p.locator('[role=alert]').count(), 0); await layout(p, '記入'); await shot(p, 'own')
+    await btn(p, 'この内容で相談する').click(); await p.waitForTimeout(300); assert(await inView(p, 'トレーナーに相談する')); await p.getByText(`そのほかのお悩み／${NOTE}`).waitFor()
+    await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click(); let f = await p.locator('form').innerText(); assert(f.includes('そのほかのお悩み') && f.includes(NOTE))
+    await btn(p, '悩みを選び直す').click(); await btn(p, 'ダイエット').click(); assert.equal(await p.getByLabel('当てはまるものがないときは').inputValue(), NOTE)
+    await btn(p, '長期でじっくり').click(); await p.waitForTimeout(400); await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click()
+    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await day(p).click(); await btn(p, '7:00').click(); await p.getByLabel('お名前').fill('米山'); await p.getByText('公式LINE', { exact: true }).click(); await p.getByLabel('内容を確認し、同意します').check()
+    await btn(p, '入力内容を確認する').click(); await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor(); f = await p.locator('main').innerText(); assert(f.includes('長期でじっくり') && f.includes(NOTE))
+    await btn(p, '内容を修正する').click(); await btn(p, '内容を伝えない').click(); assert(!(await p.locator('form').innerText()).includes(NOTE))
+    console.log('自由記入 → 申し込みへの引き継ぎ OK')
+  }
+  // 動きをつけた状態で、最後にはすべて見えていること
+  const motion = async () => {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 780 } }), p = await ctx.newPage(); p.on('pageerror', (e) => problems.push(e.message))
+    await p.goto(url); await p.waitForSelector('h1'); assert.equal((await p.locator('h1').innerText()).replace(/\s/g, ''), 'その悩み、誰に相談していますか？')
+    const hidden = () => p.evaluate(() => [...document.querySelectorAll('main :is(h1 span, h2, p, li, label, button, .team-photo)')].filter((e) => { let o = 1; for (let n = e; n; n = n.parentElement) o *= getComputedStyle(n).opacity; return o < 0.45 }).map((e) => e.className || e.innerText))
+    assert((await hidden()).length > 0, '動きがない')
+    await p.waitForTimeout(4200); for (let y = 0; y < 2600; y += 400) { await p.mouse.wheel(0, 400); await p.waitForTimeout(150) }
+    await p.waitForTimeout(2600); assert.deepEqual(await hidden(), []); assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await btn(p, '姿勢改善').click(); await p.waitForTimeout(1500); assert.deepEqual(await hidden(), []); await btn(p, '反り腰').click(); await p.waitForTimeout(1600); assert(await inView(p, 'トレーナーに相談する')); assert.deepEqual(await hidden(), [])
+    console.log('トップの動き OK')
+  }
+
   // 5. 公式LINEのIDを入れた場合：申し込みの文章が入ったトークのURLが開く
   const lineFlow = async () => {
     const tmp = path.join(os.tmpdir(), `line-${process.pid}.html`)
@@ -127,7 +154,7 @@ const shots = process.env.SHOTS
     }
   }
   const half = d.categories.length / 2
-  await Promise.all([choices(d.categories.slice(0, half)), choices(d.categories.slice(half)), flows(), lineFlow(), ...[320, 375, 430, 768, 1280].map(sizes)])
+  await Promise.all([choices(d.categories.slice(0, half)), choices(d.categories.slice(half)), flows(), own(), motion(), lineFlow(), ...[320, 375, 430, 768, 1280].map(sizes)])
   console.log(`悩みの選択 ${d.categories.reduce((n, c) => n + c.options.length, 0)}通り → 予約への引き継ぎ OK`)
   await browser.close()
   if (problems.length) { console.error('問題:\n' + [...new Set(problems)].join('\n')); process.exit(1) }

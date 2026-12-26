@@ -12,7 +12,7 @@ const SCREENS = { home: Home, trainer: Trainer, booking: Booking, confirm: Confi
 const STEP = { trainer: 2, booking: 3, confirm: 3, done: 3 }
 const VIEW = { home: EVENTS.home, booking: EVENTS.booking }
 
-export const emptyForm = { storeId: '', trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', message: '', consent: false }
+export const emptyForm = { storeId: '', trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', ownConcern: '', message: '', consent: false }
 
 export default function App({ saved }) {
   const { route, go, replace, back } = useRouter()

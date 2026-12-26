@@ -59,7 +59,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
   const [tried, setTried] = useState(false)
   const formRef = useRef(null)
   const errors = tried ? validate(form) : {}
-  const concern = describeConcern(concernId)
+  const concern = describeConcern(concernId, form.ownConcern)
   const trainer = trainerById(form.trainerId)
   const elsewhere = form.storeId && trainer?.storeIds.length > 0 && !trainer.storeIds.includes(form.storeId)
   const method = s.contactMethods.find((c) => c.id === form.contact)
@@ -95,7 +95,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
       </div>
 
       <section className="mt-12 bg-sand">
-        <Photo photo={brandSettings.photos.cafe} fallback={CafeScene} className="h-[clamp(230px,56vw,380px)]" />
+        <Photo photo={brandSettings.photos.cafe} fallback={CafeScene} className="mx-auto aspect-square max-w-[42rem] sm:aspect-[4/3]" />
         <div className="wrap py-9">
           <h2 className="text-[23px] leading-[1.6]">カフェで過ごすような<wbr />気軽さで。</h2>
           <p className="mt-3">運動のこと。食事のこと。<br />これからの身体のこと。</p>
@@ -152,10 +152,10 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
             <p className="font-medium">{trainerName(form.trainerId || ANY_TRAINER)}</p>
             <TextButton className="-ml-2" onClick={() => go('trainer')}>担当を選び直す</TextButton>
             <p className="mt-3 border-t border-sand pt-4 text-[15px] text-sub">{concern?.category ?? 'ご相談内容'}</p>
-            <p className="font-medium">{concern?.text ?? '当日お話を伺います'}</p>
+            <p className="font-medium whitespace-pre-line">{concern?.text ?? '当日お話を伺います'}</p>
             <div className="flex flex-wrap gap-x-3">
               <TextButton className="-ml-2" onClick={() => go('')}>{concern ? '悩みを選び直す' : '悩みを選ぶ'}</TextButton>
-              {concern && <TextButton onClick={() => setConcernId('')}>内容を伝えない</TextButton>}
+              {concern && <TextButton onClick={() => { setConcernId(''); update({ ownConcern: '' }) }}>内容を伝えない</TextButton>}
             </div>
           </div>
           <label htmlFor="message" className="mt-6 block font-medium">伝えておきたいこと<span className="ml-2 text-[15px] font-normal text-sub">書かなくても大丈夫です</span></label>

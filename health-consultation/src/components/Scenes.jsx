@@ -161,7 +161,7 @@ export function PortraitFrame() {
 export function Photo({ photo, fallback: Fallback, className = '' }) {
   return (
     <div className={`relative overflow-hidden bg-sand ${className}`}>
-      {photo?.src && photoUrl(photo.src) ? <img src={photoUrl(photo.src)} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover" /> : <Fallback />}
+      {photo?.src && photoUrl(photo.src) ? <img src={photoUrl(photo.src)} alt={photo.alt} style={{ objectPosition: photo.position }} className="absolute inset-0 h-full w-full object-cover" /> : <Fallback />}
     </div>
   )
 }
@@ -171,5 +171,5 @@ export function TeamBackdrop({ photo }) {
   const url = photo?.src && photoUrl(photo.src)
   if (!url) return null
   return <img src={url} alt={photo.alt} aria-hidden={!photo.alt || undefined} style={{ opacity: photo.opacity }}
-    className="absolute inset-x-0 top-0 h-[330px] w-full object-cover object-[46%_0%] [mask-image:linear-gradient(#000_72%,transparent)] md:h-auto md:[mask-image:linear-gradient(#000_60%,transparent)]" />
+    className="team-photo absolute inset-x-0 top-0 h-[330px] w-full object-cover object-[46%_0%] [mask-image:linear-gradient(#000_72%,transparent)] md:h-auto md:[mask-image:linear-gradient(#000_60%,transparent)]" />
 }
