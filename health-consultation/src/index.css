@@ -68,43 +68,22 @@
 
 .enter { animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
-/* 冒頭：白い光の中から写真が現れ、そのあと文字がふわっと出る */
-.hero-white { animation: white-in 1.9s cubic-bezier(0.4, 0, 0.3, 1) both; }
-.hero-photo { animation: photo-in 2.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 60% 40%; }
-.hero-text { animation: text-in 1.3s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+/* 動きは、静かに・ゆっくり・小さく。弾む、揺れる、光が走るなどの目立つ動きは使いません */
+/* 冒頭：やわらかな白の中から写真が現れ、ひと呼吸おいて言葉が1行ずつにじむように出る */
+.hero-white { animation: white-in 3s ease-in-out both; }
+.hero-text { animation: appear 2.2s ease-in-out both; }
+.hero-drift { animation: drift 24s ease-out both; transform-origin: 40% 45%; }
 @keyframes white-in { from { opacity: 1; } }
-@keyframes photo-in { from { transform: scale(1.06); } }
-@keyframes text-in { from { opacity: 0; transform: translateY(14px); } }
-/* 見出しの文字・赤い言葉の線・写真のゆっくりした動き */
-.hero-char { animation: char-in 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-.marker { background: linear-gradient(rgb(179 38 30 / 0.3), rgb(179 38 30 / 0.3)) 0 94% / 100% 0.13em no-repeat; }
-.marker-draw { animation: draw 0.9s 2.7s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
-.hero-drift { animation: drift 16s 2.6s ease-in-out 2 alternate; transform-origin: 40% 45%; }
-.hero-light { background: linear-gradient(105deg, transparent 38%, rgb(255 246 222 / 0.65) 50%, transparent 62%) 0 0 / 260% 100% no-repeat; animation: light 3.4s 1.3s ease-in-out; }
-@keyframes char-in { from { opacity: 0; transform: translateY(0.35em); filter: blur(6px); } }
-@keyframes draw { from { background-size: 0 0.13em; } }
-@keyframes drift { to { transform: scale(1.07); } }
-@keyframes light { from { opacity: 1; background-position: 100% 0; } to { opacity: 1; background-position: 0 0; } }
-/* 画面に入ったら、中の項目が順番に現れる */
+@keyframes drift { from { transform: scale(1.04); } }
+@keyframes appear { from { opacity: 0; } }
+/* 画面に入ったら、まとまりごとに静かに現れる */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal:not(.in) :is(.stagger > *, .tiles button, h2), .reveal.stagger:not(.in) > * { opacity: 0; }
-  .reveal:not(.in) .team-photo { opacity: 0 !important; }
-  .reveal.in :is(.stagger > *, .tiles button), .reveal.stagger.in > * { animation: rise 0.7s var(--d, 0s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  :is(.stagger, .tiles) > :nth-child(2) { --d: 0.08s; }
-  :is(.stagger, .tiles) > :nth-child(3) { --d: 0.16s; }
-  :is(.stagger, .tiles) > :nth-child(4) { --d: 0.24s; }
-  :is(.stagger, .tiles) > :nth-child(5) { --d: 0.32s; }
-  :is(.stagger, .tiles) > :nth-child(6) { --d: 0.4s; }
-  :is(.stagger, .tiles) > :nth-child(7) { --d: 0.48s; }
-  :is(.stagger, .tiles) > :nth-child(8) { --d: 0.56s; }
-  .reveal.in .team-photo { animation: team-in 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 50% 30%; }
-  .reveal.in .nudge svg { animation: nudge 1.5s 1.2s ease-in-out 4; }
+  .reveal:not(.in) > * { opacity: 0 !important; }
+  .reveal.in > * { animation: settle 1.6s ease-out both; }
+  .reveal.in > .team-photo { animation: appear 2.8s ease-in-out both; }
+  .calm { transition: background-color 0.7s ease, color 0.7s ease; }
 }
-.chosen { animation: chosen 0.4s ease-out; }
-@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
-@keyframes team-in { from { opacity: 0; transform: scale(1.12); } }
-@keyframes nudge { 50% { transform: translateX(7px); } }
-@keyframes chosen { 45% { transform: scale(1.05); } }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

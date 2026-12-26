@@ -130,9 +130,9 @@ const shots = process.env.SHOTS
     await p.goto(url); await p.waitForSelector('h1'); assert.equal((await p.locator('h1').innerText()).replace(/\s/g, ''), 'その悩み、誰に相談していますか？')
     const hidden = () => p.evaluate(() => [...document.querySelectorAll('main :is(h1 span, h2, p, li, label, button, .team-photo)')].filter((e) => { let o = 1; for (let n = e; n; n = n.parentElement) o *= getComputedStyle(n).opacity; return o < 0.45 }).map((e) => e.className || e.innerText))
     assert((await hidden()).length > 0, '動きがない')
-    await p.waitForTimeout(4200); for (let y = 0; y < 2600; y += 400) { await p.mouse.wheel(0, 400); await p.waitForTimeout(150) }
-    await p.waitForTimeout(2600); assert.deepEqual(await hidden(), []); assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    await btn(p, '姿勢改善').click(); await p.waitForTimeout(1500); assert.deepEqual(await hidden(), []); await btn(p, '反り腰').click(); await p.waitForTimeout(1600); assert(await inView(p, 'トレーナーに相談する')); assert.deepEqual(await hidden(), [])
+    await p.waitForTimeout(6400); for (let y = 0; y < 2600; y += 400) { await p.mouse.wheel(0, 400); await p.waitForTimeout(150) }
+    await p.waitForTimeout(3000); assert.deepEqual(await hidden(), []); assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await btn(p, '姿勢改善').click(); await p.waitForTimeout(1800); assert.deepEqual(await hidden(), []); await btn(p, '反り腰').click(); await p.waitForTimeout(3000); assert(await inView(p, 'トレーナーに相談する')); assert.deepEqual(await hidden(), [])
     console.log('トップの動き OK')
   }
 
