@@ -104,6 +104,7 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
         <div key={photo.src} aria-hidden className={`absolute inset-x-0 top-0 bg-[#33372a] ${PHOTO_H}`}>
           {photoUrl(photo.src) && <img src={photoUrl(photo.src)} alt="" style={{ objectPosition: photo.position }} className="h-full w-full object-cover opacity-75" />}
           <div className="absolute inset-0 bg-linear-to-b from-[#33372a]/15 via-[#33372a]/55 to-[#33372a]/95" />
+          <div className="absolute inset-0 overflow-hidden"><Guilloche className="top-[-5rem] left-[46%] w-[430px] text-[#ecd0a6] opacity-40 [mask-image:linear-gradient(90deg,transparent_4%,#000_45%)] sm:left-[55%] sm:w-[560px] lg:top-[-8rem] lg:w-[760px]" /></div>
         </div>
         <div key={route.id} className="wrap enter relative" aria-live="polite">
           {category ? (
@@ -131,7 +132,11 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
           ) : (
             <>
               <div className={`flex flex-col justify-end pb-16 text-ivory ${PHOTO_H}`}>
-                <h2 tabIndex={-1} className="text-[clamp(23px,6.6vw,30px)] leading-[1.5] outline-none">気になるものを、<wbr />ひとつ選んでください</h2>
+                <Rule className="text-[#e3c08f]" />
+                <h2 tabIndex={-1} className="mt-4 text-[clamp(25px,7.6vw,38px)] leading-[1.45] tracking-[0.04em] whitespace-nowrap outline-none">
+                  <span className="block">気になるものを</span>
+                  <span className="block"><Accent text="一つ選んでください" word="一つ" color="text-[#ecd0a6]" /></span>
+                </h2>
               </div>
               <ul className="-mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-[#cdb99f] bg-[#d8c8b2] shadow-soft">
                 {categories.map((c) => {
