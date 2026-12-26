@@ -15,7 +15,7 @@ export const Summary = ({ rows }) => (
   </dl>
 )
 
-export default function Confirm({ form, setForm, concernId, setConcernId, setQuestion, setResult, replace, back }) {
+export default function Confirm({ form, setForm, concernId, setConcernId, setResult, replace, back }) {
   const [state, setState] = useState('ready')
   const valid = Object.keys(validate(form)).length === 0
   useEffect(() => { if (!valid && state === 'ready') replace('booking') }, [])
@@ -38,7 +38,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
     setResult({ mode: bookingMode, text, url })
     replace('done')
     // 入力欄の内容は、申し込んだ時点で消します
-    setForm(emptyForm); setConcernId(''); setQuestion('')
+    setForm(emptyForm); setConcernId('')
   }
   const submit = async () => {
     setState('sending')

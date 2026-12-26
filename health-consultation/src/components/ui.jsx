@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronRight, House, Phone, Stethoscope } from 'lucide-react'
+import { ArrowLeft, ArrowRight, House, Phone, Stethoscope } from 'lucide-react'
 import { brandSettings, contactSettings } from '../data/index.js'
 
 export function Button({ children, variant = 'main', arrow = variant === 'main' || variant === 'light', className = '', href, ...rest }) {
@@ -19,18 +18,7 @@ export const TextButton = ({ children, className = '', ...rest }) => (
   <button type="button" className={`press min-h-12 px-2 text-[16px] text-deep underline decoration-deep/40 underline-offset-[6px] ${className}`} {...rest}>{children}</button>
 )
 
-// 罫線で区切った、押しやすい一覧
-export function LinkRow({ children, sub, selected, onClick }) {
-  return (
-    <button type="button" onClick={onClick} aria-current={selected || undefined}
-      className={`press flex min-h-[68px] w-full items-center gap-4 rounded-2xl px-5 py-3.5 text-left leading-relaxed ${selected ? 'bg-deep text-ivory' : 'bg-ivory shadow-soft hover:bg-white'}`}>
-      <span className="grow">{children}{(sub || selected) && <span className={`block text-[14px] ${selected ? 'text-ivory/90' : 'text-sub'}`}>{selected ? '先ほど選んだお悩み' : sub}</span>}</span>
-      <ChevronRight size={20} strokeWidth={1.4} className={`shrink-0 ${selected ? '' : 'text-terra'}`} aria-hidden />
-    </button>
-  )
-}
-
-const STEPS = ['お悩み', 'アドバイス', 'トレーナー', 'ご予約']
+const STEPS = ['お悩み', 'トレーナー', 'ご予約']
 export function TopBar({ step, onBack, onHome }) {
   return (
     <header className="sticky top-0 z-20 border-b border-sand bg-base pt-[env(safe-area-inset-top)]">
@@ -39,34 +27,13 @@ export function TopBar({ step, onBack, onHome }) {
         <span className="font-serif text-[14px] font-semibold tracking-normal whitespace-nowrap max-[350px]:hidden">{brandSettings.company}</span>
         <button type="button" onClick={onHome} className="press flex h-12 min-w-20 items-center justify-end gap-1.5 rounded-xl px-2.5 text-[16px]"><House size={19} strokeWidth={1.5} aria-hidden />トップ</button>
       </div>
-      <ol aria-label="現在の位置" className="mx-auto grid max-w-[42rem] grid-cols-4 gap-1.5 px-5 pb-2">
+      <ol aria-label="現在の位置" className="mx-auto grid max-w-[42rem] grid-cols-3 gap-1.5 px-5 pb-2">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i + 1 === step ? 'step' : undefined}
             className={`border-t-[3px] pt-1 text-[14px] leading-snug whitespace-nowrap tracking-normal max-[350px]:text-[12.5px] ${i + 1 <= step ? 'border-olive' : 'border-sand'} ${i + 1 === step ? 'font-bold' : 'text-sub'}`}>{s}</li>
         ))}
       </ol>
     </header>
-  )
-}
-
-// 本文中の相談ボタンと冒頭の絵・トレーナー欄（data-cta）が見えている間は、固定ボタンを隠します
-export function StickyCta({ onClick, routeId }) {
-  const [hidden, setHidden] = useState(true)
-  useEffect(() => {
-    const seen = new Set()
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
-      setHidden(seen.size > 0)
-    })
-    document.querySelectorAll('[data-cta]').forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [routeId])
-  return (
-    <div inert={hidden} className={`fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-base px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${hidden ? 'translate-y-full' : ''}`}>
-      <button type="button" onClick={onClick} className="press mx-auto flex min-h-[52px] w-full max-w-md items-center justify-center gap-2.5 rounded-2xl bg-deep px-4 text-[17px] font-medium text-ivory">
-        15分無料で相談する<ArrowRight size={18} strokeWidth={1.5} aria-hidden />
-      </button>
-    </div>
   )
 }
 
@@ -102,3 +69,16 @@ export function MedicalNote({ urgent, title, children, live }) {
 export const En = ({ children, className = '' }) => (
   <p lang="en" className={`font-en text-[16px] font-semibold tracking-[0.16em] text-[#8d573b] ${className}`}>{children}</p>
 )
+
+// 自由入力に急を要する言葉があったときの案内
+export function SafetyAlert({ kind }) {
+  if (!kind) return null
+  const e = contactSettings.emergency
+  if (kind === 'urgent') return <div className="mt-4"><MedicalNote urgent live>急を要する症状の可能性があります。今つらい症状があるときは、ためらわず119番へお電話ください。迷うときは#7119で相談できます。</MedicalNote></div>
+  return (
+    <div className="mt-4">
+      <MedicalNote live title="ひとりで抱えないでください">とてもつらいお気持ちの中、書いてくださってありがとうございます。今すぐ話せる窓口があります。身の危険を感じるときは、119番へお電話ください。</MedicalNote>
+      <div className="mt-2 grid gap-2"><Tel number={e.mental}>{e.mentalLabel}</Tel><Tel number={e.ambulance}>緊急のとき（救急車）</Tel></div>
+    </div>
+  )
+}

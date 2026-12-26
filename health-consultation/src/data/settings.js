@@ -8,26 +8,14 @@ import { storeBrand, stores } from './stores.js'
 export const brandSettings = {
   company: '株式会社8count',
   brand: 'XCOUNT FITNESS',
-  brandSub: 'HEALTH CONSULTATION',
   service: '健康の相談窓口',
   // トップの見出し（配列の1つが1行）
   hero: {
     title: ['その悩み、', '誰に相談して', 'いますか？'],
     accent: '悩み', // 見出しの中で赤くする言葉
-    topics: '食事・運動・身体の不調・健康診断',
     messageTitle: 'この街に、健康を相談できる人を。',
     message: '私たちは、地域の皆さまにとって、いちばん身近な健康のパートナーを目指しています。',
   },
-  // ページの最後に載せる本社情報
-  companyInfo: [
-    ['会社名', '株式会社8count'],
-    ['代表者', '代表取締役 山田 健太'],
-    ['所在地', '静岡県駿東郡清水町久米田59-1\nヨーロピアンいづみ101'],
-    ['事業内容', 'パーソナルジム、ウェルネスカフェ、エステ'],
-    ['店舗', [storeBrand, ...stores.map((s) => `・${s.name}`)].join('\n')],
-  ],
-  philosophy:
-    '健康でいることが、自分自身を愛することにつながり、その愛が大切な人へと広がる社会をつくる。',
   // 色を変えると全画面に反映されます
   colors: {
     base: '#F8F5EF',
@@ -50,11 +38,10 @@ export const brandSettings = {
 }
 
 export const contactSettings = {
-  // 公式LINEのID（例：'@xxxxxxx'）。入れると、無料相談の申し込みと質問が公式LINEのトークに届くようになります。
+  // 公式LINEのID（例：'@xxxxxxx'）。入れると、無料相談の申し込みが公式LINEのトークに届くようになります。
   // お客様の画面で文章入りのトークが開き、送信はご本人が押します。空のあいだはデモです。
   lineOfficialId: '',
   liffId: '', // LINE LIFF 連携用（将来）
-  maxLength: 500,
   emergency: {
     ambulance: '119',
     consult: '#7119',

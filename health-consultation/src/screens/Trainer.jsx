@@ -1,9 +1,10 @@
-import { ANY_TRAINER, brandSettings, storeById, trainers } from '../data/index.js'
+import { ANY_TRAINER, brandSettings, describeConcern, storeById, trainers } from '../data/index.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Button } from '../components/ui.jsx'
 import { Photo, PortraitFrame, TeamBackdrop } from '../components/Scenes.jsx'
 
-export default function Trainer({ form, update, go }) {
+export default function Trainer({ form, update, go, concernId }) {
+  const concern = describeConcern(concernId)
   const choose = (id) => { track(EVENTS.trainer, id); update({ trainerId: id }); go('booking') }
   return (
     <>
@@ -18,7 +19,8 @@ export default function Trainer({ form, update, go }) {
     </section>
     <div className="wrap">
 
-      <h2 className="mt-10 text-[23px] leading-normal">相談したいトレーナーを<wbr />お選びください</h2>
+      {concern && <p className="mt-8 rounded-2xl bg-sand px-5 py-3.5 text-[16px]">ご相談内容：<b className="font-medium">{concern.category}／{concern.text}</b></p>}
+      <h2 className="mt-9 text-[23px] leading-normal">相談したいトレーナーを<wbr />お選びください</h2>
       <ul className="mt-5 grid gap-5">
         {trainers.map((t) => {
           const on = form.trainerId === t.id

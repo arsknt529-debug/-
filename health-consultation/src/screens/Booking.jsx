@@ -3,9 +3,8 @@ import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerById, trainerName } from '../data/index.js'
 import { bookingMode, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
-import { Button, DemoNote, En, TextButton } from '../components/ui.jsx'
+import { Button, DemoNote, En, SafetyAlert, TextButton } from '../components/ui.jsx'
 import { CafeScene, Photo } from '../components/Scenes.jsx'
-import { SafetyAlert } from './Ask.jsx'
 
 function Calendar({ value, onChange }) {
   const { first, last } = dateRange()
@@ -161,6 +160,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
           <label htmlFor="message" className="mt-6 block font-medium">伝えておきたいこと<span className="ml-2 text-[15px] font-normal text-sub">書かなくても大丈夫です</span></label>
           <textarea id="message" rows={4} maxLength={500} value={form.message} onChange={(e) => update({ message: e.target.value })} className="field mt-2" placeholder="例：運動が苦手なので、少し緊張しています。" />
           <SafetyAlert kind={checkText(form.message)} />
+          <p className="mt-3 text-[15px] leading-relaxed text-sub">カウンセリングは、医療行為や診断を行うものではありません。症状や検査結果に不安がある場合は、医療機関にご相談ください。</p>
         </section>
 
         <section>

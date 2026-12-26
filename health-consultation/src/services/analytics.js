@@ -4,13 +4,11 @@ import { analyticsSettings } from '../data/index.js'
 export const EVENTS = {
   home: 'home_view',
   category: 'category_select',
-  question: 'question_select',
-  answer: 'answer_view',
+  detail: 'detail_select',
   cta: 'counseling_tap',
   trainer: 'trainer_select',
   booking: 'booking_view',
   complete: 'booking_complete',
-  ask: 'ask_view',
 }
 
 // 端末のメモリ内だけの記録。ページを閉じると消えます。

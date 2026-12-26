@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { answers, categoryById } from './data/index.js'
+import { categoryById } from './data/index.js'
 
 // 画面は URL の # で管理します（ブラウザやLINEの「戻る」がそのまま使えます）
-//   なし=トップ  #diet=悩みの選択  #diet-1 / #faq-rice=アドバイス
-//   #trainer  #booking  #confirm  #done  #ask
+//   なし=トップ  #diet=トップ（悩みを1つ選んだ状態）  #trainer  #booking  #confirm  #done
 export function parse(hash) {
   const id = hash.replace(/^#/, '')
-  if (['trainer', 'booking', 'confirm', 'done', 'ask'].includes(id)) return { screen: id, id }
-  if (categoryById(id)) return { screen: 'category', id }
-  if (Object.hasOwn(answers, id)) return { screen: 'answer', id }
+  if (['trainer', 'booking', 'confirm', 'done'].includes(id)) return { screen: id, id }
+  if (categoryById(id)) return { screen: 'home', id }
   return { screen: 'home', id: '' }
 }
 const read = () => parse(location.hash).id
@@ -42,10 +40,15 @@ export function useRouter() {
 
   // 進んだら先頭へ、戻ったら元の位置へ
   const saved = useRef(0)
-  const first = useRef(true)
+  const shown = useRef(null)
   if (restore.current) saved.current = scroll.current[id] ?? 0
   useLayoutEffect(() => {
-    if (first.current) { first.current = false; return }
+    // トップの中で悩みを選んだときは、位置を動かさない（Home 側で案内する）
+    const { screen } = parse(id)
+    const stay = shown.current === null || (shown.current === screen && screen === 'home' && id)
+    const backInHome = shown.current === 'home' && screen === 'home' && restore.current
+    shown.current = screen
+    if (stay || backInHome) { restore.current = false; return }
     window.scrollTo(0, restore.current ? saved.current : 0)
     if (!restore.current) document.querySelector('h1')?.focus({ preventScroll: true })
     restore.current = false
