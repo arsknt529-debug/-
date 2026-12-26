@@ -68,6 +68,13 @@
 
 .enter { animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+/* 冒頭：白い光の中から写真が現れ、そのあと文字がふわっと出る */
+.hero-white { animation: white-in 1.9s cubic-bezier(0.4, 0, 0.3, 1) both; }
+.hero-photo { animation: photo-in 2.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 60% 40%; }
+.hero-text { animation: text-in 1.3s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+@keyframes white-in { from { opacity: 1; } }
+@keyframes photo-in { from { transform: scale(1.06); } }
+@keyframes text-in { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

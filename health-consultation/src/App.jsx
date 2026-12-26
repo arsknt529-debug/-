@@ -69,7 +69,7 @@ export default function App({ saved }) {
   return (
     <>
       {route.screen !== 'home' && <TopBar step={STEP[route.screen]} onBack={() => (route.screen === 'done' ? go('') : back(parent))} onHome={() => go('')} />}
-      <main key={route.id} className={`enter ${sticky ? 'pb-24' : 'pb-16'}`}><Screen {...props} /></main>
+      <main key={route.id} className={`${route.screen === 'home' ? '' : 'enter'} ${sticky ? 'pb-24' : 'pb-16'}`}><Screen {...props} /></main>
       {sticky && <StickyCta key={`cta-${route.id}`} routeId={route.id} onClick={() => consult(current)} />}
     </>
   )

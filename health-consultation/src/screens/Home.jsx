@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Check, ChevronRight, PenLine } from 'lucide-react'
 import { brandSettings as b, categories, faq } from '../data/index.js'
 import { categoryIcons } from '../components/icons.js'
@@ -7,29 +8,44 @@ import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
 
 const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
 
+// 見出しの中の1語だけを赤くします
+const Accent = ({ text }) => {
+  const [before, after] = text.split(b.hero.accent)
+  return after === undefined ? text : <>{before}<span className="text-[#b3261e]">{b.hero.accent}</span>{after}</>
+}
+
+// 冒頭の演出は、ページを開いた最初の1回だけ（戻ったときは繰り返さない）
+let played = false
+
 const PROMISES = ['相談無料', '入会不要', '相談だけでもOK']
 
 export default function Home({ picked, chooseCategory, chooseQuestion, consult, go }) {
+  const [first] = useState(!played)
+  useEffect(() => { played = true }, [])
+  const intro = (name) => (first ? name : '')
   return (
     <>
       {/* スマートフォンは「見出し → 写真」、PCは写真の左の壁に見出しを重ねる */}
       <header data-cta>
         <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
-          <div className="relative z-1 mx-auto max-w-[42rem] px-6 pt-[calc(2rem+env(safe-area-inset-top))] pb-1 lg:absolute lg:top-[5.5vw] lg:left-[3.5vw] lg:p-0">
-            <h1 tabIndex={-1} className="text-[clamp(36px,11.4vw,60px)] leading-[1.32] tracking-[0.03em] whitespace-nowrap lg:text-[4.5vw]">
-              {b.hero.title.map((t) => <span key={t} className="block">{t}</span>)}
+          <div className="relative z-1 mx-auto max-w-[42rem] px-7 pt-[calc(3.25rem+env(safe-area-inset-top))] pb-6 lg:absolute lg:top-[7vw] lg:left-[4vw] lg:p-0">
+            <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.1s' }}>{b.service}</p>
+            <h1 tabIndex={-1} className="mt-5 text-[clamp(34px,10.6vw,56px)] leading-[1.5] tracking-[0.05em] whitespace-nowrap lg:mt-[1.6vw] lg:text-[4.1vw]">
+              {b.hero.title.map((t, i) => <span key={t} className={`block ${intro('hero-text')}`} style={{ animationDelay: `${1.4 + i * 0.35}s` }}><Accent text={t} /></span>)}
             </h1>
-            <p className="mt-3 text-[16px] leading-snug font-medium max-[350px]:text-[15px] lg:text-[max(16px,1.35vw)]">{b.hero.topics}</p>
-            <p className="mt-4 font-serif text-[24px] leading-snug font-semibold tracking-[0.08em] text-deep lg:text-[2.1vw]">{b.service}</p>
           </div>
-          {hero
-            ? <img src={hero} alt={b.photos.hero.alt} className="block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]" />
-            : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
+          <div className={intro('hero-photo')}>
+            {hero
+              ? <img src={hero} alt={b.photos.hero.alt} className="block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]" />
+              : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
+          </div>
+          {/* ホワイトイン */}
+          <div aria-hidden className={`pointer-events-none absolute inset-0 z-2 bg-white opacity-0 ${intro('hero-white')}`} />
         </div>
-        <div className="bg-ivory py-9">
+        <div className="bg-ivory py-12">
           <div className="wrap">
             <h2 className="text-[clamp(21px,6.1vw,30px)] leading-[1.6]">{b.hero.messageTitle}</h2>
-            <p className="mt-2.5">{b.hero.message}</p>
+            <p className="mt-4">{b.hero.message}</p>
           </div>
         </div>
       </header>
@@ -56,7 +72,8 @@ export default function Home({ picked, chooseCategory, chooseQuestion, consult, 
 
       <section className="wrap" aria-labelledby="ask-title">
         <h2 id="ask-title" className="text-[25px] leading-[1.6]">今、どんなことが<wbr />気になっていますか？</h2>
-        <p className="mt-2 text-[16px] text-sub">近いものを選ぶと、アドバイスが読めます。登録はいりません。</p>
+        <p className="mt-2 text-[16px] font-medium">{b.hero.topics}</p>
+        <p className="mt-1 text-[16px] text-sub">近いものを選ぶと、アドバイスが読めます。登録はいりません。</p>
         {/* 窓の格子のような一枚のパネル */}
         <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-[#cdb99f] bg-[#d8c8b2] shadow-soft">
           {categories.map((c) => {
