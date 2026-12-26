@@ -52,7 +52,11 @@ const shots = process.env.SHOTS
   const flows = async () => {
     const p = await open(390)
     // 2. 3部構成だけになっていること
-    assert.equal(await p.locator('main h2').count(), 3); assert.equal(await p.locator('main button').count(), 9)
+    assert.equal(await p.locator('main h2').count(), 3); assert.equal(await p.locator('main button').count(), 11)
+    // 上部の2つの入り口：バナーは選択欄へ、右上の無料相談はトレーナー選びへ
+    assert(await inView(p, '無料相談')); await p.getByRole('button', { name: /相談したいことを選ぶ/ }).click(); await p.waitForTimeout(200)
+    assert(await inView(p, 'ダイエット') && await inView(p, '姿勢改善'), 'バナーで選択欄へ移動しない')
+    await fresh(p); await btn(p, '無料相談').click(); await p.getByText('相談したいトレーナーを').waitFor(); await btn(p, '戻る').click(); await btn(p, 'ダイエット').waitFor()
     const all = await p.locator('main').innerText(); for (const t of ['本社', '所在地', 'ギモン', '質問']) assert(!all.includes(t), t)
     const bg = () => p.locator('main section').first().locator('img').evaluate((i) => i.naturalWidth && i.src.length); const gym = await bg(); assert(gym > 0, 'ジムの写真がない')
     await btn(p, '食事・栄養').click(); await p.waitForTimeout(150); const cafe = await bg(); assert(cafe > 0 && cafe !== gym, 'カフェの写真に替わらない'); await btn(p, '選び直す').click(); await btn(p, 'ダイエット').waitFor()

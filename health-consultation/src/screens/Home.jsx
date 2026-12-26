@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowDown } from 'lucide-react'
 import { brandSettings as b, categories, categoryById, describeConcern } from '../data/index.js'
 import { categoryIcons } from '../components/icons.js'
 import { photoUrl } from '../components/photos.js'
@@ -22,7 +23,7 @@ function useReveal() {
   useEffect(() => {
     const el = ref.current
     if (!window.IntersectionObserver) { el.classList.add('in'); return }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect() } }, { rootMargin: '0px 0px -12% 0px' })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect() } }, { rootMargin: '0px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -67,10 +68,21 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
               ? <img src={hero} alt={b.photos.hero.alt} className={`${intro('hero-drift')} block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]`} />
               : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
           </div>
+          {/* 右上の無料相談 */}
+          <button type="button" onClick={consult} style={{ animationDelay: '1.6s' }}
+            className={`${intro('hero-text')} calm absolute top-[calc(2.45rem+env(safe-area-inset-top))] right-5 z-1 min-h-12 rounded-full bg-deep px-5 text-[16px] leading-none font-medium text-ivory shadow-soft hover:bg-[#454c34] lg:top-8 lg:right-10 lg:min-h-14 lg:px-8 lg:text-[18px]`}>無料相談</button>
           {/* ホワイトイン */}
           <div aria-hidden className={`pointer-events-none absolute inset-0 z-2 bg-ivory opacity-0 ${intro('hero-white')}`} />
         </div>
-        <div className="overflow-hidden bg-ivory py-12">
+        <div className="bg-ivory pb-12">
+          {/* 悩みを選ぶ欄への案内。写真の下端に重ねる */}
+          <div className="wrap relative z-1 -mt-10">
+            <button type="button" onClick={() => show(chooser.current)} style={{ animationDelay: '2.4s' }}
+              className={`${intro('hero-text')} calm mb-11 flex min-h-20 w-full items-center justify-between gap-4 rounded-[24px] bg-deep py-4 pr-4 pl-6 text-left text-ivory shadow-soft hover:bg-[#454c34]`}>
+              <span><span className="block font-serif text-[clamp(19px,5.5vw,23px)] leading-snug font-semibold tracking-[0.03em]">相談したいことを選ぶ</span><span className="mt-1 block text-[15px] leading-snug">選ぶだけで、相談へ進めます</span></span>
+              <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border border-ivory/50"><ArrowDown size={20} strokeWidth={1.5} /></span>
+            </button>
+          </div>
           <div ref={message} className="reveal wrap">
             <h2 className="text-[clamp(21px,6.1vw,30px)] leading-[1.6]">{b.hero.messageTitle}</h2>
             <p className="mt-4">{b.hero.message}</p>
