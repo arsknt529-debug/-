@@ -25,7 +25,8 @@ export const brandSettings = {
   },
   // src/assets/ に写真を置いてファイル名を src に入れると、イラストから写真に切り替わります（URLも可）
   photos: {
-    hero: { src: '', alt: '窓辺の席で向かい合い、笑顔で話す50代の男女' },
+    // wall は写真の壁の色。スマートフォンで、社名の背景と写真をなじませます
+    hero: { src: 'hero.jpg', alt: '明るいカフェの席で、肩に手を当てる女性と検査結果を見る男性が、トレーナーに相談している様子', wall: '#f3dbbb' },
     // トレーナー欄の背景。opacity が写真の濃さ（0.5 = 50%）
     team: { src: 'team.jpg', alt: '', opacity: 0.5 },
     cafe: { src: '', alt: '併設カフェの木のテーブルとコーヒー' },

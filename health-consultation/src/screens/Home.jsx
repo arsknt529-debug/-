@@ -2,21 +2,42 @@ import { Check, ChevronRight, PenLine } from 'lucide-react'
 import { brandSettings as b, categories, faq } from '../data/index.js'
 import { categoryIcons } from '../components/icons.js'
 import { Button } from '../components/ui.jsx'
+import { photoUrl } from '../components/photos.js'
 import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
+
+const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
+
+const CompanyTitle = ({ className }) => (
+  <>
+    <h1 tabIndex={-1} className={`leading-tight tracking-[0.02em] whitespace-nowrap ${className}`}>{b.company}</h1>
+    <p className="mt-2 text-[16px] leading-snug font-medium">{b.address}</p>
+    <p lang="en" className="mt-1.5 font-en text-[16px] leading-snug font-semibold tracking-[0.16em]">{b.brand}</p>
+  </>
+)
 
 const PROMISES = ['相談無料', '入会不要', '相談だけでもOK']
 
 export default function Home({ picked, chooseCategory, chooseQuestion, consult, go }) {
   return (
     <>
-      {/* 会社名と所在地を一番上に。背景は窓辺で語り合う二人 */}
+      {/* 会社名と所在地を一番上に。背景は相談の場面 */}
       <header data-cta className="relative">
-        <Photo photo={b.photos.hero} fallback={RoomScene} className="h-[calc(clamp(440px,58svh,540px)+env(safe-area-inset-top))] md:h-[max(620px,52vw)]" />
-        <div className="absolute inset-x-0 top-0 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] text-center">
-          <h1 tabIndex={-1} className="text-[clamp(25px,7.9vw,42px)] leading-tight tracking-[0.02em] whitespace-nowrap">{b.company}</h1>
-          <p className="mt-2 text-[16px] leading-snug font-medium">{b.address}</p>
-          <p lang="en" className="mt-1.5 font-en text-[16px] leading-snug font-semibold tracking-[0.16em]">{b.brand}</p>
-        </div>
+        {hero ? (
+          // スマートフォンは「社名 → 写真」、PCは写真の左の壁に社名を重ねる
+          <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
+            <div className="relative z-1 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-2 text-center lg:absolute lg:top-[9vw] lg:left-[3vw] lg:p-0 lg:text-left">
+              <CompanyTitle className="text-[clamp(25px,7.9vw,42px)] lg:text-[2.85vw]" />
+            </div>
+            <img src={hero} alt={b.photos.hero.alt} className="block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]" />
+          </div>
+        ) : (
+          <>
+            <Photo fallback={RoomScene} className="h-[calc(clamp(440px,58svh,540px)+env(safe-area-inset-top))] md:h-[max(620px,52vw)]" />
+            <div className="absolute inset-x-0 top-0 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] text-center">
+              <CompanyTitle className="text-[clamp(25px,7.9vw,42px)]" />
+            </div>
+          </>
+        )}
         <div className="bg-ivory px-4 py-4 text-center">
           <p className="font-serif text-[23px] leading-snug font-semibold tracking-[0.08em]">{b.service}</p>
           <p className="mt-0.5 font-serif text-[16px] leading-relaxed font-medium">あなたの健康に、<wbr />もっと身近な存在を。</p>
@@ -95,6 +116,7 @@ export default function Home({ picked, chooseCategory, chooseQuestion, consult, 
       <footer className="wrap pt-10 pb-4 text-[15px] leading-relaxed text-sub">
         <p className="font-serif text-[17px] leading-[1.9] text-ink">{b.philosophy}</p>
         <p className="mt-6">{b.company}<br />{b.brand} {b.store}<br />{b.address}</p>
+        {hero && <p className="mt-4 text-[14px]">冒頭の写真はイメージです。</p>}
       </footer>
     </>
   )
