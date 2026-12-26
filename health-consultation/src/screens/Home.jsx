@@ -5,16 +5,17 @@ import { categoryIcons } from '../components/icons.js'
 import { photoUrl } from '../components/photos.js'
 import { checkText } from '../services/safety.js'
 import { Button, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { Guilloche } from '../components/Guilloche.jsx'
 import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
 
 const CategoryIcon = ({ name, ...rest }) => { const Icon = categoryIcons[name]; return <Icon strokeWidth={1.1} aria-hidden {...rest} /> }
 
 const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
 
-// 見出しの中の1語だけを赤くします
+// 見出しの中の1語だけを、赤く大きく組みます
 const Accent = ({ text }) => {
   const [before, after] = text.split(b.hero.accent)
-  return after === undefined ? text : <>{before}<span className="text-[#b3261e]">{b.hero.accent}</span>{after}</>
+  return after === undefined ? text : <>{before}<span className="text-[1.62em] leading-none tracking-[0.02em] text-[#a81f19]">{b.hero.accent}</span>{after}</>
 }
 
 // 画面に入ったときに、静かに現れるようにします（動きは index.css の .reveal）
@@ -57,13 +58,16 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
       {/* 1. タイトル。スマートフォンは「見出し → 写真」、PCは写真の左の壁に見出しを重ねる */}
       <header>
         <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
+          <div className={`absolute inset-0 ${intro('hero-text')}`} style={{ animationDelay: '0.8s', animationDuration: '4s' }}>
+            <Guilloche className="top-[-1.5rem] left-[43%] w-[108vw] opacity-45 [mask-image:linear-gradient(90deg,transparent_2%,#000_38%)] sm:left-[50%] sm:w-[68vw] lg:top-[-3vw] lg:left-[-8vw] lg:z-1 lg:w-[42vw] lg:opacity-40 lg:[mask-image:linear-gradient(90deg,#000_55%,transparent_96%)]" />
+          </div>
           <div className="relative z-1 mx-auto max-w-[42rem] px-7 pt-[calc(3.25rem+env(safe-area-inset-top))] pb-6 lg:absolute lg:top-[7vw] lg:left-[4vw] lg:p-0">
-            <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.6s' }}>{b.service}</p>
-            <h1 tabIndex={-1} className="mt-5 text-[clamp(34px,10.6vw,56px)] leading-[1.5] tracking-[0.05em] whitespace-nowrap lg:mt-[1.6vw] lg:text-[4.1vw]">
+            <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.6s' }}>{b.service}<span aria-hidden className="mt-4 block h-[6px] w-14 border-t-[3px] border-b border-deep lg:mt-[1.4vw]" /></p>
+            <h1 tabIndex={-1} className="mt-4 text-[clamp(31px,9.7vw,54px)] leading-[1.42] tracking-[0.05em] whitespace-nowrap lg:mt-[1vw] lg:text-[3.6vw]">
               {b.hero.title.map((t, i) => <span key={t} className={`block ${intro('hero-text')}`} style={{ animationDelay: `${2.2 + i * 0.9}s` }}><Accent text={t} /></span>)}
             </h1>
           </div>
-          <div className="overflow-hidden">
+          <div className="relative overflow-hidden">
             {hero
               ? <img src={hero} alt={b.photos.hero.alt} className={`${intro('hero-drift')} block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]`} />
               : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
