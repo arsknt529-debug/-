@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* 色の値は data/settings.js の brandSettings.colors が優先されます */
+@theme {
+  --color-base: #f8f5ef;
+  --color-ivory: #fffdf8;
+  --color-sand: #e9dfd0;
+  --color-olive: #777d55;
+  --color-deep: #50583d;
+  --color-terra: #a66d4f;
+  --color-ink: #392f27;
+  --color-sub: #6d6258;
+  --font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-en: 'Cormorant Garamond', 'Times New Roman', serif;
+  --shadow-soft: 0 1px 2px rgb(57 47 39 / 0.05), 0 12px 28px -14px rgb(57 47 39 / 0.22);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  @media (max-width: 350px) { :root { --gutter: 1rem; } }
+  html { background: var(--color-base); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--color-base);
+    color: var(--color-ink);
+    font: 400 17px/1.85 var(--font-sans);
+    font-feature-settings: 'palt';
+    letter-spacing: 0.02em;
+    line-break: strict;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; text-wrap: balance; word-break: auto-phrase; }
+  h1:focus { outline: none; }
+  p, li, dd, button { word-break: auto-phrase; overflow-wrap: anywhere; }
+  button, a, summary { touch-action: manipulation; cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-terra); outline-offset: 3px; }
+  input, textarea { font-size: 17px; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left));
+  padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right));
+}
+@utility press {
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  &:active { transform: scale(0.975); }
+}
+@utility field {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #a99e90;
+  border-radius: 1rem;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  &::placeholder { color: #7d7267; opacity: 1; }
+}
+@utility tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.enter { animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

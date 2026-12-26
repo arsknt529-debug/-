@@ -20,3 +20,8 @@ cd xcount-fitness
 pip install -r requirements.txt
 python3 app.py
 ```
+
+# 健康の相談窓口
+
+公式LINEから開く健康相談Webアプリ(悩み別アドバイス、トレーナー紹介、15分無料カウンセリングの
+予約デモ)。詳細は [`health-consultation/README.md`](health-consultation/README.md) を参照。
