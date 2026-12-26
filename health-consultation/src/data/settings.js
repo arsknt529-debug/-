@@ -3,13 +3,13 @@
 // APIキーなどの秘密情報は書かないでください（ブラウザから誰でも読めます）。
 // ─────────────────────────────────────────────
 
+import { storeBrand, stores } from './stores.js'
+
 export const brandSettings = {
   company: '株式会社8count',
   brand: 'XCOUNT FITNESS',
   brandSub: 'HEALTH CONSULTATION',
   service: '健康の相談窓口',
-  store: '沼津米山町店',
-  address: '静岡県沼津市米山町', // カウンセリングを行う店舗の所在地（本社は companyInfo）
   // トップの見出し（配列の1つが1行）
   hero: {
     title: ['その悩み、', '誰に相談して', 'いますか？'],
@@ -23,7 +23,7 @@ export const brandSettings = {
     ['代表者', '代表取締役 山田 健太'],
     ['所在地', '静岡県駿東郡清水町久米田59-1\nヨーロピアンいづみ101'],
     ['事業内容', 'パーソナルジム、ウェルネスカフェ、エステ'],
-    ['店舗', 'Xcount Fitness\n清水町久米田\n清水町伏見\n清水町玉川\n沼津米山'],
+    ['店舗', [storeBrand, ...stores.map((s) => s.name)].join('\n')],
   ],
   philosophy:
     '健康でいることが、自分自身を愛することにつながり、その愛が大切な人へと広がる社会をつくる。',
@@ -101,7 +101,7 @@ export const bookingSettings = {
     ['相談料金', '0円'],
     ['所要時間', '約15分'],
     ['対象', '地域の皆さま・非会員の方も歓迎'],
-    ['場所', 'XCOUNT FITNESS 沼津米山町店'],
+    ['場所', `${storeBrand} ${stores.length}店舗から選べます`],
     ['服装', '普段着でOK'],
     ['持ち物', '特になし'],
     ['入会', '不要'],

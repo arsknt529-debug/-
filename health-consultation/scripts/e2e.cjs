@@ -10,7 +10,7 @@ const shots = process.env.SHOTS
   const problems = []
   const open = async (width, height = 780) => {
     const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', locale: 'ja-JP', timezoneId: 'Asia/Tokyo' })
-    const p = await ctx.newPage()
+    const p = await ctx.newPage(); p.setDefaultTimeout(8000)
     p.on('pageerror', (e) => problems.push(`${width}px: ${e.message}`))
     p.on('request', (r) => { if (r.method() !== 'GET') problems.push('外部送信: ' + r.url()) })
     await p.goto(url); await p.waitForSelector('h1')
@@ -87,9 +87,11 @@ const shots = process.env.SHOTS
   await btn(p, 'トレーナーに15分無料で相談する').click()
   await btn(p, 'このトレーナーに相談する').click(); await p.getByText('担当とご相談内容').waitFor()
   assert.equal(await p.locator('.fixed').count(), 0)
-  await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 5)
+  await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6)
   await shot(p, 'booking-errors')
-  await btn(p, '次の月').click(); await p.locator('button[aria-pressed]:not([disabled])').first().click()
+  for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
+  await btn(p, '清水町伏見').click()
+  await btn(p, '次の月').click(); await p.locator('#f-date button[aria-pressed]:not([disabled])').first().click()
   await btn(p, '14:00').click()
   await p.getByLabel('お名前').fill('米山'); await p.getByText('電話', { exact: true }).click()
   await p.getByLabel('お電話番号').fill('123'); await p.getByLabel('内容を確認し、同意します').check()
@@ -97,11 +99,11 @@ const shots = process.env.SHOTS
   await p.getByLabel('お電話番号').fill('０９０-0000-0000'); await btn(p, '入力内容を確認する').click()
   await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor()
   const conf = await p.locator('main').innerText()
-  for (const t of ['14:00', '山田 健太', 'お腹周りのお肉が気になる', '米山 様', '予約は成立しません']) assert(conf.includes(t), t)
+  for (const t of ['清水町伏見', '14:00', '山田 健太', 'お腹周りのお肉が気になる', '米山 様', '予約は成立しません']) assert(conf.includes(t), t)
   await layout(p, '確認'); await shot(p, 'confirm')
-  await btn(p, '内容を修正する').click(); assert.equal(await p.getByLabel('お名前').inputValue(), '米山')
+  await btn(p, '内容を修正する').click(); assert.equal(await p.getByLabel('お名前').inputValue(), '米山'); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), '清水町伏見')
   await btn(p, '入力内容を確認する').click(); await btn(p, '予約完了画面を見る（デモ）').click()
-  await p.getByText('予約は成立していません。').waitFor(); await layout(p, '完了'); await shot(p, 'done')
+  await p.getByText('予約は成立していません。').waitFor(); assert((await p.locator('main').innerText()).includes('清水町伏見')); await layout(p, '完了'); await shot(p, 'done')
   await p.goBack(); await p.waitForTimeout(150)
   assert(!(await p.locator('main').innerText()).includes('米山 様')); console.log('予約デモ OK')
 

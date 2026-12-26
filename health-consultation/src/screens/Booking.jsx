@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
-import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, trainerName } from '../data/index.js'
+import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerName } from '../data/index.js'
 import { formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
 import { Button, DemoNote, En, TextButton } from '../components/ui.jsx'
@@ -43,6 +43,7 @@ const Err = ({ id, children }) => children ? <p id={id} role="alert" className="
 
 export function validate(f) {
   const e = {}
+  if (!storeById(f.storeId)) e.store = '店舗を選んでください。'
   if (!f.date) e.date = '日にちを選んでください。'
   else if (!isOpen(fromKey(f.date))) e.date = 'この日は選べなくなりました。別の日にちを選んでください。'
   if (!f.time) e.time = '時間を選んでください。'
@@ -53,7 +54,7 @@ export function validate(f) {
   if (!f.consent) e.consent = '個人情報の取り扱いをご確認のうえ、チェックを入れてください。'
   return e
 }
-const ORDER = ['date', 'time', 'name', 'contact', 'contactValue', 'consent']
+const ORDER = ['store', 'date', 'time', 'name', 'contact', 'contactValue', 'consent']
 
 export default function Booking({ form, update, concernId, setConcernId, go }) {
   const [tried, setTried] = useState(false)
@@ -80,7 +81,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         <En>FREE COUNSELING</En>
         <h1 tabIndex={-1} className="mt-2 text-[31px] leading-[1.5]">15分だけ、<br />あなたの健康のために。</h1>
         <p className="mt-5">健康について、誰かに相談できる場所がある。<br />そんな地域を、私たちは目指しています。</p>
-        <Button variant="line" arrow={false} className="mt-6" onClick={() => show(formRef.current)}>すぐに日時を選ぶ</Button>
+        <Button variant="line" arrow={false} className="mt-6" onClick={() => show(formRef.current)}>すぐに店舗と日時を選ぶ</Button>
 
         <h2 className="mt-11 text-[21px]">15分間でできること</h2>
         <ul className="mt-3 grid gap-2.5">
@@ -98,12 +99,25 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
           <h2 className="text-[23px] leading-[1.6]">カフェで過ごすような<wbr />気軽さで。</h2>
           <p className="mt-3">運動のこと。食事のこと。<br />これからの身体のこと。</p>
           <p className="mt-3">肩の力を抜いて、<br />ゆっくりお話ししませんか？</p>
-          <p className="mt-3 text-[16px] text-sub">米山町店には、ウェルネスカフェを併設しています。</p>
+          <p className="mt-3 text-[16px] text-sub">沼津米山の店舗には、ウェルネスカフェを併設しています。</p>
         </div>
       </section>
 
       <form ref={formRef} noValidate onSubmit={(e) => { e.preventDefault(); next() }} className="wrap grid scroll-mt-28 gap-11 pt-12">
         {s.mode === 'demo' && <DemoNote>日付と時間は見本です。実際の空き状況ではなく、この画面から予約は成立しません。</DemoNote>}
+
+        <section id="f-store" className="scroll-mt-28">
+          <H>ご希望の店舗</H>
+          <p className="mt-1 text-[16px] text-sub">{storeBrand}の{stores.length}店舗から、通いやすい場所をお選びください。</p>
+          <div role="group" aria-label="ご希望の店舗" className="mt-4 grid grid-cols-2 gap-2.5">
+            {stores.map((st) => (
+              <button key={st.id} type="button" aria-pressed={form.storeId === st.id} onClick={() => update({ storeId: st.id })}
+                className={`press min-h-[64px] rounded-2xl px-2 py-2 text-[17px] leading-snug tracking-normal ${form.storeId === st.id ? 'bg-deep font-bold text-ivory' : 'bg-ivory shadow-soft hover:bg-white'}`}>{st.name}</button>
+            ))}
+          </div>
+          {storeById(form.storeId)?.address && <p className="mt-3 text-[16px] text-sub">所在地：{storeById(form.storeId).address}</p>}
+          <Err>{errors.store}</Err>
+        </section>
 
         <section id="f-date" className="scroll-mt-28">
           <H tag={s.mode === 'demo' && '見本の日程'}>ご希望の日にち</H>

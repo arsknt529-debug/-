@@ -10,6 +10,7 @@ export * from './faq.js'
 export * from './answers.js'
 export * from './reviews.js'
 export * from './trainers.js'
+export * from './stores.js'
 
 export const categoryById = (id) => categories.find((c) => c.id === id)
 export const questionById = (id) => questions.find((q) => q.id === id) ?? faq.find((f) => f.id === id)

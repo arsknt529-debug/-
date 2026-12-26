@@ -16,7 +16,7 @@ const SCREENS = { home: Home, category: Category, answer: Answer, trainer: Train
 const STEP = { category: 1, ask: 1, answer: 2, trainer: 3, booking: 4, confirm: 4, done: 4 }
 const VIEW = { home: EVENTS.home, answer: EVENTS.answer, booking: EVENTS.booking, ask: EVENTS.ask }
 
-export const emptyForm = { trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', message: '', consent: false }
+export const emptyForm = { storeId: '', trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', message: '', consent: false }
 
 export default function App({ saved }) {
   const { route, go, replace, back } = useRouter()
@@ -32,8 +32,8 @@ export default function App({ saved }) {
   latest.current = form
   useEffect(() => {
     window.claude?.hot?.snapshot?.(() => {
-      const { trainerId, date, time } = latest.current
-      return { form: { trainerId, date, time } }
+      const { storeId, trainerId, date, time } = latest.current
+      return { form: { storeId, trainerId, date, time } }
     })
   }, [])
 

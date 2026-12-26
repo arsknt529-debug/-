@@ -19,6 +19,7 @@ npm run review-sheet   # 監修用の「回答監修シート.md」を作り直�
 | 内容 | ファイル |
 |---|---|
 | 色・店舗情報・写真、予約の接続先、公式LINEのID、プライバシーポリシー | `src/data/settings.js` |
+| 店舗（予約の選択肢・番地） | `src/data/stores.js` |
 | トレーナー | `src/data/trainers.js` |
 | カテゴリー、悩み、よくある質問 | `src/data/categories.js` `questions.js` `faq.js` |
 | 回答 | `src/data/answers.js` |

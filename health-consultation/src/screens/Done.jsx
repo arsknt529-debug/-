@@ -19,7 +19,7 @@ export default function Done({ result, replace, go }) {
           <p className="mt-4">お会いできるのを楽しみにしています。普段着のまま、手ぶらでお越しください。</p>
         </>
       )}
-      <div className="mt-5"><Summary rows={[['日時', result.when], ['担当', result.trainer], ['ご相談内容', result.concern]]} /></div>
+      <div className="mt-5"><Summary rows={[['店舗', result.place], ['日時', result.when], ['担当', result.trainer], ['ご相談内容', result.concern]]} /></div>
       <p className="mt-7 font-serif text-[20px] leading-[1.9] font-medium text-deep">うまく話せなくても大丈夫です。<br />お話を伺いながら、一緒に整理します。</p>
       <Button variant="line" arrow={false} className="mt-8" onClick={() => go('')}>トップページに戻る</Button>
     </div>

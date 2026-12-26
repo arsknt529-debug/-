@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ANY_TRAINER, bookingSettings as s, brandSettings as b, describeConcern, trainerName } from '../data/index.js'
+import { ANY_TRAINER, bookingSettings as s, describeConcern, storeBrand, storeById, trainerName } from '../data/index.js'
 import { formatDate, submitBooking } from '../services/booking.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Button, DemoNote } from '../components/ui.jsx'
@@ -22,6 +22,8 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
 
   const c = describeConcern(concernId)
   const method = s.contactMethods.find((m) => m.id === form.contact)
+  const store = storeById(form.storeId)
+  const place = `${storeBrand} ${store.name}`
   const trainer = trainerName(form.trainerId || ANY_TRAINER)
   const when = `${formatDate(form.date)} ${form.time}から 約${s.durationMinutes}分`
 
@@ -29,11 +31,11 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
     setState('sending')
     try {
       const { demo } = await submitBooking({
-        date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId,
+        storeId: form.storeId, date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId,
         name: form.name.trim(), contact: form.contact, contactValue: form.contactValue.trim(), message: form.message.trim(),
       })
       track(EVENTS.complete)
-      setResult({ demo, when, trainer, concern: c?.text ?? '当日お話を伺います' })
+      setResult({ demo, place, when, trainer, concern: c?.text ?? '当日お話を伺います' })
       replace('done')
       // 名前・連絡先・メッセージは、完了した時点で消します
       setForm(emptyForm); setConcernId(''); setQuestion('')
@@ -44,7 +46,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
     <div className="wrap pt-10">
       <h1 tabIndex={-1} className="text-[29px] leading-[1.5]">内容をご確認ください</h1>
       <div className="mt-6"><Summary rows={[
-        ['日時', when], ['場所', `${b.brand}\n${b.store}（${b.address}）`], ['担当', trainer],
+        ['店舗', [place, store.address].filter(Boolean).join('\n')], ['日時', when], ['担当', trainer],
         ['ご相談内容', c ? `${c.category}\n${c.text}` : '当日お話を伺います'], ['伝えておきたいこと', form.message.trim()],
         ['お名前', `${form.name.trim()} 様`], ['ご連絡方法', [method.label, form.contactValue.trim()].filter(Boolean).join('\n')], ['相談料金', s.price],
       ]} /></div>
