@@ -29,11 +29,15 @@ function useReveal() {
   return ref
 }
 
+// 悩みを選ぶ欄の、写真の高さ（写真と見出しで共通）
+const PHOTO_H = 'h-[300px] sm:h-[380px] lg:h-[460px]'
+
 // 冒頭の演出は、ページを開いた最初の1回だけ（戻ったときは繰り返さない）
 let played = false
 
 export default function Home({ route, back, form, update, concernId, chooseCategory, chooseDetail, consult }) {
   const category = categoryById(route.id)
+  const photo = b.photos[category?.photo ?? 'gym']
   const concern = describeConcern(concernId, form.ownConcern)
   const message = useReveal(), chooser = useReveal(), talk = useReveal()
   const show = (el) => {
@@ -75,16 +79,22 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
       </header>
 
       {/* 2. 選ぶだけの悩み：8項目 → さらに細かく */}
-      <section ref={chooser} className="reveal scroll-mt-2 pt-14 pb-16">
-        <div key={route.id} className="wrap enter" aria-live="polite">
+      <section ref={chooser} className="reveal relative overflow-hidden pb-16">
+        <div key={photo.src} aria-hidden className={`absolute inset-x-0 top-0 bg-[#33372a] ${PHOTO_H}`}>
+          {photoUrl(photo.src) && <img src={photoUrl(photo.src)} alt="" style={{ objectPosition: photo.position }} className="h-full w-full object-cover opacity-75" />}
+          <div className="absolute inset-0 bg-linear-to-b from-[#33372a]/15 via-[#33372a]/55 to-[#33372a]/95" />
+        </div>
+        <div key={route.id} className="wrap enter relative" aria-live="polite">
           {category ? (
             <>
+              <div className={`flex flex-col justify-end pb-16 text-ivory ${PHOTO_H}`}>
               <div className="flex items-center justify-between gap-3">
-                <p className="flex items-center gap-2.5 font-serif text-[19px] font-semibold text-deep"><CategoryIcon name={category.icon} size={28} />{category.title}</p>
-                <TextButton className="-mr-2 whitespace-nowrap" onClick={() => back('')}>選び直す</TextButton>
+                <p className="flex items-center gap-2.5 font-serif text-[19px] font-semibold"><CategoryIcon name={category.icon} size={28} />{category.title}</p>
+                <TextButton className="-mr-2 whitespace-nowrap text-ivory! decoration-ivory/60!" onClick={() => back('')}>選び直す</TextButton>
               </div>
-              <h2 tabIndex={-1} className="mt-3 text-[clamp(22px,6.4vw,30px)] leading-[1.5] outline-none">{category.ask}</h2>
-              <ul className="mt-7 grid grid-cols-2 gap-3">
+              <h2 tabIndex={-1} className="mt-2 text-[clamp(22px,6.4vw,30px)] leading-[1.5] outline-none">{category.ask}</h2>
+              </div>
+              <ul className="-mt-9 grid grid-cols-2 gap-3">
                 {category.options.map((text, i) => {
                   const id = `${category.id}-${i}`, on = concernId === id
                   return (
@@ -99,8 +109,10 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
             </>
           ) : (
             <>
-              <h2 tabIndex={-1} className="text-[clamp(23px,6.6vw,30px)] leading-[1.5] outline-none">気になるものを、<wbr />ひとつ選んでください</h2>
-              <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-[#cdb99f] bg-[#d8c8b2] shadow-soft">
+              <div className={`flex flex-col justify-end pb-16 text-ivory ${PHOTO_H}`}>
+                <h2 tabIndex={-1} className="text-[clamp(23px,6.6vw,30px)] leading-[1.5] outline-none">気になるものを、<wbr />ひとつ選んでください</h2>
+              </div>
+              <ul className="-mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-[#cdb99f] bg-[#d8c8b2] shadow-soft">
                 {categories.map((c) => {
                   const on = concernId.split('-')[0] === c.id
                   return (
@@ -118,11 +130,11 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
           )}
         </div>
         {/* 選択肢にない悩みの記入欄。どちらの段階でも書けて、選んだ内容と一緒に引き継ぎます */}
-        <div className="wrap">
-          <div className="mt-9 rounded-[24px] border border-[#cdb99f] px-4 pt-5 pb-4 sm:px-6">
+        <div className="wrap relative">
+          <div className="mt-9 rounded-[24px] border border-[#cdb99f] bg-sand/45 px-4 pt-5 pb-4 sm:px-6">
             <label htmlFor="own" className="block font-serif text-[20px] leading-normal font-semibold">{category ? '当てはまるものがないときは' : 'この中にないお悩みは'}</label>
             <p id="own-note" className="mt-1 text-[16px] leading-relaxed text-sub">どんなことでも、ご自由にお書きください。</p>
-            <textarea id="own" aria-describedby="own-note" rows={3} maxLength={300} value={form.ownConcern} onChange={(e) => update({ ownConcern: e.target.value })} className="field mt-3 block" placeholder="例：孫と一緒に走れる身体になりたい" />
+            <textarea id="own" aria-describedby="own-note" rows={3} maxLength={300} value={form.ownConcern} onChange={(e) => update({ ownConcern: e.target.value })} className="field mt-3 block" placeholder="例：孫と一緒に走りたい" />
             <SafetyAlert kind={checkText(form.ownConcern)} />
             {form.ownConcern.trim() && <Button className="enter mt-3" onClick={() => show(talk.current)}>この内容で相談する</Button>}
           </div>

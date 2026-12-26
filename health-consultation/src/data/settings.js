@@ -33,6 +33,8 @@ export const brandSettings = {
     hero: { src: 'hero.jpg', alt: '明るいカフェの席で、肩に手を当てる女性と検査結果を見る男性が、トレーナーに相談している様子', wall: '#f3dbbb' },
     // トレーナー欄の背景。opacity が写真の濃さ（0.5 = 50%）
     team: { src: 'team.jpg', alt: '', opacity: 0.5 },
+    // 悩みを選ぶ欄の背景。categories.js の photo で、悩みごとに変えられます
+    gym: { src: 'gym.jpg', position: '50% 60%' },
     cafe: { src: 'cafe.jpg', alt: '木のカウンターの奥にキッチンが見える、夕日の差し込むカフェスペース', position: '50% 56%' },
   },
 }

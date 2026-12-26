@@ -7,7 +7,7 @@ export const categories = [
   { id: 'posture', icon: 'PersonStanding', title: '姿勢改善', ask: 'どこが気になりますか？', options: ['猫背・巻き肩', '反り腰', '首が前に出る', '身体が硬い', '立ち姿をきれいに', UNSURE] },
   { id: 'pain', icon: 'HeartHandshake', title: '慢性痛', ask: 'どこがつらいですか？', options: ['首・肩', '腰', '膝', '股関節', 'いくつもある', UNSURE],
     note: '強い痛み、しびれ、腫れ、発熱があるときや、けがのあとの痛みは、先に医療機関を受診してください。' },
-  { id: 'food', icon: 'Soup', title: '食事・栄養', ask: 'どんなことで困っていますか？', options: ['何を食べればいい？', '間食がやめられない', '外食が多い', 'たんぱく質が不足', '時間が不規則', UNSURE] },
+  { id: 'food', icon: 'Soup', title: '食事・栄養', photo: 'cafe', ask: 'どんなことで困っていますか？', options: ['何を食べればいい？', '間食がやめられない', '外食が多い', 'たんぱく質が不足', '時間が不規則', UNSURE] },
   { id: 'sleep', icon: 'MoonStar', title: '疲れ・睡眠', ask: 'どれに近いですか？', options: ['朝から疲れている', '寝つきが悪い', '日中に眠い', 'ストレスが多い', '疲れやすくなった', UNSURE],
     note: 'つらい状態が2週間以上続くときは、医療機関にもご相談ください。' },
   { id: 'checkup', icon: 'ClipboardList', title: '健康診断', ask: '気になる数値はどれですか？', options: ['血糖値', '血圧', 'コレステロール', '内臓脂肪・腹囲', '肝機能', UNSURE],

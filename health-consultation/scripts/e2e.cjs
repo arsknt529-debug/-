@@ -54,7 +54,10 @@ const shots = process.env.SHOTS
     // 2. 3部構成だけになっていること
     assert.equal(await p.locator('main h2').count(), 3); assert.equal(await p.locator('main button').count(), 9)
     const all = await p.locator('main').innerText(); for (const t of ['本社', '所在地', 'ギモン', '質問']) assert(!all.includes(t), t)
+    const bg = () => p.locator('main section').first().locator('img').evaluate((i) => i.naturalWidth && i.src.length); const gym = await bg(); assert(gym > 0, 'ジムの写真がない')
+    await btn(p, '食事・栄養').click(); await p.waitForTimeout(150); const cafe = await bg(); assert(cafe > 0 && cafe !== gym, 'カフェの写真に替わらない'); await btn(p, '選び直す').click(); await btn(p, 'ダイエット').waitFor()
     // 選ばずに相談
+    await fresh(p)
     await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click()
     assert((await p.locator('form').innerText()).includes('当日お話を伺います'))
     // 3. 選び直し・戻る
@@ -156,7 +159,7 @@ const shots = process.env.SHOTS
     const p = await open(w); await p.evaluate(() => document.fonts.ready)
     for (const id of ['', ...d.categories.map((c) => c.id), 'trainer', 'booking']) {
       await fresh(p, '#' + id); await p.waitForTimeout(60); await layout(p, `${w}px #${id}`)
-      if (['', 'diet', 'pain', 'trainer', 'booking'].includes(id)) await shot(p, `${w}-${id || 'home'}`)
+      if (['', 'diet', 'food', 'trainer', 'booking'].includes(id)) await shot(p, `${w}-${id || 'home'}`)
     }
   }
   const half = d.categories.length / 2
