@@ -4,7 +4,7 @@ export const trainers = [
   {
     id: 'yamada-kenta',
     name: '山田 健太',
-    role: '株式会社エイトカウント 代表取締役',
+    role: '株式会社8count 代表取締役',
     qualifications: ['NSCA-CPT'],
     specialties: ['生活習慣改善', '身体機能', 'ダイエット'],
     photo: '', // src/assets/ に置いた写真のファイル名（またはURL）

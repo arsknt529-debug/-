@@ -107,7 +107,7 @@ export default function Home({ picked, chooseCategory, chooseQuestion, consult, 
         <p className="font-serif text-[17px] leading-[1.9] text-ink">{b.philosophy}</p>
         <h2 className="mt-10 text-[21px] text-ink">本社情報</h2>
         <dl className="mt-3 border-t border-[#d3c4ae] text-[16px]">
-          {b.companyInfo.map(([k, v]) => <div key={k} className="grid grid-cols-[5.5rem_1fr] border-b border-[#d3c4ae] py-3"><dt>{k}</dt><dd className="font-medium text-ink">{v}</dd></div>)}
+          {b.companyInfo.map(([k, v]) => <div key={k} className="grid grid-cols-[5.5rem_1fr] border-b border-[#d3c4ae] py-3"><dt>{k}</dt><dd className="font-medium whitespace-pre-line text-ink">{v}</dd></div>)}
         </dl>
         {hero && <p className="mt-4 text-[14px]">冒頭の写真はイメージです。</p>}
       </footer>
