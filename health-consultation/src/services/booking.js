@@ -1,8 +1,10 @@
-import { bookingSettings as s } from '../data/index.js'
+import { bookingSettings as s, contactSettings as c } from '../data/index.js'
 import { lineReady } from './line.js'
 
-// 公式LINEのIDが未設定なら、LINEでの申し込みはデモになります
-export const bookingMode = s.mode === 'line' && !lineReady() ? 'demo' : s.mode
+// 公式LINEのIDが未設定ならメールで受け付け、メールアドレスもなければデモになります
+export const bookingMode = s.mode === 'line' && !lineReady() ? (c.email ? 'mail' : 'demo') : s.mode
+// メールの申し込みからはお客様のLINEがわからないため、LINEでの返信は選べません
+export const contactMethods = s.contactMethods.filter((m) => m.id !== 'line' || bookingMode !== 'mail')
 
 export const pad = (n) => String(n).padStart(2, '0')
 export const toKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -22,7 +24,7 @@ export function isOpen(d) {
 // 予約システムとつなぐときは、ここで空き時間を取得します
 export const getSlots = () => s.slots
 
-// 公式LINEのトークに届く申し込みの文章
+// 公式LINEやメールで届く申し込みの文章
 export const applicationText = (rows) =>
   ['【15分無料相談の申し込み】', ...rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v.replace(/\n/g, ' ')}`)].join('\n')
 

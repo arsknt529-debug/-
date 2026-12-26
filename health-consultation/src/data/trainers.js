@@ -31,7 +31,7 @@ export const trainers = [
     name: '赤石 綾',
     kana: '', // 読み方を確認したら入れてください
     role: 'トレーナー',
-    storeIds: [],
+    storeIds: ['kumeda', 'fushimi', 'tamagawa', 'yoneyama'],
     qualifications: [],
     specialties: ['はじめての運動', '姿勢改善', '体力づくり'],
     career: '',

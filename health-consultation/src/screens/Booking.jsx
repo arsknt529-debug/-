@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerById, trainerName } from '../data/index.js'
-import { bookingMode, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
+import { bookingMode, contactMethods, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
-import { Button, DemoNote, En, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { Button, DemoNote, En, PhoneContact, SafetyAlert, TextButton } from '../components/ui.jsx'
 import { CafeScene, Photo } from '../components/Scenes.jsx'
 
 function Calendar({ value, onChange }) {
@@ -62,7 +62,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
   const concern = describeConcern(concernId, form.ownConcern)
   const trainer = trainerById(form.trainerId)
   const elsewhere = form.storeId && trainer?.storeIds.length > 0 && !trainer.storeIds.includes(form.storeId)
-  const method = s.contactMethods.find((c) => c.id === form.contact)
+  const method = contactMethods.find((c) => c.id === form.contact)
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const show = (el) => el?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
 
@@ -83,6 +83,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         <h1 tabIndex={-1} className="mt-2 text-[31px] leading-[1.5]">15分だけ、<br />あなたの健康のために。</h1>
         <p className="mt-5">健康について、誰かに相談できる場所がある。<br />そんな地域を、私たちは目指しています。</p>
         <Button variant="line" arrow={false} className="mt-6" onClick={() => show(formRef.current)}>すぐに店舗と日時を選ぶ</Button>
+        <PhoneContact className="mt-3" />
 
         <h2 className="mt-11 text-[21px]">15分間でできること</h2>
         <ul className="mt-3 grid gap-2.5">
@@ -173,8 +174,8 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
 
         <fieldset id="f-contact" className="scroll-mt-28">
           <legend className="font-serif text-[21px] font-semibold">ご連絡方法</legend>
-          <div className="mt-3 grid grid-cols-3 gap-2.5">
-            {s.contactMethods.map((c) => (
+          <div className={`mt-3 grid gap-2.5 ${contactMethods.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+            {contactMethods.map((c) => (
               <label key={c.id} className={`press relative grid min-h-14 cursor-pointer place-items-center rounded-2xl text-[16px] tracking-normal has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-terra ${form.contact === c.id ? 'bg-deep font-bold text-ivory' : 'bg-ivory shadow-soft'}`}>
                 <input id={`contact-${c.id}`} type="radio" name="contact" className="absolute inset-0 opacity-0" checked={form.contact === c.id} onChange={() => update({ contact: c.id, contactValue: '' })} />{c.label}
               </label>

@@ -75,6 +75,7 @@ const shots = process.env.SHOTS
     await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6); await shot(p, 'booking-errors')
     for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
     await p.getByText('担当が変わる場合があります').waitFor(); await btn(p, '清水町伏見').click(); assert.equal(await p.getByText('担当が変わる場合があります').count(), 0)
+    assert.equal(await p.locator('a[href="tel:08067627829"]').count(), 1); assert.equal(await p.getByText('公式LINE', { exact: true }).count(), 0)
     await btn(p, '次の月').click(); await day(p).click()
     const month = await p.locator('#f-date button[aria-pressed]').evaluateAll((l) => [l.length, l.filter((b) => !b.disabled).length]); assert(month[1] >= Math.min(14, month[0]), '休みの日がある')
     const times = await p.locator('#f-time button').allInnerTexts(); assert.equal(times.length, 17); assert.equal(times[0], '7:00'); assert.equal(times.at(-1), '23:00')
@@ -89,18 +90,23 @@ const shots = process.env.SHOTS
     await p.getByLabel('お電話番号').fill('０９０-0000-0000'); await btn(p, '入力内容を確認する').click()
     await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor()
     const conf = await p.locator('main').innerText()
-    for (const t of ['清水町伏見', '伏見803-4', '14:00', '清水 大智', '大幅に減量したい', '米山 様', '運動は苦手です', '申し込みは送信されません']) assert(conf.includes(t), t)
+    for (const t of ['清水町伏見', '伏見803-4', '14:00', '清水 大智', '大幅に減量したい', '米山 様', '運動は苦手です', 'メールで申し込む']) assert(conf.includes(t), t)
     await layout(p, '確認'); await shot(p, 'confirm')
     await btn(p, '内容を修正する').click(); assert.equal(await p.getByLabel('お名前').inputValue(), '米山')
-    await btn(p, '入力内容を確認する').click(); await btn(p, 'この日時で申し込む（デモ）').click()
-    await p.getByText('申し込みは送信されていません。').waitFor(); assert((await p.locator('h1').innerText()).includes('担当から返信いたしますので'))
+    await btn(p, '入力内容を確認する').click(); const link = p.getByRole('link', { name: 'メールで申し込む' }), href = await link.getAttribute('href')
+    assert(href.startsWith('mailto:info@xcountfit.com?')); const body = decodeURIComponent(href)
+    for (const t of ['清水町伏見', '14:00から', '清水 大智', '大幅に減量したい', '米山', '運動は苦手です', '電話 ０９０']) assert(body.includes(t), 'メール: ' + t)
+    await link.click(); await p.getByText('まだ送信されていません').waitFor(); assert((await p.locator('h1').innerText()).includes('メールの送信ボタンで'))
+    assert.equal(await p.getByRole('link', { name: 'メールをもう一度開く' }).getAttribute('href'), href); assert.equal(await p.locator('a[href="tel:08067627829"]').count(), 1); await p.getByText('info@xcountfit.com', { exact: true }).waitFor()
+    await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await btn(p, '申し込みの内容をコピー').click(); await p.getByText('コピーしました。').waitFor(); assert((await p.evaluate(() => navigator.clipboard.readText())).includes('清水町伏見'))
+    assert(!(await p.locator('main').innerText()).includes('デモ'))
     await layout(p, '完了'); await shot(p, 'done')
     await p.goBack(); await p.waitForTimeout(150); assert(!(await p.locator('main').innerText()).includes('米山 様'))
     assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length), 0)
     // 直接リンク・不正なURL
     for (const [h, t] of [['#confirm', '15分だけ'], ['#done', 'その悩み'], ['#diet-3', 'その悩み'], ['#pain', 'その悩み']]) { await fresh(p, h); await p.waitForTimeout(150); assert((await p.locator('h1').innerText()).includes(t), h) }
     await p.getByText('どこがつらいですか？').waitFor(); await btn(p, '選び直す').click(); await btn(p, '姿勢改善').waitFor()
-    console.log('予約デモ・直接リンク OK')
+    console.log('メールでの申し込み・電話・直接リンク OK')
   }
 
   // 自由記入：選ばずに書く・選んだうえで書く → 申し込みまで引き継ぐ
@@ -113,7 +119,7 @@ const shots = process.env.SHOTS
     await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click(); let f = await p.locator('form').innerText(); assert(f.includes('そのほかのお悩み') && f.includes(NOTE))
     await btn(p, '悩みを選び直す').click(); await btn(p, 'ダイエット').click(); assert.equal(await p.getByLabel('当てはまるものがないときは').inputValue(), NOTE)
     await btn(p, '長期でじっくり').click(); await p.waitForTimeout(400); await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click()
-    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await day(p).click(); await btn(p, '7:00').click(); await p.getByLabel('お名前').fill('米山'); await p.getByText('公式LINE', { exact: true }).click(); await p.getByLabel('内容を確認し、同意します').check()
+    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await day(p).click(); await btn(p, '7:00').click(); await p.getByLabel('お名前').fill('米山'); await p.getByText('メール', { exact: true }).click(); await p.getByLabel('メールアドレス').fill('a@example.com'); await p.getByLabel('内容を確認し、同意します').check()
     await btn(p, '入力内容を確認する').click(); await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor(); f = await p.locator('main').innerText(); assert(f.includes('長期でじっくり') && f.includes(NOTE))
     await btn(p, '内容を修正する').click(); await btn(p, '内容を伝えない').click(); assert(!(await p.locator('form').innerText()).includes(NOTE))
     console.log('自由記入 → 申し込みへの引き継ぎ OK')

@@ -38,8 +38,10 @@ export const brandSettings = {
 }
 
 export const contactSettings = {
+  email: 'info@xcountfit.com', // 無料相談の申し込みが届くメールアドレス
+  phone: '080-6762-7829',
   // 公式LINEのID（例：'@xxxxxxx'）。入れると、無料相談の申し込みが公式LINEのトークに届くようになります。
-  // お客様の画面で文章入りのトークが開き、送信はご本人が押します。空のあいだはデモです。
+  // お客様の画面で文章入りのトークが開き、送信はご本人が押します。空のあいだは、上のメールアドレスで受け付けます。
   lineOfficialId: '',
   liffId: '', // LINE LIFF 連携用（将来）
   emergency: {
@@ -52,7 +54,7 @@ export const contactSettings = {
 }
 
 export const bookingSettings = {
-  // 'line'：公式LINEで申し込む（上の lineOfficialId が空ならデモ）／ 'demo'：送信しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信
+  // 'line'：公式LINEで申し込む（上の lineOfficialId が空ならメール）／ 'demo'：送信しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信
   mode: 'line',
   // 申し込みのあと、お客様に伝えるメッセージ（公式LINEの応答メッセージにも同じ文を設定してください）
   replyMessage: 'お申し込みありがとうございます。\n担当から返信いたしますので、お待ちください。',

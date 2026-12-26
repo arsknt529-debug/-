@@ -47,7 +47,7 @@ export default function Trainer({ form, update, go, concernId }) {
                 </dl>
                 {t.message.map((m) => <p key={m} className="mb-4 font-serif text-[17px] leading-[1.8] font-medium">「{m}」</p>)}
                 {t.about && <p className="mb-4 leading-[1.8]">{t.about}</p>}
-                {t.draft && <p className="mb-4 text-[15px] text-sub">※プロフィールは準備中のため、仮の内容です。</p>}
+                {t.draft && <p className="mb-4 text-[15px] text-sub">※得意分野と紹介文は準備中のため、仮の内容です。</p>}
                 {t.paused
                   ? <p className="rounded-2xl bg-sand px-4 py-4 text-center font-medium">現在、新規受付を休止しています</p>
                   : <Button aria-describedby={`t-${t.id}`} onClick={() => choose(t.id)}>このトレーナーに相談する</Button>}

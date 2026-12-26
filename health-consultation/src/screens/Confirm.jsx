@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ANY_TRAINER, bookingSettings as s, describeConcern, storeBrand, storeById, trainerName } from '../data/index.js'
-import { applicationText, bookingMode, formatDate, submitBooking } from '../services/booking.js'
+import { applicationText, bookingMode, contactMethods, formatDate, submitBooking } from '../services/booking.js'
 import { lineUrl } from '../services/line.js'
+import { mailUrl } from '../services/mail.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Button, DemoNote } from '../components/ui.jsx'
 import { emptyForm } from '../App.jsx'
@@ -22,7 +23,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
   if (!valid) return null
 
   const c = describeConcern(concernId, form.ownConcern)
-  const method = s.contactMethods.find((m) => m.id === form.contact)
+  const method = contactMethods.find((m) => m.id === form.contact)
   const store = storeById(form.storeId)
   const place = `${storeBrand} ${store.name}`
   const trainer = trainerName(form.trainerId || ANY_TRAINER)
@@ -63,6 +64,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
         {bookingMode === 'demo' && <DemoNote>次へ進んでも、申し込みは送信されません。入力内容はどこにも送られません。</DemoNote>}
         {bookingMode === 'url' && <><Button href={s.externalUrl}>予約ページで日時を確定する</Button><p className="text-[16px] text-sub">外部の予約ページが開きます。予約は、そちらで完了したときに成立します。</p></>}
         {bookingMode === 'line' && <><Button href={lineUrl(text)} onClick={() => setTimeout(() => finish(lineUrl(text)), 300)}>この日時で申し込む</Button><p className="text-[16px] text-sub">公式LINEのトークが開きます。文章はそのままで、送信ボタンを押してください。</p></>}
+        {bookingMode === 'mail' && <><Button href={mailUrl(text)} onClick={() => setTimeout(() => finish(mailUrl(text)), 300)}>メールで申し込む</Button><p className="text-[16px] text-sub">内容の入ったメールが開きます。文章はそのままで、送信ボタンを押してください。</p></>}
         {['demo', 'api'].includes(bookingMode) && <Button disabled={state === 'sending'} onClick={submit}>{state === 'sending' ? '送信しています' : bookingMode === 'demo' ? 'この日時で申し込む（デモ）' : 'この日時で申し込む'}</Button>}
         {state === 'error' && <p role="alert" className="font-medium text-[#8f3d22]">送信できませんでした。申し込みはまだ届いていません。通信環境を確認して、もう一度お試しください。</p>}
         <Button variant="line" arrow={false} onClick={() => back('booking')}>内容を修正する</Button>

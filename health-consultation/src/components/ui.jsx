@@ -10,7 +10,7 @@ export function Button({ children, variant = 'main', arrow = variant === 'main' 
   const cls = `press flex min-h-[60px] w-full items-center justify-center gap-3 rounded-[20px] px-5 py-3 text-center text-[18px] leading-snug font-medium disabled:opacity-60 ${look} ${className}`
   const body = <><span>{children}</span>{arrow && <ArrowRight size={20} strokeWidth={1.5} className="shrink-0" aria-hidden />}</>
   return href
-    ? <a href={href} target="_blank" rel="noreferrer" className={cls} {...rest}>{body}</a>
+    ? <a href={href} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noreferrer' })} className={cls} {...rest}>{body}</a>
     : <button type="button" className={cls} {...rest}>{body}</button>
 }
 
@@ -82,3 +82,8 @@ export function SafetyAlert({ kind }) {
     </div>
   )
 }
+
+// お電話での受付
+export const PhoneContact = ({ className = '' }) => contactSettings.phone && (
+  <div className={className}><Tel number={contactSettings.phone}>お電話でもお申し込みいただけます</Tel></div>
+)
