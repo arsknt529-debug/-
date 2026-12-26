@@ -1,4 +1,4 @@
-import { ANY_TRAINER, brandSettings, trainers } from '../data/index.js'
+import { ANY_TRAINER, brandSettings, storeById, trainers } from '../data/index.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Button } from '../components/ui.jsx'
 import { Photo, PortraitFrame, TeamBackdrop } from '../components/Scenes.jsx'
@@ -18,27 +18,39 @@ export default function Trainer({ form, update, go }) {
     </section>
     <div className="wrap">
 
-      {trainers.map((t) => (
-        <section key={t.id} className="mt-9 overflow-hidden rounded-[24px] bg-ivory shadow-soft">
-          <div className="relative">
-            <Photo photo={{ src: t.photo, alt: `${t.name}の写真` }} fallback={PortraitFrame} className="aspect-[4/3]" />
-            {!t.photo && <p className="absolute top-3 left-3 rounded-lg bg-ivory px-3 py-1 text-[14px] text-sub">写真は準備中です</p>}
-          </div>
-          <div className="p-6">
-            <h2 className="text-[27px] leading-tight tracking-[0.08em]">{t.name}</h2>
-            <p className="mt-1.5 text-[16px] text-sub">{t.role}</p>
-            <dl className="mt-5 grid grid-cols-[5.5rem_1fr] gap-y-2 border-y border-sand py-4 text-[16px]">
-              <dt className="text-sub">資格</dt><dd>{t.qualifications.join('、')}</dd>
-              <dt className="text-sub">得意分野</dt><dd>{t.specialties.join('・')}</dd>
-            </dl>
-            <div className="mt-5 grid gap-3 font-serif text-[18px] leading-[1.9] font-medium">
-              {t.message.map((m) => <p key={m} className="whitespace-pre-line">{m}</p>)}
-            </div>
-            <Button className="mt-6" onClick={() => choose(t.id)}>このトレーナーに相談する</Button>
-            {form.trainerId === t.id && <p className="mt-2 text-center text-[15px] text-deep">現在選択中です</p>}
-          </div>
-        </section>
-      ))}
+      <h2 className="mt-10 text-[23px] leading-normal">相談したいトレーナーを<wbr />お選びください</h2>
+      <ul className="mt-5 grid gap-5">
+        {trainers.map((t) => {
+          const on = form.trainerId === t.id
+          const facts = [['資格', t.qualifications.join('、')], ['得意分野', t.specialties.join('・')], ['経歴', t.career]].filter(([, v]) => v)
+          return (
+            <li key={t.id} className={`rounded-[24px] bg-ivory p-4 shadow-soft sm:p-6 ${on ? 'ring-2 ring-deep' : ''}`}>
+              <div className="grid grid-cols-[42%_1fr] items-center gap-4 sm:gap-7">
+                <Photo photo={{ src: t.photo, alt: `${t.name}トレーナーの写真` }} fallback={PortraitFrame} className="aspect-[4/5] rounded-[16px]" />
+                <div>
+                  <h3 id={`t-${t.id}`} className="text-[23px] leading-tight tracking-[0.04em] whitespace-nowrap max-[350px]:text-[20px] sm:text-[28px]">{t.name}</h3>
+                  <p lang="en" className="mt-1 font-en text-[15px] leading-snug font-semibold text-sub">{t.kana}</p>
+                  <p className="mt-2 text-[15px] leading-snug font-medium tracking-normal text-deep max-[350px]:text-[14px]">{t.role}</p>
+                  {t.storeIds.length > 0 && (
+                    <div className="mt-3 border-t border-sand pt-2.5 text-[15px] leading-relaxed tracking-normal">
+                      <p className="text-[14px] text-sub">在籍店舗</p>
+                      <ul>{t.storeIds.map((id) => <li key={id}>・{storeById(id).name}</li>)}</ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="px-1 pt-4">
+                <dl className="mb-4 grid gap-1 text-[16px] leading-relaxed tracking-normal">
+                  {facts.map(([k, v]) => <div key={k} className="grid grid-cols-[4.75rem_1fr]"><dt className="text-sub">{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+                {t.message.map((m) => <p key={m} className="mb-4 font-serif text-[17px] leading-[1.8] font-medium">「{m}」</p>)}
+                <Button aria-describedby={`t-${t.id}`} onClick={() => choose(t.id)}>このトレーナーに相談する</Button>
+                {on && <p className="mt-2 text-center text-[15px] text-deep">現在選択中です</p>}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
 
       <section className="mt-8">
         <h2 className="text-[20px]">どなたでも大丈夫な方は</h2>

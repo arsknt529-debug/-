@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
-import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerName } from '../data/index.js'
+import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerById, trainerName } from '../data/index.js'
 import { bookingMode, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
 import { Button, DemoNote, En, TextButton } from '../components/ui.jsx'
@@ -61,6 +61,8 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
   const formRef = useRef(null)
   const errors = tried ? validate(form) : {}
   const concern = describeConcern(concernId)
+  const trainer = trainerById(form.trainerId)
+  const elsewhere = form.storeId && trainer?.storeIds.length > 0 && !trainer.storeIds.includes(form.storeId)
   const method = s.contactMethods.find((c) => c.id === form.contact)
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const show = (el) => el?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
@@ -116,6 +118,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
             ))}
           </div>
           {storeById(form.storeId)?.address && <p className="mt-3 text-[16px] text-sub">所在地：{storeById(form.storeId).address}</p>}
+          {elsewhere && <p role="status" className="mt-3 rounded-2xl bg-sand px-4 py-3 text-[16px]">{trainer.name}トレーナーの在籍は、{trainer.storeIds.map((id) => storeById(id).name).join('、')}です。この店舗では、担当が変わる場合があります。</p>}
           <Err>{errors.store}</Err>
         </section>
 

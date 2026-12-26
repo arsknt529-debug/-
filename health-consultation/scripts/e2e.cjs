@@ -17,6 +17,7 @@ const shots = process.env.SHOTS
     return p
   }
   const btn = (p, name, exact = true) => p.getByRole('button', { name, exact }).first()
+  const pick = (p, name) => p.locator('main > div > ul > li', { hasText: name }).getByRole('button', { name: 'このトレーナーに相談する' })
   const h1 = (p) => p.locator('h1').innerText()
   const layout = async (p, label) => {
     const r = await p.evaluate(() => {
@@ -41,10 +42,10 @@ const shots = process.env.SHOTS
       await btn(p, q.text, false).click()
       await p.waitForFunction((t) => document.querySelector('h1').innerText === t, d.answers[q.id].title)
       await btn(p, 'トレーナーに15分無料で相談する').click()
-      await btn(p, n % 2 ? '担当者におまかせ' : 'このトレーナーに相談する').click()
+      const t = d.trainers[n % 5]; await (t ? pick(p, t.name) : btn(p, '担当者におまかせ')).click()
       await p.getByText('担当とご相談内容').waitFor()
       const card = await p.locator('form').innerText()
-      assert(card.includes(q.text) && card.includes(c.title) && card.includes(n % 2 ? '担当者におまかせ' : '山田 健太'), q.id)
+      assert(card.includes(q.text) && card.includes(c.title) && card.includes(t ? t.name : '担当者におまかせ'), q.id)
       n++
     }
     // カテゴリー末尾の2つのボタン
@@ -85,12 +86,12 @@ const shots = process.env.SHOTS
   // 3. 予約：未入力エラー → 入力 → 確認 → 修正 → 完了デモ
   await btn(p, 'ダイエット・体型', false).click(); await btn(p, 'お腹周りのお肉が気になる').click()
   await btn(p, 'トレーナーに15分無料で相談する').click()
-  await btn(p, 'このトレーナーに相談する').click(); await p.getByText('担当とご相談内容').waitFor()
+  assert.equal(await p.locator('main img[alt$=トレーナーの写真]').evaluateAll((l) => l.filter((i) => i.naturalWidth > 0).length), 4); await pick(p, '清水 大智').click(); await p.getByText('担当とご相談内容').waitFor()
   assert.equal(await p.locator('.fixed').count(), 0)
   await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6)
   await shot(p, 'booking-errors')
   for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
-  await btn(p, '清水町伏見').click()
+  await p.getByText('担当が変わる場合があります').waitFor(); await btn(p, '清水町伏見').click(); assert.equal(await p.getByText('担当が変わる場合があります').count(), 0)
   await btn(p, '次の月').click(); await p.locator('#f-date button[aria-pressed]:not([disabled])').first().click()
   await btn(p, '14:00').click()
   await p.getByLabel('お名前').fill('米山'); await p.getByText('電話', { exact: true }).click()
@@ -99,7 +100,7 @@ const shots = process.env.SHOTS
   await p.getByLabel('お電話番号').fill('０９０-0000-0000'); await btn(p, '入力内容を確認する').click()
   await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor()
   const conf = await p.locator('main').innerText()
-  for (const t of ['清水町伏見', '14:00', '山田 健太', 'お腹周りのお肉が気になる', '米山 様', '申し込みは送信されません']) assert(conf.includes(t), t)
+  for (const t of ['清水町伏見', '14:00', '清水 大智', '伏見803-4', 'お腹周りのお肉が気になる', '米山 様', '申し込みは送信されません']) assert(conf.includes(t), t)
   await layout(p, '確認'); await shot(p, 'confirm')
   await btn(p, '内容を修正する').click(); assert.equal(await p.getByLabel('お名前').inputValue(), '米山'); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), '清水町伏見')
   await btn(p, '入力内容を確認する').click(); await btn(p, 'この日時で申し込む（デモ）').click()
