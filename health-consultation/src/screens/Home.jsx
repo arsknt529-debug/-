@@ -7,40 +7,30 @@ import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
 
 const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
 
-const CompanyTitle = ({ className }) => (
-  <>
-    <h1 tabIndex={-1} className={`leading-tight tracking-[0.02em] whitespace-nowrap ${className}`}>{b.company}</h1>
-    <p className="mt-2 text-[16px] leading-snug font-medium">{b.address}</p>
-    <p lang="en" className="mt-1.5 font-en text-[16px] leading-snug font-semibold tracking-[0.16em]">{b.brand}</p>
-  </>
-)
-
 const PROMISES = ['相談無料', '入会不要', '相談だけでもOK']
 
 export default function Home({ picked, chooseCategory, chooseQuestion, consult, go }) {
   return (
     <>
-      {/* 会社名と所在地を一番上に。背景は相談の場面 */}
-      <header data-cta className="relative">
-        {hero ? (
-          // スマートフォンは「社名 → 写真」、PCは写真の左の壁に社名を重ねる
-          <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
-            <div className="relative z-1 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-2 text-center lg:absolute lg:top-[9vw] lg:left-[3vw] lg:p-0 lg:text-left">
-              <CompanyTitle className="text-[clamp(25px,7.9vw,42px)] lg:text-[2.85vw]" />
-            </div>
-            <img src={hero} alt={b.photos.hero.alt} className="block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]" />
+      {/* スマートフォンは「見出し → 写真」、PCは写真の左の壁に見出しを重ねる */}
+      <header data-cta>
+        <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
+          <div className="relative z-1 mx-auto max-w-[42rem] px-6 pt-[calc(2rem+env(safe-area-inset-top))] pb-1 lg:absolute lg:top-[5.5vw] lg:left-[3.5vw] lg:p-0">
+            <h1 tabIndex={-1} className="text-[clamp(36px,11.4vw,60px)] leading-[1.32] tracking-[0.03em] whitespace-nowrap lg:text-[4.5vw]">
+              {b.hero.title.map((t) => <span key={t} className="block">{t}</span>)}
+            </h1>
+            <p className="mt-3 text-[16px] leading-snug font-medium max-[350px]:text-[15px] lg:text-[max(16px,1.35vw)]">{b.hero.topics}</p>
+            <p className="mt-4 font-serif text-[24px] leading-snug font-semibold tracking-[0.08em] text-deep lg:text-[2.1vw]">{b.service}</p>
           </div>
-        ) : (
-          <>
-            <Photo fallback={RoomScene} className="h-[calc(clamp(440px,58svh,540px)+env(safe-area-inset-top))] md:h-[max(620px,52vw)]" />
-            <div className="absolute inset-x-0 top-0 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] text-center">
-              <CompanyTitle className="text-[clamp(25px,7.9vw,42px)]" />
-            </div>
-          </>
-        )}
-        <div className="bg-ivory px-4 py-4 text-center">
-          <p className="font-serif text-[23px] leading-snug font-semibold tracking-[0.08em]">{b.service}</p>
-          <p className="mt-0.5 font-serif text-[16px] leading-relaxed font-medium">あなたの健康に、<wbr />もっと身近な存在を。</p>
+          {hero
+            ? <img src={hero} alt={b.photos.hero.alt} className="block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]" />
+            : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
+        </div>
+        <div className="bg-ivory py-9">
+          <div className="wrap">
+            <h2 className="text-[clamp(21px,6.1vw,30px)] leading-[1.6]">{b.hero.messageTitle}</h2>
+            <p className="mt-2.5">{b.hero.message}</p>
+          </div>
         </div>
       </header>
 
@@ -115,7 +105,10 @@ export default function Home({ picked, chooseCategory, chooseQuestion, consult, 
 
       <footer className="wrap pt-10 pb-4 text-[15px] leading-relaxed text-sub">
         <p className="font-serif text-[17px] leading-[1.9] text-ink">{b.philosophy}</p>
-        <p className="mt-6">{b.company}<br />{b.brand} {b.store}<br />{b.address}</p>
+        <h2 className="mt-10 text-[21px] text-ink">本社情報</h2>
+        <dl className="mt-3 border-t border-[#d3c4ae] text-[16px]">
+          {b.companyInfo.map(([k, v]) => <div key={k} className="grid grid-cols-[5.5rem_1fr] border-b border-[#d3c4ae] py-3"><dt>{k}</dt><dd className="font-medium text-ink">{v}</dd></div>)}
+        </dl>
         {hero && <p className="mt-4 text-[14px]">冒頭の写真はイメージです。</p>}
       </footer>
     </>

@@ -121,7 +121,7 @@ const shots = process.env.SHOTS
   assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length), 0)
 
   // 5. 直接リンク・不正なURL
-  for (const [h, t] of [['#confirm', '15分だけ'], ['#done', '株式会社エイトカウント'], ['#zzz', '株式会社エイトカウント'], ['#posture-2', '腰に違和感']]) {
+  for (const [h, t] of [['#confirm', '15分だけ'], ['#done', 'その悩み'], ['#zzz', 'その悩み'], ['#posture-2', '腰に違和感']]) {
     await p.goto('about:blank'); await p.goto(url + h); await p.waitForTimeout(200); assert((await h1(p)).includes(t), h)
   }
   await btn(p, '戻る').click(); await p.getByText('こんなこと').waitFor()
