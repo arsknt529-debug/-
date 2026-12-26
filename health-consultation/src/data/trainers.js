@@ -27,16 +27,19 @@ export const trainers = [
     message: ['痛みで動けない、動きづらい人を1人でも無くしたいと思い、パーソナルトレーナーになることを決断しました。'],
   },
   {
-    id: 'suzuki-kenshirou',
-    name: '鈴木 拳士郎',
-    kana: 'Kenshirou Suzuki',
-    role: 'アシスタントトレーナー',
+    id: 'akaishi',
+    name: '赤石 綾',
+    kana: '', // 読み方を確認したら入れてください
+    role: 'トレーナー',
     storeIds: [],
     qualifications: [],
-    specialties: [],
-    career: '元プロサッカー選手',
-    photo: 'suzuki.jpg',
+    specialties: ['はじめての運動', '姿勢改善', '体力づくり'],
+    career: '',
+    photo: 'akaishi.jpg',
     message: [],
+    // 推測で書いた仮の紹介文。本人に確認したら内容を直し、draft を消してください（画面の「仮の内容」の表示も消えます）
+    about: '明るい笑顔で、運動が久しぶりの方にも、ひとりひとりのペースに合わせて寄り添います。',
+    draft: true,
   },
   {
     id: 'yamada-kenta',
@@ -48,11 +51,12 @@ export const trainers = [
     specialties: ['生活習慣改善', '身体機能', 'ダイエット'],
     career: '陸上競技10年、ブレイクダンス4年',
     photo: 'yamada.jpg',
+    paused: true, // 新規受付を休止中。再開するときは、この行を消してください
     message: ['何から始めたらいいかわからない。そんな方にこそ、気軽にお越しいただきたいと考えています。まずはお話を聞かせてください。'],
   },
 ]
 
 // 「担当者におまかせ」
 export const ANY_TRAINER = 'any'
-export const trainerById = (id) => trainers.find((t) => t.id === id)
-export const trainerName = (id) => (id === ANY_TRAINER ? '担当者におまかせ' : trainerById(id)?.name ?? '')
+export const trainerById = (id) => trainers.find((t) => t.id === id && !t.paused)
+export const trainerName = (id) => trainerById(id)?.name ?? '担当者におまかせ'

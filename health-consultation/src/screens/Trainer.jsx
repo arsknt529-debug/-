@@ -23,7 +23,7 @@ export default function Trainer({ form, update, go, concernId }) {
       <h2 className="mt-9 text-[23px] leading-normal">相談したいトレーナーを<wbr />お選びください</h2>
       <ul className="mt-5 grid gap-5">
         {trainers.map((t) => {
-          const on = form.trainerId === t.id
+          const on = !t.paused && form.trainerId === t.id
           const facts = [['資格', t.qualifications.join('、')], ['得意分野', t.specialties.join('・')], ['経歴', t.career]].filter(([, v]) => v)
           return (
             <li key={t.id} className={`rounded-[24px] bg-ivory p-4 shadow-soft sm:p-6 ${on ? 'ring-2 ring-deep' : ''}`}>
@@ -31,7 +31,7 @@ export default function Trainer({ form, update, go, concernId }) {
                 <Photo photo={{ src: t.photo, alt: `${t.name}トレーナーの写真` }} fallback={PortraitFrame} className="aspect-[4/5] rounded-[16px]" />
                 <div>
                   <h3 id={`t-${t.id}`} className="text-[23px] leading-tight tracking-[0.04em] whitespace-nowrap max-[350px]:text-[20px] sm:text-[28px]">{t.name}</h3>
-                  <p lang="en" className="mt-1 font-en text-[15px] leading-snug font-semibold text-sub">{t.kana}</p>
+                  {t.kana && <p lang="en" className="mt-1 font-en text-[15px] leading-snug font-semibold text-sub">{t.kana}</p>}
                   <p className="mt-2 text-[15px] leading-snug font-medium tracking-normal text-deep max-[350px]:text-[14px]">{t.role}</p>
                   {t.storeIds.length > 0 && (
                     <div className="mt-3 border-t border-sand pt-2.5 text-[15px] leading-relaxed tracking-normal">
@@ -46,7 +46,11 @@ export default function Trainer({ form, update, go, concernId }) {
                   {facts.map(([k, v]) => <div key={k} className="grid grid-cols-[4.75rem_1fr]"><dt className="text-sub">{k}</dt><dd>{v}</dd></div>)}
                 </dl>
                 {t.message.map((m) => <p key={m} className="mb-4 font-serif text-[17px] leading-[1.8] font-medium">「{m}」</p>)}
-                <Button aria-describedby={`t-${t.id}`} onClick={() => choose(t.id)}>このトレーナーに相談する</Button>
+                {t.about && <p className="mb-4 leading-[1.8]">{t.about}</p>}
+                {t.draft && <p className="mb-4 text-[15px] text-sub">※プロフィールは準備中のため、仮の内容です。</p>}
+                {t.paused
+                  ? <p className="rounded-2xl bg-sand px-4 py-4 text-center font-medium">現在、新規受付を休止しています</p>
+                  : <Button aria-describedby={`t-${t.id}`} onClick={() => choose(t.id)}>このトレーナーに相談する</Button>}
                 {on && <p className="mt-2 text-center text-[15px] text-deep">現在選択中です</p>}
               </div>
             </li>

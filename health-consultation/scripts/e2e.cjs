@@ -43,7 +43,7 @@ const shots = process.env.SHOTS
       await p.waitForTimeout(400); assert(await inView(p, 'トレーナーに相談する'), `${c.id}: 相談ボタンが見える位置に来ない`)
       await btn(p, 'トレーナーに相談する').click()
       await p.getByText(`${c.title}／${text}`).waitFor()
-      const t = d.trainers[i % 5]; await (t ? pick(p, t.name) : btn(p, '担当者におまかせ')).click()
+      const t = [...d.trainers.filter((x) => !x.paused), null][i % 4]; await (t ? pick(p, t.name) : btn(p, '担当者におまかせ')).click()
       const card = await p.locator('form').innerText()
       assert(card.includes(c.title) && card.includes(text) && card.includes(t ? t.name : '担当者におまかせ'), `${c.id}-${i}`)
     }
@@ -69,7 +69,9 @@ const shots = process.env.SHOTS
     // 4. 予約デモ
     await fresh(p); await btn(p, 'ダイエット').click(); await btn(p, '大幅に減量したい').click(); await btn(p, 'トレーナーに相談する').click()
     assert.equal(await p.locator('main img[alt$=トレーナーの写真]').evaluateAll((l) => l.filter((i) => i.naturalWidth > 0).length), 4)
+    assert.equal(await btn(p, 'このトレーナーに相談する').count(), 1); assert.equal(await pick(p, '山田 健太').count(), 0); await p.getByText('現在、新規受付を休止しています').waitFor(); assert(!(await p.locator('main').innerText()).includes('鈴木'))
     await pick(p, '清水 大智').click(); await p.getByText('担当とご相談内容').waitFor()
+    assert(await p.locator('main img[alt*=店内]').evaluate((i) => i.naturalWidth > 0))
     await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6); await shot(p, 'booking-errors')
     for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
     await p.getByText('担当が変わる場合があります').waitFor(); await btn(p, '清水町伏見').click(); assert.equal(await p.getByText('担当が変わる場合があります').count(), 0)
@@ -117,7 +119,7 @@ const shots = process.env.SHOTS
     const p = await open(w); await p.evaluate(() => document.fonts.ready)
     for (const id of ['', ...d.categories.map((c) => c.id), 'trainer', 'booking']) {
       await fresh(p, '#' + id); await p.waitForTimeout(60); await layout(p, `${w}px #${id}`)
-      if (['', 'diet', 'pain', 'trainer'].includes(id)) await shot(p, `${w}-${id || 'home'}`)
+      if (['', 'diet', 'pain', 'trainer', 'booking'].includes(id)) await shot(p, `${w}-${id || 'home'}`)
     }
   }
   const half = d.categories.length / 2
