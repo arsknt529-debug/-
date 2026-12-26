@@ -23,7 +23,7 @@ export const brandSettings = {
     ['代表者', '代表取締役 山田 健太'],
     ['所在地', '静岡県駿東郡清水町久米田59-1\nヨーロピアンいづみ101'],
     ['事業内容', 'パーソナルジム、ウェルネスカフェ、エステ'],
-    ['店舗', [storeBrand, ...stores.map((s) => s.name)].join('\n')],
+    ['店舗', [storeBrand, ...stores.map((s) => `・${s.name}`)].join('\n')],
   ],
   philosophy:
     '健康でいることが、自分自身を愛することにつながり、その愛が大切な人へと広がる社会をつくる。',
@@ -49,9 +49,9 @@ export const brandSettings = {
 }
 
 export const contactSettings = {
-  // 'demo'：送信しない ／ 'line'：公式LINEのトーク画面を文章入りで開く（送信は本人が押す）
-  mode: 'demo',
-  lineOfficialId: '', // 例：'@xxxxxxx'
+  // 公式LINEのID（例：'@xxxxxxx'）。入れると、無料相談の申し込みと質問が公式LINEのトークに届くようになります。
+  // お客様の画面で文章入りのトークが開き、送信はご本人が押します。空のあいだはデモです。
+  lineOfficialId: '',
   liffId: '', // LINE LIFF 連携用（将来）
   maxLength: 500,
   emergency: {
@@ -64,8 +64,10 @@ export const contactSettings = {
 }
 
 export const bookingSettings = {
-  // 'demo'：予約しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信
-  mode: 'demo',
+  // 'line'：公式LINEで申し込む（上の lineOfficialId が空ならデモ）／ 'demo'：送信しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信
+  mode: 'line',
+  // 申し込みのあと、お客様に伝えるメッセージ（公式LINEの応答メッセージにも同じ文を設定してください）
+  replyMessage: 'お申し込みありがとうございます。\n担当から返信いたしますので、お待ちください。',
   externalUrl: '',
   apiEndpoint: '', // 自社サーバーの受付URL。Googleカレンダー等の認証は必ずサーバー側で行う
   durationMinutes: 15,

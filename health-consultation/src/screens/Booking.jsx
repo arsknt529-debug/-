@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerName } from '../data/index.js'
-import { formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
+import { bookingMode, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
 import { Button, DemoNote, En, TextButton } from '../components/ui.jsx'
 import { CafeScene, Photo } from '../components/Scenes.jsx'
@@ -104,7 +104,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
       </section>
 
       <form ref={formRef} noValidate onSubmit={(e) => { e.preventDefault(); next() }} className="wrap grid scroll-mt-28 gap-11 pt-12">
-        {s.mode === 'demo' && <DemoNote>日付と時間は見本です。実際の空き状況ではなく、この画面から予約は成立しません。</DemoNote>}
+        {bookingMode === 'demo' && <DemoNote>日付と時間は見本です。実際の空き状況ではなく、この画面から申し込みは送信されません。</DemoNote>}
 
         <section id="f-store" className="scroll-mt-28">
           <H>ご希望の店舗</H>
@@ -120,13 +120,13 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         </section>
 
         <section id="f-date" className="scroll-mt-28">
-          <H tag={s.mode === 'demo' && '見本の日程'}>ご希望の日にち</H>
+          <H tag={bookingMode === 'demo' && '見本の日程'}>ご希望の日にち</H>
           <div className="mt-4"><Calendar value={form.date} onChange={(date) => update({ date })} /></div>
           <Err>{errors.date}</Err>
         </section>
 
         <section id="f-time" className="scroll-mt-28">
-          <H tag={s.mode === 'demo' && '見本の時間'}>ご希望の時間</H>
+          <H tag={bookingMode === 'demo' && '見本の時間'}>ご希望の時間</H>
           <p className="mt-1 text-[16px] text-sub">{form.date ? `${formatDate(form.date)}の時間です。` : '先に日にちを選んでください。'}</p>
           {form.date && getSlots().map((g) => (
             <div key={g.label} role="group" aria-label={g.label} className="mt-4">

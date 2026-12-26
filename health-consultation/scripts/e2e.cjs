@@ -99,11 +99,11 @@ const shots = process.env.SHOTS
   await p.getByLabel('お電話番号').fill('０９０-0000-0000'); await btn(p, '入力内容を確認する').click()
   await p.getByRole('heading', { name: '内容をご確認ください' }).waitFor()
   const conf = await p.locator('main').innerText()
-  for (const t of ['清水町伏見', '14:00', '山田 健太', 'お腹周りのお肉が気になる', '米山 様', '予約は成立しません']) assert(conf.includes(t), t)
+  for (const t of ['清水町伏見', '14:00', '山田 健太', 'お腹周りのお肉が気になる', '米山 様', '申し込みは送信されません']) assert(conf.includes(t), t)
   await layout(p, '確認'); await shot(p, 'confirm')
   await btn(p, '内容を修正する').click(); assert.equal(await p.getByLabel('お名前').inputValue(), '米山'); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), '清水町伏見')
-  await btn(p, '入力内容を確認する').click(); await btn(p, '予約完了画面を見る（デモ）').click()
-  await p.getByText('予約は成立していません。').waitFor(); assert((await p.locator('main').innerText()).includes('清水町伏見')); await layout(p, '完了'); await shot(p, 'done')
+  await btn(p, '入力内容を確認する').click(); await btn(p, 'この日時で申し込む（デモ）').click()
+  await p.getByText('申し込みは送信されていません。').waitFor(); assert((await h1(p)).includes('担当から返信いたしますので')); assert((await p.locator('main').innerText()).includes('清水町伏見')); await layout(p, '完了'); await shot(p, 'done')
   await p.goBack(); await p.waitForTimeout(150)
   assert(!(await p.locator('main').innerText()).includes('米山 様')); console.log('予約デモ OK')
 
@@ -144,7 +144,22 @@ const shots = process.env.SHOTS
     if (shots && w === 375) { await q.evaluate(() => scrollTo(0, 0)); await q.waitForTimeout(400); await q.screenshot({ path: `${shots}/first.png` }) }
     await q.context().close()
   }
-  await Promise.all([flows(), ...[320, 375, 430, 768, 1280].map(sizes)])
+  // 公式LINEのIDを入れた場合：申し込みの文章が入ったトークのURLが開く
+  const lineFlow = async () => {
+    const fs = require('fs'), tmp = path.join(require('os').tmpdir(), `line-${process.pid}.html`)
+    const src = fs.readFileSync(path.resolve(__dirname, '../dist/index.html'), 'utf8'), set = src.replace(/lineOfficialId:\s*(""|''|``)/, 'lineOfficialId:"@test"')
+    assert.notEqual(src, set); fs.writeFileSync(tmp, set)
+    const p = await open(375)
+    await p.context().route('https://line.me/**', (r) => r.fulfill({ body: 'LINE' }))
+    await p.goto('file://' + tmp + '#diet-3'); await btn(p, 'トレーナーに15分無料で相談する').click(); await btn(p, '担当者におまかせ').click()
+    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await p.locator('#f-date button[aria-pressed]:not([disabled])').first().click(); await btn(p, '10:30').click()
+    await p.getByLabel('お名前').fill('米山'); await p.getByText('公式LINE', { exact: true }).click(); await p.getByLabel('内容を確認し、同意します').check(); await btn(p, '入力内容を確認する').click()
+    const [pop] = await Promise.all([p.waitForEvent('popup'), p.getByRole('link', { name: 'この日時で申し込む' }).click()])
+    const u = decodeURIComponent(pop.url()); for (const t of ['line.me/R/oaMessage/@test/', '清水町玉川', '10:30', 'お腹周りのお肉が気になる', '米山']) assert(u.includes(t), t)
+    await p.getByText('担当から返信いたしますので').waitFor(); await layout(p, 'LINE完了'); await shot(p, 'done-line')
+    assert(!(await p.locator('main').innerText()).includes('デモ')); fs.unlinkSync(tmp); console.log('公式LINEでの申し込み OK')
+  }
+  await Promise.all([lineFlow(), flows(), ...[320, 375, 430, 768, 1280].map(sizes)])
   await browser.close()
   if (problems.length) { console.error('問題:\n' + [...new Set(problems)].join('\n')); process.exit(1) }
   console.log('レイアウト（320〜1280px）OK／外部送信・保存なし')

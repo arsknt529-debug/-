@@ -25,7 +25,9 @@ npm run review-sheet   # 監修用の「回答監修シート.md」を作り直�
 | 回答 | `src/data/answers.js` |
 | 監修の記録 | `src/data/reviews.js` |
 
-- 予約：`bookingSettings.mode` を `'url'`（外部ページへ移動）か `'api'`（自社サーバーへ送信）に変えます。`'api'` では空き時間の取得を `src/services/booking.js` の `getSlots` につなぎます。
-- 公式LINE：`contactSettings.mode` を `'line'` にし、`lineOfficialId` を入れます。質問文の入ったトーク画面が開き、送信はお客様が押します。
+- 公式LINE：`contactSettings.lineOfficialId` にIDを入れると、無料相談の申し込みと質問が公式LINEのトークに届きます。お客様が送信ボタンを押し、担当者がそのトークで返信します。
+  LINE Official Account Manager で「チャット」をオンにし、応答メッセージ（一律応答）に `bookingSettings.replyMessage` と同じ文を設定すると、申し込み直後に自動で返信されます。
+- 予約システムを使う場合：`bookingSettings.mode` を `'url'`（外部ページへ移動）か `'api'`（自社サーバーへ送信）に変えます。`'api'` では空き時間の取得を `src/services/booking.js` の `getSlots` につなぎます。
+- 予約できる日時：`bookingSettings` の `slots`、`closedWeekdays`、`closedDates`。今の時間は見本なので、公開前に必ず直してください。
 - 計測：`analyticsSettings.sink` に関数を入れるまで、外部には送信しません。入れた場合も渡るのはイベント名と日時だけです。
 - 監修前の回答には「確認用原稿」と表示されます。`reviews.js` に記録すると消えます。

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ANY_TRAINER, bookingSettings as s, describeConcern, storeBrand, storeById, trainerName } from '../data/index.js'
-import { formatDate, submitBooking } from '../services/booking.js'
+import { applicationText, bookingMode, formatDate, submitBooking } from '../services/booking.js'
+import { lineUrl } from '../services/line.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Button, DemoNote } from '../components/ui.jsx'
 import { emptyForm } from '../App.jsx'
@@ -27,18 +28,26 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
   const trainer = trainerName(form.trainerId || ANY_TRAINER)
   const when = `${formatDate(form.date)} ${form.time}から 約${s.durationMinutes}分`
 
+  const text = applicationText([
+    ['店舗', place], ['希望日時', when], ['担当', trainer], ['相談内容', c ? `${c.category}／${c.text}` : '当日お話しします'],
+    ['伝えておきたいこと', form.message.trim()], ['お名前', form.name.trim()], ['連絡方法', [method.label, form.contactValue.trim()].filter(Boolean).join(' ')],
+  ])
+
+  const finish = (url = '') => {
+    track(EVENTS.complete)
+    setResult({ mode: bookingMode, text, url })
+    replace('done')
+    // 入力欄の内容は、申し込んだ時点で消します
+    setForm(emptyForm); setConcernId(''); setQuestion('')
+  }
   const submit = async () => {
     setState('sending')
     try {
-      const { demo } = await submitBooking({
+      await submitBooking({
         storeId: form.storeId, date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId,
         name: form.name.trim(), contact: form.contact, contactValue: form.contactValue.trim(), message: form.message.trim(),
       })
-      track(EVENTS.complete)
-      setResult({ demo, place, when, trainer, concern: c?.text ?? '当日お話を伺います' })
-      replace('done')
-      // 名前・連絡先・メッセージは、完了した時点で消します
-      setForm(emptyForm); setConcernId(''); setQuestion('')
+      finish()
     } catch { setState('error') }
   }
 
@@ -51,11 +60,11 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setQue
         ['お名前', `${form.name.trim()} 様`], ['ご連絡方法', [method.label, form.contactValue.trim()].filter(Boolean).join('\n')], ['相談料金', s.price],
       ]} /></div>
       <div className="mt-7 grid gap-3">
-        {s.mode === 'demo' && <DemoNote>次へ進んでも、予約は成立しません。入力内容はどこにも送信されません。</DemoNote>}
-        {s.mode === 'url'
-          ? <><Button href={s.externalUrl}>予約ページで日時を確定する</Button><p className="text-[16px] text-sub">外部の予約ページが開きます。予約は、そちらで完了したときに成立します。</p></>
-          : <Button disabled={state === 'sending'} onClick={submit}>{state === 'sending' ? '送信しています' : s.mode === 'demo' ? '予約完了画面を見る（デモ）' : 'この内容で予約する'}</Button>}
-        {state === 'error' && <p role="alert" className="font-medium text-[#8f3d22]">送信できませんでした。予約はまだ成立していません。通信環境を確認して、もう一度お試しください。</p>}
+        {bookingMode === 'demo' && <DemoNote>次へ進んでも、申し込みは送信されません。入力内容はどこにも送られません。</DemoNote>}
+        {bookingMode === 'url' && <><Button href={s.externalUrl}>予約ページで日時を確定する</Button><p className="text-[16px] text-sub">外部の予約ページが開きます。予約は、そちらで完了したときに成立します。</p></>}
+        {bookingMode === 'line' && <><Button href={lineUrl(text)} onClick={() => setTimeout(() => finish(lineUrl(text)), 300)}>この日時で申し込む</Button><p className="text-[16px] text-sub">公式LINEのトークが開きます。文章はそのままで、送信ボタンを押してください。</p></>}
+        {['demo', 'api'].includes(bookingMode) && <Button disabled={state === 'sending'} onClick={submit}>{state === 'sending' ? '送信しています' : bookingMode === 'demo' ? 'この日時で申し込む（デモ）' : 'この日時で申し込む'}</Button>}
+        {state === 'error' && <p role="alert" className="font-medium text-[#8f3d22]">送信できませんでした。申し込みはまだ届いていません。通信環境を確認して、もう一度お試しください。</p>}
         <Button variant="line" arrow={false} onClick={() => back('booking')}>内容を修正する</Button>
       </div>
     </div>
