@@ -5,6 +5,7 @@ import { categoryIcons } from '../components/icons.js'
 import { photoUrl } from '../components/photos.js'
 import { checkText } from '../services/safety.js'
 import { Button, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { Fuji } from '../components/Fuji.jsx'
 import { Guilloche } from '../components/Guilloche.jsx'
 import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
 
@@ -12,11 +13,13 @@ const CategoryIcon = ({ name, ...rest }) => { const Icon = categoryIcons[name]; 
 
 const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
 
-// 見出しの中の1語だけを、赤く大きく組みます
-const Accent = ({ text }) => {
-  const [before, after] = text.split(b.hero.accent)
-  return after === undefined ? text : <>{before}<span className="text-[1.62em] leading-none tracking-[0.02em] text-[#a81f19]">{b.hero.accent}</span>{after}</>
+// 見出しの中の1語だけを、大きく色を変えて組みます
+const Accent = ({ text, word, color }) => {
+  const [before, after] = text.split(word)
+  return after === undefined ? text : <>{before}<span className={`text-[1.62em] leading-none tracking-[0.02em] ${color}`}>{word}</span>{after}</>
 }
+// 太い線と細い線を重ねた、見出しの飾り罫
+const Rule = ({ className = '' }) => <span aria-hidden className={`block h-[6px] w-14 border-t-[3px] border-b border-current ${className}`} />
 
 // 画面に入ったときに、静かに現れるようにします（動きは index.css の .reveal）
 function useReveal() {
@@ -59,12 +62,12 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
       <header>
         <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
           <div className={`absolute inset-0 ${intro('hero-text')}`} style={{ animationDelay: '0.8s', animationDuration: '4s' }}>
-            <Guilloche className="top-[-1.5rem] left-[43%] w-[108vw] opacity-45 [mask-image:linear-gradient(90deg,transparent_2%,#000_38%)] sm:left-[50%] sm:w-[68vw] lg:top-[-3vw] lg:left-[-8vw] lg:z-1 lg:w-[42vw] lg:opacity-40 lg:[mask-image:linear-gradient(90deg,#000_55%,transparent_96%)]" />
+            <Guilloche className="text-[#8d573b] top-[-1.5rem] left-[43%] w-[108vw] opacity-45 [mask-image:linear-gradient(90deg,transparent_2%,#000_38%)] sm:left-[50%] sm:w-[68vw] lg:top-[-3vw] lg:left-[-8vw] lg:z-1 lg:w-[42vw] lg:opacity-40 lg:[mask-image:linear-gradient(90deg,#000_55%,transparent_96%)]" />
           </div>
           <div className="relative z-1 mx-auto max-w-[42rem] px-7 pt-[calc(3.25rem+env(safe-area-inset-top))] pb-6 lg:absolute lg:top-[7vw] lg:left-[4vw] lg:p-0">
-            <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.6s' }}>{b.service}<span aria-hidden className="mt-4 block h-[6px] w-14 border-t-[3px] border-b border-deep lg:mt-[1.4vw]" /></p>
+            <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.6s' }}>{b.service}<Rule className="mt-4 lg:mt-[1.4vw]" /></p>
             <h1 tabIndex={-1} className="mt-4 text-[clamp(31px,9.7vw,54px)] leading-[1.42] tracking-[0.05em] whitespace-nowrap lg:mt-[1vw] lg:text-[3.6vw]">
-              {b.hero.title.map((t, i) => <span key={t} className={`block ${intro('hero-text')}`} style={{ animationDelay: `${2.2 + i * 0.9}s` }}><Accent text={t} /></span>)}
+              {b.hero.title.map((t, i) => <span key={t} className={`block ${intro('hero-text')}`} style={{ animationDelay: `${2.2 + i * 0.9}s` }}><Accent text={t} word={b.hero.accent} color="text-[#a81f19]" /></span>)}
             </h1>
           </div>
           <div className="relative overflow-hidden">
@@ -78,7 +81,7 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
           {/* ホワイトイン */}
           <div aria-hidden className={`pointer-events-none absolute inset-0 z-2 bg-ivory opacity-0 ${intro('hero-white')}`} />
         </div>
-        <div className="bg-ivory pb-12">
+        <div className="bg-ivory">
           {/* 悩みを選ぶ欄への案内。写真の下端に重ねる */}
           <div className="wrap relative z-1 -mt-10">
             <button type="button" onClick={() => show(chooser.current)} style={{ animationDelay: '2.4s' }}
@@ -88,9 +91,11 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
             </button>
           </div>
           <div ref={message} className="reveal wrap">
-            <h2 className="text-[clamp(21px,6.1vw,30px)] leading-[1.6]">{b.hero.messageTitle}</h2>
-            <p className="mt-4">{b.hero.message}</p>
+            <Rule className="text-deep" />
+            <h2 className="mt-5 text-[clamp(25px,7.6vw,38px)] leading-[1.5] tracking-[0.05em]">{b.hero.messageTitle.map((t) => <span key={t} className="block"><Accent text={t} word={b.hero.messageAccent} color="text-deep" /></span>)}</h2>
+            <p className="mt-5">{b.hero.message}</p>
           </div>
+          <Fuji className="mt-6 h-[150px] text-deep/75 sm:h-[190px] lg:h-[15vw]" />
         </div>
       </header>
 
@@ -160,8 +165,14 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
       {/* 3. トレーナーに相談する */}
       <section ref={talk} className="reveal relative overflow-hidden bg-[#33372a] text-ivory">
         <TeamBackdrop photo={b.photos.team} />
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <Guilloche className="top-[215px] left-[38%] w-[540px] text-[#e3c08f] opacity-[0.22] [mask-image:linear-gradient(200deg,transparent_12%,#000_48%)] sm:left-[52%] md:top-[30vw] md:w-[52vw]" />
+        </div>
         <div className="wrap relative pt-[205px] pb-[calc(3rem+env(safe-area-inset-bottom))] md:pt-[37vw]">
-          <h2 tabIndex={-1} className="text-[29px] leading-[1.5] outline-none">{concern ? <>あとは、トレーナーに<br />話すだけです。</> : <>トレーナーに、<br />直接相談できます。</>}</h2>
+          <Rule className="text-[#e3c08f]" />
+          <h2 tabIndex={-1} className="mt-4 text-[clamp(25px,7.6vw,38px)] leading-[1.45] tracking-[0.04em] outline-none">
+            {(concern ? ['あとは、トレーナーに', '話すだけです。'] : ['トレーナーに、', '直接相談できます。']).map((t) => <span key={t} className="block"><Accent text={t} word={concern ? '話す' : '直接'} color="text-[#ecd0a6]" /></span>)}
+          </h2>
           {concern && <p className="mt-5 rounded-2xl bg-ivory/12 px-5 py-3.5 leading-relaxed"><span className="block text-[15px]">ご相談内容</span><b className="font-serif text-[19px] font-semibold whitespace-pre-line">{concern.category}／{concern.text}</b></p>}
           <Button variant="light" className="mt-7" onClick={consult}>トレーナーに相談する</Button>
           <p className="mt-4 text-center text-[16px]">15分無料・入会不要・相談だけでもOK</p>

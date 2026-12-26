@@ -13,7 +13,7 @@ const wave = (r, a, n, phase) => {
 const paths = BANDS.flatMap(([r, a, n, lines]) => Array.from({ length: lines }, (_, k) => wave(r, a, n, (k / lines) * Math.PI * 2)))
 
 export const Guilloche = ({ className = '' }) => (
-  <svg viewBox="-500 -500 1000 1000" aria-hidden className={`pointer-events-none absolute ${className}`} fill="none" stroke="#8d573b" strokeWidth="0.9">
+  <svg viewBox="-500 -500 1000 1000" aria-hidden className={`pointer-events-none absolute ${className}`} fill="none" stroke="currentColor" strokeWidth="0.9">
     {[494, 488, 390, 280, 168].map((r) => <circle key={r} r={r} />)}
     {paths.map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" strokeWidth="0.55" />)}
   </svg>
