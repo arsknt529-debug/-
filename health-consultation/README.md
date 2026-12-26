@@ -26,6 +26,6 @@ npm run e2e            # 全画面の動作確認（build のあとに実行。P
 - 公式LINE：`contactSettings.lineOfficialId` にIDを入れると、無料相談の申し込みが公式LINEのトークに届きます。お客様が送信ボタンを押し、担当者がそのトークで返信します。
   LINE Official Account Manager で「チャット」をオンにし、応答メッセージ（一律応答）に `bookingSettings.replyMessage` と同じ文を設定すると、申し込み直後に自動で返信されます。
 - 予約システムを使う場合：`bookingSettings.mode` を `'url'`（外部ページへ移動）か `'api'`（自社サーバーへ送信）に変えます。`'api'` では空き時間の取得を `src/services/booking.js` の `getSlots` につなぎます。
-- 予約できる日時：`bookingSettings` の `slots`、`closedWeekdays`、`closedDates`。今の時間は見本なので、公開前に必ず直してください。
+- 予約できる日時：`bookingSettings` の `slots`、`closedWeekdays`、`closedDates`。今は毎日7:00〜23:00の1時間ごとです。臨時のお休みは `closedDates` に入れます。
 - 計測：`analyticsSettings.sink` に関数を入れるまで、外部には送信しません。入れた場合も渡るのはイベント名と日時だけです。
 - 以前の回答53件は `archive/` に残しています（監修前・アプリには含まれません）。

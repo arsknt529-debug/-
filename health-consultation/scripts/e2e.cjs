@@ -75,7 +75,11 @@ const shots = process.env.SHOTS
     await btn(p, '入力内容を確認する').click(); assert.equal(await p.locator('form [role=alert]').count(), 6); await shot(p, 'booking-errors')
     for (const st of d.stores) { await btn(p, st.name).click(); assert.equal(await p.locator('#f-store [aria-pressed=true]').innerText(), st.name) }
     await p.getByText('担当が変わる場合があります').waitFor(); await btn(p, '清水町伏見').click(); assert.equal(await p.getByText('担当が変わる場合があります').count(), 0)
-    await btn(p, '次の月').click(); await day(p).click(); await btn(p, '14:00').click()
+    await btn(p, '次の月').click(); await day(p).click()
+    const month = await p.locator('#f-date button[aria-pressed]').evaluateAll((l) => [l.length, l.filter((b) => !b.disabled).length]); assert(month[1] >= Math.min(14, month[0]), '休みの日がある')
+    const times = await p.locator('#f-time button').allInnerTexts(); assert.equal(times.length, 17); assert.equal(times[0], '7:00'); assert.equal(times.at(-1), '23:00')
+    for (const t of times) { await btn(p, t).click(); assert.equal(await btn(p, t).getAttribute('aria-pressed'), 'true') }
+    await btn(p, '14:00').click()
     await p.getByLabel('お名前').fill('米山'); await p.getByText('電話', { exact: true }).click()
     await p.getByLabel('お電話番号').fill('123'); await p.getByLabel('内容を確認し、同意します').check()
     for (const t of ['急に胸が痛くて苦しいです', '突然の激しい頭痛があります', '右半分がしびれる']) { await p.locator('#message').fill(t); await p.locator('[role=alert]').getByText('119').first().waitFor() }
@@ -106,10 +110,10 @@ const shots = process.env.SHOTS
     assert.notEqual(src, set); fs.writeFileSync(tmp, set)
     const p = await open(375); await p.context().route('https://line.me/**', (r) => r.fulfill({ body: 'LINE' }))
     await p.goto('file://' + tmp + '#diet'); await btn(p, 'シルエットを変えたい').click(); await btn(p, 'トレーナーに相談する').click(); await btn(p, '担当者におまかせ').click()
-    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await day(p).click(); await btn(p, '10:30').click()
+    await btn(p, '清水町玉川').click(); await btn(p, '次の月').click(); await day(p).click(); await btn(p, '23:00').click()
     await p.getByLabel('お名前').fill('米山'); await p.getByText('公式LINE', { exact: true }).click(); await p.getByLabel('内容を確認し、同意します').check(); await btn(p, '入力内容を確認する').click()
     const [pop] = await Promise.all([p.waitForEvent('popup'), p.getByRole('link', { name: 'この日時で申し込む' }).click()])
-    const u = decodeURIComponent(pop.url()); for (const t of ['line.me/R/oaMessage/@test/', '清水町玉川', '10:30', 'シルエットを変えたい', '米山']) assert(u.includes(t), t)
+    const u = decodeURIComponent(pop.url()); for (const t of ['line.me/R/oaMessage/@test/', '清水町玉川', '23:00', 'シルエットを変えたい', '米山']) assert(u.includes(t), t)
     await p.getByText('担当から返信いたしますので').waitFor(); await layout(p, 'LINE完了')
     assert(!(await p.locator('main').innerText()).includes('デモ')); fs.unlinkSync(tmp); console.log('公式LINEでの申し込み OK')
   }

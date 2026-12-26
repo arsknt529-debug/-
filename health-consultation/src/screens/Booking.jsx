@@ -105,7 +105,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
       </section>
 
       <form ref={formRef} noValidate onSubmit={(e) => { e.preventDefault(); next() }} className="wrap grid scroll-mt-28 gap-11 pt-12">
-        {bookingMode === 'demo' && <DemoNote>日付と時間は見本です。実際の空き状況ではなく、この画面から申し込みは送信されません。</DemoNote>}
+        {bookingMode === 'demo' && <DemoNote>この画面はデモです。実際の空き状況は反映されておらず、申し込みは送信されません。</DemoNote>}
 
         <section id="f-store" className="scroll-mt-28">
           <H>ご希望の店舗</H>
@@ -122,13 +122,14 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         </section>
 
         <section id="f-date" className="scroll-mt-28">
-          <H tag={bookingMode === 'demo' && '見本の日程'}>ご希望の日にち</H>
+          <H>ご希望の日にち</H>
+          <p className="mt-2 text-[16px] text-sub">{s.dateNote}</p>
           <div className="mt-4"><Calendar value={form.date} onChange={(date) => update({ date })} /></div>
           <Err>{errors.date}</Err>
         </section>
 
         <section id="f-time" className="scroll-mt-28">
-          <H tag={bookingMode === 'demo' && '見本の時間'}>ご希望の時間</H>
+          <H>ご希望の時間</H>
           <p className="mt-1 text-[16px] text-sub">{form.date ? `${formatDate(form.date)}の時間です。` : '先に日にちを選んでください。'}</p>
           {form.date && getSlots().map((g) => (
             <div key={g.label} role="group" aria-label={g.label} className="mt-4">
