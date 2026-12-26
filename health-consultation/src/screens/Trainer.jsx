@@ -1,16 +1,22 @@
-import { ANY_TRAINER, trainers } from '../data/index.js'
+import { ANY_TRAINER, brandSettings, trainers } from '../data/index.js'
 import { track, EVENTS } from '../services/analytics.js'
-import { Button, En } from '../components/ui.jsx'
-import { Photo, PortraitFrame } from '../components/Scenes.jsx'
+import { Button } from '../components/ui.jsx'
+import { Photo, PortraitFrame, TeamBackdrop } from '../components/Scenes.jsx'
 
 export default function Trainer({ form, update, go }) {
   const choose = (id) => { track(EVENTS.trainer, id); update({ trainerId: id }); go('booking') }
   return (
-    <div className="wrap pt-10">
-      <En>MEET YOUR TRAINER</En>
+    <>
+    <section className="relative overflow-hidden bg-[#33372a] text-ivory">
+      <TeamBackdrop photo={brandSettings.photos.team} />
+      <div className="wrap relative pt-[205px] pb-10 md:pt-[37vw]">
+      <p lang="en" className="font-en text-[16px] font-semibold tracking-[0.16em]">MEET YOUR TRAINER</p>
       <h1 tabIndex={-1} className="mt-2 text-[29px] leading-[1.5]">私たちが、<wbr />お話を伺います。</h1>
       <p className="mt-5">健康のことを相談するとき、<br />どんな人が話を聞いてくれるのか。</p>
       <p className="mt-4">少しでも安心していただけるように、<br />私たちのことをご紹介します。</p>
+      </div>
+    </section>
+    <div className="wrap">
 
       {trainers.map((t) => (
         <section key={t.id} className="mt-9 overflow-hidden rounded-[24px] bg-ivory shadow-soft">
@@ -42,5 +48,6 @@ export default function Trainer({ form, update, go }) {
       </section>
       <p className="mt-10 border-t border-sand pt-6 text-[16px]">無理な勧誘はいたしません。答えたくないことは、お話しいただかなくて大丈夫です。</p>
     </div>
+    </>
   )
 }

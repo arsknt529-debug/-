@@ -62,6 +62,13 @@ const shots = process.env.SHOTS
   }
   console.log(`回答 ${n}件：表示・予約への引き継ぎ OK`)
 
+  // トップのトレーナー直通ボタンが、悩みの一覧より先にあり、予約まで進める
+  await p.goto('about:blank'); await p.goto(url); await p.waitForSelector('h1')
+  const top = async (l) => (await l.boundingBox()).y
+  assert(await top(btn(p, 'トレーナーに直接相談する')) < await top(btn(p, 'ダイエット・体型', false)))
+  await btn(p, 'トレーナーに直接相談する').click(); await btn(p, 'このトレーナーに相談する').click()
+  assert((await p.locator('form').innerText()).includes('当日お話を伺います'))
+
   // 2. 戻る：位置と選択状態の復元、ブラウザの戻る
   await p.goto('about:blank'); await p.goto(url); await p.waitForSelector('h1')
   await btn(p, '将来の健康', false).scrollIntoViewIfNeeded(); await p.waitForTimeout(100)
@@ -114,7 +121,7 @@ const shots = process.env.SHOTS
   assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length), 0)
 
   // 5. 直接リンク・不正なURL
-  for (const [h, t] of [['#confirm', '15分だけ'], ['#done', '健康の相談窓口'], ['#zzz', '健康の相談窓口'], ['#posture-2', '腰に違和感']]) {
+  for (const [h, t] of [['#confirm', '15分だけ'], ['#done', '株式会社エイトカウント'], ['#zzz', '株式会社エイトカウント'], ['#posture-2', '腰に違和感']]) {
     await p.goto('about:blank'); await p.goto(url + h); await p.waitForTimeout(200); assert((await h1(p)).includes(t), h)
   }
   await btn(p, '戻る').click(); await p.getByText('こんなこと').waitFor()

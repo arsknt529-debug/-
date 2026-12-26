@@ -7,3 +7,6 @@ xcount-fitness/.venv/
 
 health-consultation/node_modules/
 health-consultation/dist/
+# 人物・店舗の写真は、公開リポジトリに載せない
+health-consultation/src/assets/*
+!health-consultation/src/assets/README.md

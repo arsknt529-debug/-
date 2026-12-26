@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────
 
 export const brandSettings = {
-  company: '株式会社8count',
+  company: '株式会社エイトカウント',
   brand: 'XCOUNT FITNESS',
   brandSub: 'HEALTH CONSULTATION',
   service: '健康の相談窓口',
@@ -23,9 +23,11 @@ export const brandSettings = {
     ink: '#392F27',
     sub: '#6D6258',
   },
-  // 写真のURL（または data: URI）を src に入れると、イラストから写真に切り替わります
+  // src/assets/ に写真を置いてファイル名を src に入れると、イラストから写真に切り替わります（URLも可）
   photos: {
-    hero: { src: '', alt: '窓から自然光が差し込む店内' },
+    hero: { src: '', alt: '窓辺の席で向かい合い、笑顔で話す50代の男女' },
+    // トレーナー欄の背景。opacity が写真の濃さ（0.5 = 50%）
+    team: { src: 'team.jpg', alt: '', opacity: 0.5 },
     cafe: { src: '', alt: '併設カフェの木のテーブルとコーヒー' },
   },
 }

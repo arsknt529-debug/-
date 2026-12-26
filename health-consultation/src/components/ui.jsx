@@ -36,20 +36,20 @@ export function TopBar({ step, onBack, onHome }) {
     <header className="sticky top-0 z-20 border-b border-sand bg-base pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-14 max-w-[42rem] items-center justify-between px-1.5">
         <button type="button" onClick={onBack} className="press flex h-12 min-w-20 items-center gap-1.5 rounded-xl px-2.5 text-[16px]"><ArrowLeft size={20} strokeWidth={1.5} aria-hidden />戻る</button>
-        <span className="font-en text-[15px] font-semibold tracking-[0.12em] whitespace-nowrap max-[350px]:hidden">{brandSettings.brand}</span>
+        <span className="font-serif text-[14px] font-semibold tracking-normal whitespace-nowrap max-[350px]:hidden">{brandSettings.company}</span>
         <button type="button" onClick={onHome} className="press flex h-12 min-w-20 items-center justify-end gap-1.5 rounded-xl px-2.5 text-[16px]"><House size={19} strokeWidth={1.5} aria-hidden />トップ</button>
       </div>
       <ol aria-label="現在の位置" className="mx-auto grid max-w-[42rem] grid-cols-4 gap-1.5 px-5 pb-2">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i + 1 === step ? 'step' : undefined}
-            className={`border-t-[3px] pt-1 text-[14px] leading-snug whitespace-nowrap tracking-normal ${i + 1 <= step ? 'border-olive' : 'border-sand'} ${i + 1 === step ? 'font-bold' : 'text-sub'}`}>{s}</li>
+            className={`border-t-[3px] pt-1 text-[14px] leading-snug whitespace-nowrap tracking-normal max-[350px]:text-[12.5px] ${i + 1 <= step ? 'border-olive' : 'border-sand'} ${i + 1 === step ? 'font-bold' : 'text-sub'}`}>{s}</li>
         ))}
       </ol>
     </header>
   )
 }
 
-// 本文中の相談ボタンと冒頭の絵（data-cta）が見えている間は、固定ボタンを隠します
+// 本文中の相談ボタンと冒頭の絵・トレーナー欄（data-cta）が見えている間は、固定ボタンを隠します
 export function StickyCta({ onClick, routeId }) {
   const [hidden, setHidden] = useState(true)
   useEffect(() => {

@@ -2,26 +2,38 @@ import { Check, ChevronRight, PenLine } from 'lucide-react'
 import { brandSettings as b, categories, faq } from '../data/index.js'
 import { categoryIcons } from '../components/icons.js'
 import { Button } from '../components/ui.jsx'
-import { Photo, RoomScene } from '../components/Scenes.jsx'
+import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
+
+const PROMISES = ['相談無料', '入会不要', '相談だけでもOK']
 
 export default function Home({ picked, chooseCategory, chooseQuestion, consult, go }) {
   return (
     <>
-      <header className="pt-[env(safe-area-inset-top)] text-center">
-        <p lang="en" className="py-4 font-en leading-tight font-semibold">
-          <span className="block text-[23px] tracking-[0.2em]">{b.brand}</span>
-          <span className="mt-1 block text-[14px] tracking-[0.24em] text-sub">{b.brandSub}</span>
-        </p>
+      {/* 会社名と所在地を一番上に。背景は窓辺で語り合う二人 */}
+      <header data-cta className="relative">
+        <Photo photo={b.photos.hero} fallback={RoomScene} className="h-[calc(clamp(440px,58svh,540px)+env(safe-area-inset-top))] md:h-[max(620px,52vw)]" />
+        <div className="absolute inset-x-0 top-0 px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] text-center">
+          <h1 tabIndex={-1} className="text-[clamp(25px,7.9vw,42px)] leading-tight tracking-[0.02em] whitespace-nowrap">{b.company}</h1>
+          <p className="mt-2 text-[16px] leading-snug font-medium">{b.address}</p>
+          <p lang="en" className="mt-1.5 font-en text-[16px] leading-snug font-semibold tracking-[0.16em]">{b.brand}</p>
+        </div>
+        <div className="bg-ivory px-4 py-4 text-center">
+          <p className="font-serif text-[23px] leading-snug font-semibold tracking-[0.08em]">{b.service}</p>
+          <p className="mt-0.5 font-serif text-[16px] leading-relaxed font-medium">あなたの健康に、<wbr />もっと身近な存在を。</p>
+        </div>
       </header>
 
-      {/* 縦書きの看板と、窓辺の光 */}
-      <section data-cta className="relative h-[clamp(430px,62svh,580px)]">
-        <Photo photo={b.photos.hero} fallback={RoomScene} className="h-full" />
-        <div className="absolute inset-0">
-          <div className="mx-auto flex h-full max-w-[27rem] justify-end gap-3 px-5 pt-7">
-            <p className="tategaki mt-24 font-serif text-[18px] leading-[1.9] font-medium tracking-[0.12em] max-[350px]:text-[16px]">あなたの健康に、<br />もっと身近な存在を。</p>
-            <h1 tabIndex={-1} className="tategaki text-[clamp(37px,11vw,44px)] leading-tight tracking-[0.08em] whitespace-nowrap">{b.service}</h1>
-          </div>
+      {/* いちばん伝えたいこと：トレーナーに直接つながる */}
+      <section data-cta className="relative overflow-hidden bg-[#33372a] text-ivory" aria-labelledby="direct-title">
+        <TeamBackdrop photo={b.photos.team} />
+        <div className="wrap relative pt-[205px] pb-12 md:pt-[37vw]">
+          <h2 id="direct-title" className="text-[29px] leading-[1.5]">トレーナーに、<br />直接相談できます。</h2>
+          <p className="mt-4">健康のこと、身体のこと。<br />気になったら、そのまま聞かせてください。</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[16px] font-medium">
+            {PROMISES.map((t) => <li key={t} className="flex items-center gap-1.5 whitespace-nowrap"><Check size={18} strokeWidth={1.8} aria-hidden />{t}</li>)}
+          </ul>
+          <Button variant="light" className="mt-6" onClick={() => consult()}>トレーナーに直接相談する</Button>
+          <p className="mt-3 text-center text-[16px]">15分無料カウンセリングのご予約へ進みます</p>
         </div>
       </section>
 
@@ -29,11 +41,6 @@ export default function Home({ picked, chooseCategory, chooseQuestion, consult, 
         <p className="font-serif text-[22px] leading-[1.75] font-medium">最近、身体のことで<br />気になっていることはありませんか？</p>
         <p className="mt-6">毎日の食事のこと。<br />年齢とともに変わってきた身体のこと。<br />誰に聞いたらいいかわからなかったこと。</p>
         <p className="mt-5">小さな疑問から、ずっと抱えているお悩みまで。<br />私たちトレーナーが一緒に考えます。</p>
-        <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-1 text-[16px] font-medium text-deep">
-          {['相談無料', '入会不要', '相談だけでもOK'].map((t) => (
-            <li key={t} className="flex items-center gap-1.5 whitespace-nowrap"><Check size={18} strokeWidth={1.8} aria-hidden />{t}</li>
-          ))}
-        </ul>
       </section>
 
       <section className="wrap" aria-labelledby="ask-title">
