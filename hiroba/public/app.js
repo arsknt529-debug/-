@@ -245,7 +245,8 @@ function go(hash, from) {
   vt.finished.finally(() => { if ($('rpic')) $('rpic').style.viewTransitionName = ''; });
 }
 let last = null;
-addEventListener('hashchange', () => { if (last !== location.hash) { last = location.hash; show(); } });
+addEventListener('hashchange', () => { if (last !== location.hash) { document.querySelectorAll('img').forEach(i => { if (i.complete && !i.naturalWidth) i.classList.add('gone'); });
+last = location.hash; show(); } });
 
 // ---- ことばを書く
 const dlg = $('dlg');
@@ -366,6 +367,7 @@ $('go').onclick = () => {
 };
 
 // ---- 飾りと、静かな動き
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('gone'); }, true);
 document.querySelectorAll('.guil').forEach(s => { s.innerHTML = RINGS; });
 $('fuji').innerHTML = FUJI; $('find8').innerHTML = EIGHT; $('foot8').innerHTML = MARK;
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
@@ -380,5 +382,6 @@ if (!calm.matches) {
 }
 const dock = () => document.body.classList.toggle('fresh', !room && !document.body.classList.contains('back') && scrollY < innerHeight * .35);
 addEventListener('scroll', dock, { passive: true });
+document.querySelectorAll('img').forEach(i => { if (i.complete && !i.naturalWidth) i.classList.add('gone'); });
 last = location.hash; show(); connect(); dock();
 }
