@@ -21,7 +21,7 @@ function MailFallback({ text }) {
 export default function Done({ result, replace, go }) {
   useEffect(() => { if (!result) replace('') }, [])
   if (!result) return null
-  const { mode, text, url } = result
+  const { mode, text, url, online } = result
   return (
     <div className="wrap pt-10">
       {mode === 'demo' && <DemoNote className="mb-7"><b>申し込みは送信されていません。</b>受付先を設定する前の、完了画面の見本です。</DemoNote>}
@@ -42,6 +42,7 @@ export default function Done({ result, replace, go }) {
         </>
       ) : <h1 tabIndex={-1} className="text-[25px] leading-[1.7] whitespace-pre-line max-[350px]:text-[22px]">{s.replyMessage}</h1>}
       <p className="mt-3">ご希望の日時は、担当からの返信をもって確定します。</p>
+      {online && <p className="mt-3 rounded-2xl bg-sand px-5 py-3.5">オンライン相談は、Google Meetで行います。参加用のリンクは、メールでお送りします。</p>}
 
       <h2 className="mt-9 text-[19px]">お申し込みの内容</h2>
       <p className="mt-3 rounded-[20px] rounded-tr-md bg-[#dfe3cd] px-5 py-4 text-[16px] whitespace-pre-line select-text">{text}</p>

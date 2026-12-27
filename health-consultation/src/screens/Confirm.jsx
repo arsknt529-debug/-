@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ANY_TRAINER, bookingSettings as s, describeConcern, storeBrand, storeById, trainerName } from '../data/index.js'
-import { applicationText, bookingMode, contactMethods, formatDate, submitBooking } from '../services/booking.js'
+import { applicationText, bookingMode, contactOf, formatDate, submitBooking } from '../services/booking.js'
 import { lineUrl } from '../services/line.js'
 import { mailUrl } from '../services/mail.js'
 import { track, EVENTS } from '../services/analytics.js'
@@ -23,7 +23,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
   if (!valid) return null
 
   const c = describeConcern(concernId, form.ownConcern)
-  const method = contactMethods.find((m) => m.id === form.contact)
+  const method = contactOf(form)
   const meet = s.meets.find((m) => m.id === form.meet)
   // オンラインのときは、前に選んだ店舗が残っていても使いません
   const store = form.meet === 'store' ? storeById(form.storeId) : null
@@ -38,7 +38,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
 
   const finish = (url = '') => {
     track(EVENTS.complete)
-    setResult({ mode: bookingMode, text, url })
+    setResult({ mode: bookingMode, text, url, online: form.meet === 'online' })
     replace('done')
     // 入力欄の内容は、申し込んだ時点で消します
     setForm(emptyForm); setConcernId('')
@@ -48,7 +48,7 @@ export default function Confirm({ form, setForm, concernId, setConcernId, setRes
     try {
       await submitBooking({
         meet: form.meet, storeId: store?.id ?? '', date: form.date, time: form.time, trainerId: form.trainerId || ANY_TRAINER, concernId, ownConcern: form.ownConcern.trim(),
-        name: form.name.trim(), contact: form.contact, contactValue: form.contactValue.trim(), message: form.message.trim(),
+        name: form.name.trim(), contact: method.id, contactValue: form.contactValue.trim(), message: form.message.trim(),
       })
       finish()
     } catch { setState('error') }

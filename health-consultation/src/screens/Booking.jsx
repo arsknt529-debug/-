@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, storeBrand, storeById, stores, trainerById, trainerName } from '../data/index.js'
-import { bookingMode, contactMethods, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
+import { bookingMode, contactOf, formatDate, dateRange, fromKey, getSlots, isOpen, methodsFor, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
 import { Button, DemoNote, En, PhoneContact, SafetyAlert, TextButton } from '../components/ui.jsx'
 import { meetIcons } from '../components/MeetChoice.jsx'
@@ -49,9 +49,10 @@ export function validate(f) {
   else if (!isOpen(fromKey(f.date))) e.date = 'この日は選べなくなりました。別の日にちを選んでください。'
   if (!f.time) e.time = '時間を選んでください。'
   if (!f.name.trim()) e.name = 'お名前を入力してください。'
-  if (!f.contact) e.contact = 'ご連絡方法を選んでください。'
-  if (f.contact === 'phone' && !/^0\d{9,10}$/.test(f.contactValue.normalize('NFKC').replace(/[^\d]/g, ''))) e.contactValue = 'お電話番号を、0から始まる10〜11桁で入力してください。'
-  if (f.contact === 'email' && !/^\S+@\S+\.\S+$/.test(f.contactValue.trim())) e.contactValue = 'メールアドレスをご確認ください。'
+  const contact = contactOf(f)?.id
+  if (!contact) e.contact = 'ご連絡方法を選んでください。'
+  if (contact === 'phone' && !/^0\d{9,10}$/.test(f.contactValue.normalize('NFKC').replace(/[^\d]/g, ''))) e.contactValue = 'お電話番号を、0から始まる10〜11桁で入力してください。'
+  if (contact === 'email' && !/^\S+@\S+\.\S+$/.test(f.contactValue.trim())) e.contactValue = 'メールアドレスをご確認ください。'
   if (!f.consent) e.consent = '個人情報の取り扱いをご確認のうえ、チェックを入れてください。'
   return e
 }
@@ -65,7 +66,9 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
   const trainer = trainerById(form.trainerId)
   const meet = s.meets.find((m) => m.id === form.meet), online = form.meet === 'online'
   const elsewhere = form.storeId && trainer?.storeIds.length > 0 && !trainer.storeIds.includes(form.storeId)
-  const method = contactMethods.find((c) => c.id === form.contact)
+  const methods = methodsFor(form.meet), method = contactOf(form)
+  // 連絡方法が変わるときは、電話番号などの前の入力を残しません
+  const setMeet = (id) => update({ meet: id, ...(contactOf({ ...form, meet: id })?.id !== method?.id && { contactValue: '' }) })
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const show = (el) => el?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
 
@@ -117,7 +120,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
             {s.meets.map((m) => {
               const Icon = meetIcons[m.id]
               return (
-                <button key={m.id} type="button" aria-pressed={form.meet === m.id} onClick={() => update({ meet: m.id })}
+                <button key={m.id} type="button" aria-pressed={form.meet === m.id} onClick={() => setMeet(m.id)}
                   className={`press flex min-h-[64px] items-center justify-center gap-2 rounded-2xl px-2 py-2 text-[17px] leading-snug tracking-normal ${form.meet === m.id ? 'bg-deep font-bold text-ivory' : 'bg-ivory shadow-soft hover:bg-white'}`}><Icon size={20} strokeWidth={1.5} className="shrink-0" aria-hidden />{m.label}</button>
               )
             })}
@@ -191,14 +194,15 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         </section>
 
         <fieldset id="f-contact" className="scroll-mt-28">
-          <legend className="font-serif text-[21px] font-semibold">ご連絡方法</legend>
-          <div className={`mt-3 grid gap-2.5 ${contactMethods.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
-            {contactMethods.map((c) => (
+          <legend className="font-serif text-[21px] font-semibold">{online ? '参加用リンクの送り先' : 'ご連絡方法'}</legend>
+          {online && <p className="mt-1 text-[16px] text-sub">Google Meetのリンクをお送りします。お申し込みのメールを送るのと同じアドレスをご入力ください。</p>}
+          {methods.length > 1 && <div className={`mt-3 grid gap-2.5 ${methods.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+            {methods.map((c) => (
               <label key={c.id} className={`press relative grid min-h-14 cursor-pointer place-items-center rounded-2xl text-[16px] tracking-normal has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-terra ${form.contact === c.id ? 'bg-deep font-bold text-ivory' : 'bg-ivory shadow-soft'}`}>
                 <input id={`contact-${c.id}`} type="radio" name="contact" className="absolute inset-0 opacity-0" checked={form.contact === c.id} onChange={() => update({ contact: c.id, contactValue: '' })} />{c.label}
               </label>
             ))}
-          </div>
+          </div>}
           <Err>{errors.contact}</Err>
           {method?.note && <p className="mt-3 text-[16px] text-sub">{method.note}</p>}
           {method?.field && (

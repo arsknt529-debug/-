@@ -59,7 +59,7 @@ export const contactSettings = {
 export const bookingSettings = {
   // 相談のしかた。1つ目が左側（目立つほう）に出ます
   meets: [
-    { id: 'online', label: 'オンライン', place: 'オンライン', where: 'おうちから', word: 'オンライン', rest: 'で話す', lead: '移動なし。顔を見ながら、気軽に。', note: 'ご自宅などから、スマートフォンで参加できます。つなぎ方は、担当からの返信でご案内します。' },
+    { id: 'online', label: 'オンライン', place: 'オンライン（Google Meet）', where: 'おうちから', word: 'オンライン', rest: 'で話す', lead: '移動なし。顔を見ながら、気軽に。', note: 'Google Meet（ビデオ通話）でお話しします。参加用のリンクは、お申し込みのあとメールでお送りします。' },
     { id: 'store', label: '店舗で会う', place: '店舗で会って相談', where: 'お近くの店舗で', word: '会って', rest: '話す', lead: `${stores.length}店舗から選べます。` },
   ],
   // 'line'：公式LINEで申し込む（上の lineOfficialId が空ならメール）／ 'demo'：送信しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信

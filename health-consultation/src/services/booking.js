@@ -6,6 +6,13 @@ export const bookingMode = s.mode === 'line' && !lineReady() ? (c.email ? 'mail'
 // メールの申し込みからはお客様のLINEがわからないため、LINEでの返信は選べません
 export const contactMethods = s.contactMethods.filter((m) => m.id !== 'line' || bookingMode !== 'mail')
 
+// オンラインは参加用のリンクを送るため、電話だけの連絡は選べません。選択肢が1つなら、選んだものとして扱います
+export const methodsFor = (meet) => contactMethods.filter((m) => meet !== 'online' || m.id !== 'phone')
+export const contactOf = (f) => {
+  const list = methodsFor(f.meet)
+  return list.length === 1 ? list[0] : list.find((m) => m.id === f.contact)
+}
+
 export const pad = (n) => String(n).padStart(2, '0')
 export const toKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 export const fromKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) }
