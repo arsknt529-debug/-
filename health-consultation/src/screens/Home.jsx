@@ -74,6 +74,8 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
             {hero
               ? <img src={hero} alt={b.photos.hero.alt} className={`${intro('hero-drift')} block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]`} />
               : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
+            {/* PCでは見出しの後ろを壁の色になじませて、文字を読みやすくする */}
+            <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[44%] lg:block" style={{ background: `linear-gradient(90deg, ${b.photos.hero.wall} 45%, transparent)` }} />
           </div>
           {/* 右上の無料相談 */}
           <button type="button" onClick={consult} style={{ animationDelay: '1.6s' }}
