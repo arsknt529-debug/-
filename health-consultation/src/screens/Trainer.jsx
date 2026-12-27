@@ -1,4 +1,4 @@
-import { ANY_TRAINER, brandSettings, describeConcern, storeById, trainers } from '../data/index.js'
+import { ANY_TRAINER, bookingSettings, brandSettings, describeConcern, storeById, trainers } from '../data/index.js'
 import { track, EVENTS } from '../services/analytics.js'
 import { Accent, Button, Rule } from '../components/ui.jsx'
 import { Guilloche } from '../components/Guilloche.jsx'
@@ -6,6 +6,7 @@ import { Photo, PortraitFrame, TeamBackdrop } from '../components/Scenes.jsx'
 
 export default function Trainer({ form, update, go, concernId }) {
   const concern = describeConcern(concernId, form.ownConcern)
+  const meet = bookingSettings.meets.find((m) => m.id === form.meet)
   const choose = (id) => { track(EVENTS.trainer, id); update({ trainerId: id }); go('booking') }
   return (
     <>
@@ -28,7 +29,12 @@ export default function Trainer({ form, update, go, concernId }) {
     </section>
     <div className="wrap">
 
-      {concern && <p className="mt-8 rounded-2xl bg-sand px-5 py-3.5 text-[16px]">ご相談内容：<b className="font-medium whitespace-pre-line">{concern.category}／{concern.text}</b></p>}
+      {(meet || concern) && (
+        <div className="mt-8 grid gap-1 rounded-2xl bg-sand px-5 py-3.5 text-[16px]">
+          {meet && <p>相談のしかた：<b className="font-medium">{meet.place}</b></p>}
+          {concern && <p>ご相談内容：<b className="font-medium whitespace-pre-line">{concern.category}／{concern.text}</b></p>}
+        </div>
+      )}
       <h2 className="mt-9 text-[23px] leading-normal">相談したいトレーナーを<wbr />お選びください</h2>
       <ul className="mt-5 grid gap-5">
         {trainers.map((t) => {

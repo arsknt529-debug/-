@@ -12,7 +12,7 @@ const SCREENS = { home: Home, trainer: Trainer, booking: Booking, confirm: Confi
 const STEP = { trainer: 2, booking: 3, confirm: 3, done: 3 }
 const VIEW = { home: EVENTS.home, booking: EVENTS.booking }
 
-export const emptyForm = { storeId: '', trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', ownConcern: '', message: '', consent: false }
+export const emptyForm = { meet: '', storeId: '', trainerId: '', date: '', time: '', name: '', contact: '', contactValue: '', ownConcern: '', message: '', consent: false }
 
 export default function App({ saved }) {
   const { route, go, replace, back } = useRouter()
@@ -26,8 +26,8 @@ export default function App({ saved }) {
   latest.current = form
   useEffect(() => {
     window.claude?.hot?.snapshot?.(() => {
-      const { storeId, trainerId, date, time } = latest.current
-      return { form: { storeId, trainerId, date, time } }
+      const { meet, storeId, trainerId, date, time } = latest.current
+      return { form: { meet, storeId, trainerId, date, time } }
     })
   }, [])
 
@@ -39,7 +39,7 @@ export default function App({ saved }) {
     go(id)
   }
   const chooseDetail = (id) => { track(EVENTS.detail, id); setConcernId(id) }
-  const consult = () => { track(EVENTS.cta); go('trainer') }
+  const consult = (meet) => { track(EVENTS.cta); update({ meet }); go('trainer') }
 
   const parent = { booking: 'trainer', confirm: 'booking' }[route.screen] ?? ''
   const Screen = SCREENS[route.screen]

@@ -83,6 +83,17 @@
   .reveal.in > .team-photo { animation: appear 2.8s ease-in-out both; }
   .calm { transition: background-color 0.7s ease, color 0.7s ease; }
 }
+/* 相談のしかたの2択：真ん中の罫線が伸び、左右の面が静かに分かれて現れる */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.in .part-l { animation: part-l 1.7s 0.5s ease-out both; }
+  .reveal.in .part-r { animation: part-r 1.7s 0.9s ease-out both; }
+  .reveal.in .part-line { animation: part-line 1.6s 0.2s ease-in-out both; }
+  .slow-turn { animation: slow-turn 160s linear infinite; }
+}
+@keyframes part-l { from { opacity: 0; transform: translateX(14px); } }
+@keyframes part-r { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes part-line { from { opacity: 0; clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+@keyframes slow-turn { to { transform: rotate(360deg); } }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

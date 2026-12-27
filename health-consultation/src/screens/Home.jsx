@@ -5,6 +5,7 @@ import { categoryIcons } from '../components/icons.js'
 import { photoUrl } from '../components/photos.js'
 import { checkText } from '../services/safety.js'
 import { Accent, Button, Rule, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { MeetChoice } from '../components/MeetChoice.jsx'
 import { Fuji } from '../components/Fuji.jsx'
 import { Guilloche } from '../components/Guilloche.jsx'
 import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
@@ -39,7 +40,10 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
   const message = useReveal(), chooser = useReveal(), talk = useReveal()
   const show = (el) => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+    // 2択のある欄は、小さな画面でも2択の下端まで見える位置で止めます（見出しが隠れない範囲で）
+    const top = el.getBoundingClientRect().top, choice = el.querySelector('[data-choice]')
+    const extra = choice ? Math.min(Math.max(choice.getBoundingClientRect().bottom - top + 16 - window.innerHeight, 0), 190) : 0
+    window.scrollTo({ top: window.scrollY + top + extra, behavior: calm ? 'auto' : 'smooth' })
     el.querySelector('h2').focus({ preventScroll: true })
   }
   // 悩みを選んだら次の質問へ、細かく選んだら、ひと呼吸おいてトレーナーの欄へ送ります
@@ -69,8 +73,8 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
             {/* PCでは見出しの後ろを壁の色になじませて、文字を読みやすくする */}
             <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[44%] lg:block" style={{ background: `linear-gradient(90deg, ${b.photos.hero.wall} 45%, transparent)` }} />
           </div>
-          {/* 右上の無料相談 */}
-          <button type="button" onClick={consult} style={{ animationDelay: '1.6s' }}
+          {/* 右上の無料相談。相談のしかたを選ぶ欄へ */}
+          <button type="button" onClick={() => show(talk.current)} style={{ animationDelay: '1.6s' }}
             className={`${intro('hero-text')} calm absolute top-[calc(2.45rem+env(safe-area-inset-top))] right-5 z-1 min-h-12 rounded-full bg-deep px-5 text-[16px] leading-none font-medium text-ivory shadow-soft hover:bg-[#454c34] lg:top-8 lg:right-10 lg:min-h-14 lg:px-8 lg:text-[18px]`}>無料相談</button>
           {/* ホワイトイン */}
           <div aria-hidden className={`pointer-events-none absolute inset-0 z-2 bg-ivory opacity-0 ${intro('hero-white')}`} />
@@ -173,7 +177,8 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
             {(concern ? ['あとは、トレーナーに', '話すだけです。'] : ['トレーナーに、', '直接相談できます。']).map((t) => <span key={t} className="block"><Accent text={t} word={concern ? '話す' : '直接'} color="text-[#ecd0a6]" /></span>)}
           </h2>
           {concern && <p className="mt-5 rounded-2xl bg-ivory/12 px-5 py-3.5 leading-relaxed"><span className="block text-[15px]">ご相談内容</span><b className="font-serif text-[19px] font-semibold whitespace-pre-line">{concern.category}／{concern.text}</b></p>}
-          <Button variant="light" className="mt-7" onClick={consult}>トレーナーに相談する</Button>
+          <p className="mt-5 font-serif text-[18px] leading-snug font-medium">相談のしかたを、お選びください。</p>
+          <MeetChoice value={form.meet} onChoose={consult} />
           <p className="mt-4 text-center text-[16px]">15分無料・入会不要・相談だけでもOK</p>
           {hero && <p className="mt-10 text-[13px] text-ivory/75">冒頭の写真はイメージです。</p>}
         </div>

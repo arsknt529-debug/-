@@ -4,6 +4,7 @@ import { ANY_TRAINER, bookingSettings as s, brandSettings, describeConcern, stor
 import { bookingMode, contactMethods, formatDate, dateRange, fromKey, getSlots, isOpen, toKey, WEEK } from '../services/booking.js'
 import { checkText } from '../services/safety.js'
 import { Button, DemoNote, En, PhoneContact, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { meetIcons } from '../components/MeetChoice.jsx'
 import { CafeScene, Photo } from '../components/Scenes.jsx'
 
 function Calendar({ value, onChange }) {
@@ -42,7 +43,8 @@ const Err = ({ id, children }) => children ? <p id={id} role="alert" className="
 
 export function validate(f) {
   const e = {}
-  if (!storeById(f.storeId)) e.store = '店舗を選んでください。'
+  if (!s.meets.some((m) => m.id === f.meet)) e.meet = '相談のしかたを選んでください。'
+  if (f.meet === 'store' && !storeById(f.storeId)) e.store = '店舗を選んでください。'
   if (!f.date) e.date = '日にちを選んでください。'
   else if (!isOpen(fromKey(f.date))) e.date = 'この日は選べなくなりました。別の日にちを選んでください。'
   if (!f.time) e.time = '時間を選んでください。'
@@ -53,7 +55,7 @@ export function validate(f) {
   if (!f.consent) e.consent = '個人情報の取り扱いをご確認のうえ、チェックを入れてください。'
   return e
 }
-const ORDER = ['store', 'date', 'time', 'name', 'contact', 'contactValue', 'consent']
+const ORDER = ['meet', 'store', 'date', 'time', 'name', 'contact', 'contactValue', 'consent']
 
 export default function Booking({ form, update, concernId, setConcernId, go }) {
   const [tried, setTried] = useState(false)
@@ -61,6 +63,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
   const errors = tried ? validate(form) : {}
   const concern = describeConcern(concernId, form.ownConcern)
   const trainer = trainerById(form.trainerId)
+  const meet = s.meets.find((m) => m.id === form.meet), online = form.meet === 'online'
   const elsewhere = form.storeId && trainer?.storeIds.length > 0 && !trainer.storeIds.includes(form.storeId)
   const method = contactMethods.find((c) => c.id === form.contact)
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -82,7 +85,7 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
         <En>FREE COUNSELING</En>
         <h1 tabIndex={-1} className="mt-2 text-[31px] leading-[1.5]">15分だけ、<br />あなたの健康のために。</h1>
         <p className="mt-5">健康について、誰かに相談できる場所がある。<br />そんな地域を、私たちは目指しています。</p>
-        <Button variant="line" arrow={false} className="mt-6" onClick={() => show(formRef.current)}>すぐに店舗と日時を選ぶ</Button>
+        <Button variant="line" arrow={false} className="mt-6" onClick={() => show(formRef.current)}>すぐに日時を選ぶ</Button>
         <PhoneContact className="mt-3" />
 
         <h2 className="mt-11 text-[21px]">15分間でできること</h2>
@@ -108,7 +111,22 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
       <form ref={formRef} noValidate onSubmit={(e) => { e.preventDefault(); next() }} className="wrap grid scroll-mt-28 gap-11 pt-12">
         {bookingMode === 'demo' && <DemoNote>この画面はデモです。実際の空き状況は反映されておらず、申し込みは送信されません。</DemoNote>}
 
-        <section id="f-store" className="scroll-mt-28">
+        <section id="f-meet" className="scroll-mt-28">
+          <H>相談のしかた</H>
+          <div role="group" aria-label="相談のしかた" className="mt-4 grid grid-cols-2 gap-2.5">
+            {s.meets.map((m) => {
+              const Icon = meetIcons[m.id]
+              return (
+                <button key={m.id} type="button" aria-pressed={form.meet === m.id} onClick={() => update({ meet: m.id })}
+                  className={`press flex min-h-[64px] items-center justify-center gap-2 rounded-2xl px-2 py-2 text-[17px] leading-snug tracking-normal ${form.meet === m.id ? 'bg-deep font-bold text-ivory' : 'bg-ivory shadow-soft hover:bg-white'}`}><Icon size={20} strokeWidth={1.5} className="shrink-0" aria-hidden />{m.label}</button>
+              )
+            })}
+          </div>
+          {meet?.note && <p role="status" className="mt-3 text-[16px] text-sub">{meet.note}</p>}
+          <Err>{errors.meet}</Err>
+        </section>
+
+        {form.meet === 'store' && <section id="f-store" className="enter scroll-mt-28">
           <H>ご希望の店舗</H>
           <p className="mt-1 text-[16px] text-sub">{storeBrand}の{stores.length}店舗から、通いやすい場所をお選びください。</p>
           <div role="group" aria-label="ご希望の店舗" className="mt-4 grid grid-cols-2 gap-2.5">
@@ -120,11 +138,11 @@ export default function Booking({ form, update, concernId, setConcernId, go }) {
           {storeById(form.storeId)?.address && <p className="mt-3 text-[16px] text-sub">所在地：{storeById(form.storeId).address}</p>}
           {elsewhere && <p role="status" className="mt-3 rounded-2xl bg-sand px-4 py-3 text-[16px]">{trainer.name}トレーナーの在籍は、{trainer.storeIds.map((id) => storeById(id).name).join('、')}です。この店舗では、担当が変わる場合があります。</p>}
           <Err>{errors.store}</Err>
-        </section>
+        </section>}
 
         <section id="f-date" className="scroll-mt-28">
           <H>ご希望の日にち</H>
-          <p className="mt-2 text-[16px] text-sub">{s.dateNote}</p>
+          <p className="mt-2 text-[16px] text-sub">{online ? s.dateNoteOnline : s.dateNote}</p>
           <div className="mt-4"><Calendar value={form.date} onChange={(date) => update({ date })} /></div>
           <Err>{errors.date}</Err>
         </section>

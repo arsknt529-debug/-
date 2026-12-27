@@ -57,6 +57,11 @@ export const contactSettings = {
 }
 
 export const bookingSettings = {
+  // 相談のしかた。1つ目が左側（目立つほう）に出ます
+  meets: [
+    { id: 'online', label: 'オンライン', place: 'オンライン', where: 'おうちから', word: 'オンライン', rest: 'で話す', lead: '移動なし。顔を見ながら、気軽に。', note: 'ご自宅などから、スマートフォンで参加できます。つなぎ方は、担当からの返信でご案内します。' },
+    { id: 'store', label: '店舗で会う', place: '店舗で会って相談', where: 'お近くの店舗で', word: '会って', rest: '話す', lead: `${stores.length}店舗から選べます。` },
+  ],
   // 'line'：公式LINEで申し込む（上の lineOfficialId が空ならメール）／ 'demo'：送信しない ／ 'url'：外部予約ページへ移動 ／ 'api'：apiEndpoint へ送信
   mode: 'line',
   // 申し込みのあと、お客様に伝えるメッセージ（公式LINEの応答メッセージにも同じ文を設定してください）
@@ -70,6 +75,7 @@ export const bookingSettings = {
   closedWeekdays: [], // 定休日（0=日 … 6=土）。不定休のため空
   closedDates: [], // 臨時のお休み（'2027-01-01' の形式で入れると選べなくなる）
   dateNote: '毎日受け付けています。店舗がお休みの日は、担当から別の日時をご案内します。',
+  dateNoteOnline: '毎日受け付けています。ご希望に沿えない日は、担当から別の日時をご案内します。',
   // 相談を始められる時間（7:00〜23:00・1時間ごと）
   slots: [
     { label: '朝', times: ['7:00', '8:00', '9:00'] },
@@ -99,7 +105,7 @@ export const bookingSettings = {
     ['相談料金', '0円'],
     ['所要時間', '約15分'],
     ['対象', '地域の皆さま・非会員の方も歓迎'],
-    ['場所', `${storeBrand} ${stores.length}店舗から選べます`],
+    ['場所', `オンライン、または${storeBrand}の${stores.length}店舗`],
     ['服装', '普段着でOK'],
     ['持ち物', '特になし'],
     ['入会', '不要'],
