@@ -18,6 +18,14 @@ export const TextButton = ({ children, className = '', ...rest }) => (
   <button type="button" className={`press min-h-12 px-2 text-[16px] text-deep underline decoration-deep/40 underline-offset-[6px] ${className}`} {...rest}>{children}</button>
 )
 
+// 見出しの中の1語だけを、大きく色を変えて組みます
+export const Accent = ({ text, word, color }) => {
+  const [before, after] = text.split(word)
+  return after === undefined ? text : <>{before}<span className={`text-[1.62em] leading-none tracking-[0.02em] ${color}`}>{word}</span>{after}</>
+}
+// 太い線と細い線を重ねた、見出しの飾り罫
+export const Rule = ({ className = '' }) => <span aria-hidden className={`block h-[6px] w-14 border-t-[3px] border-b border-current ${className}`} />
+
 const STEPS = ['お悩み', 'トレーナー', 'ご予約']
 export function TopBar({ step, onBack, onHome }) {
   return (

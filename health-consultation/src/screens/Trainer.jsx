@@ -1,6 +1,7 @@
 import { ANY_TRAINER, brandSettings, describeConcern, storeById, trainers } from '../data/index.js'
 import { track, EVENTS } from '../services/analytics.js'
-import { Button } from '../components/ui.jsx'
+import { Accent, Button, Rule } from '../components/ui.jsx'
+import { Guilloche } from '../components/Guilloche.jsx'
 import { Photo, PortraitFrame, TeamBackdrop } from '../components/Scenes.jsx'
 
 export default function Trainer({ form, update, go, concernId }) {
@@ -10,11 +11,19 @@ export default function Trainer({ form, update, go, concernId }) {
     <>
     <section className="relative overflow-hidden bg-[#33372a] text-ivory">
       <TeamBackdrop photo={brandSettings.photos.team} />
-      <div className="wrap relative pt-[205px] pb-10 md:pt-[37vw]">
-      <p lang="en" className="font-en text-[16px] font-semibold tracking-[0.16em]">MEET YOUR TRAINER</p>
-      <h1 tabIndex={-1} className="mt-2 text-[29px] leading-[1.5]">私たちが、<wbr />お話を伺います。</h1>
-      <p className="mt-5">健康のことを相談するとき、<br />どんな人が話を聞いてくれるのか。</p>
-      <p className="mt-4">少しでも安心していただけるように、<br />私たちのことをご紹介します。</p>
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Guilloche className="top-[215px] left-[38%] w-[540px] text-[#e3c08f] opacity-[0.22] [mask-image:linear-gradient(200deg,transparent_12%,#000_48%)] sm:left-[52%] md:top-[30vw] md:w-[52vw]" />
+      </div>
+      <div className="wrap relative pt-[205px] pb-12 md:pt-[37vw]">
+      <p lang="en" className="font-en text-[16px] font-semibold tracking-[0.16em] text-[#ecd0a6]">MEET YOUR TRAINER</p>
+      <Rule className="mt-3 text-[#e3c08f]" />
+      <h1 tabIndex={-1} className="mt-4 text-[clamp(25px,7.6vw,38px)] leading-[1.45] tracking-[0.04em] whitespace-nowrap">
+        <span className="block">私たちが、</span>
+        <span className="block"><Accent text="お話を伺います。" word="お話" color="text-[#ecd0a6]" /></span>
+      </h1>
+      {/* 問いかけは明朝で大きく、答えは細い罫線の下に分けて置く */}
+      <p className="mt-7 font-serif text-[clamp(18px,5.3vw,22px)] leading-[1.75] font-medium">健康のことを相談するとき、<br />どんな人が話を聞いてくれるのか。</p>
+      <p className="mt-6 border-t border-[#e3c08f]/45 pt-5">少しでも安心していただけるように、<br />私たちのことをご紹介します。</p>
       </div>
     </section>
     <div className="wrap">

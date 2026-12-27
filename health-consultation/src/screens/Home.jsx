@@ -4,7 +4,7 @@ import { brandSettings as b, categories, categoryById, describeConcern } from '.
 import { categoryIcons } from '../components/icons.js'
 import { photoUrl } from '../components/photos.js'
 import { checkText } from '../services/safety.js'
-import { Button, SafetyAlert, TextButton } from '../components/ui.jsx'
+import { Accent, Button, Rule, SafetyAlert, TextButton } from '../components/ui.jsx'
 import { Fuji } from '../components/Fuji.jsx'
 import { Guilloche } from '../components/Guilloche.jsx'
 import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
@@ -12,14 +12,6 @@ import { Photo, RoomScene, TeamBackdrop } from '../components/Scenes.jsx'
 const CategoryIcon = ({ name, ...rest }) => { const Icon = categoryIcons[name]; return <Icon strokeWidth={1.1} aria-hidden {...rest} /> }
 
 const hero = b.photos.hero.src && photoUrl(b.photos.hero.src)
-
-// 見出しの中の1語だけを、大きく色を変えて組みます
-const Accent = ({ text, word, color }) => {
-  const [before, after] = text.split(word)
-  return after === undefined ? text : <>{before}<span className={`text-[1.62em] leading-none tracking-[0.02em] ${color}`}>{word}</span>{after}</>
-}
-// 太い線と細い線を重ねた、見出しの飾り罫
-const Rule = ({ className = '' }) => <span aria-hidden className={`block h-[6px] w-14 border-t-[3px] border-b border-current ${className}`} />
 
 // 画面に入ったときに、静かに現れるようにします（動きは index.css の .reveal）
 function useReveal() {
