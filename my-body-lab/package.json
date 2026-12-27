@@ -1,0 +1,24 @@
+{
+  "name": "my-body-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "XCOUNT FITNESS MY BODY LAB（内部試作）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "node scripts/build.mjs && node --test tests/e2e/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "typescript": "6.0.3"
+  }
+}

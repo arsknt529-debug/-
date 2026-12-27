@@ -20,3 +20,13 @@ cd xcount-fitness
 pip install -r requirements.txt
 python3 app.py
 ```
+
+# MY BODY LAB(内部試作)
+
+お客様向けの健康セルフチェックアプリ(PWA)。詳細は [`my-body-lab/README.md`](my-body-lab/README.md) を参照。
+
+```bash
+cd my-body-lab
+npm ci
+npm start
+```
