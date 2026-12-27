@@ -188,3 +188,4 @@ img.gone{visibility:hidden}
 @media(max-width:700px){.brand b{font-size:1.16rem}}
 @media(max-width:360px){.brand b{font-size:.98rem;letter-spacing:0}.brand .rule{width:110px}}
 .brand b{letter-spacing:.03em}@media(max-width:700px){.brand b{font-size:1.08rem}}@media(max-width:360px){.brand b{font-size:.88rem;letter-spacing:0}}
+@media(min-width:701px){.hero .veil::after{content:"";position:absolute;inset:0;background:linear-gradient(#eee3d5e6,#eee3d580 90px,transparent 190px),linear-gradient(90deg,#eee3d5 18%,#eee3d5b3 32%,transparent 46%)}.back .hero .veil::after{background:linear-gradient(#eee3d5e6,#eee3d580 90px,transparent 170px)}}
