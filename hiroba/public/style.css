@@ -21,7 +21,7 @@ nav{display:flex;gap:26px;margin:0 auto}nav a{text-decoration:none;font-weight:7
 #preview{background:var(--ink);color:#fff;padding:8px max(5vw,16px);font-size:.9rem;text-align:center}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;background:var(--vio);color:#fff}
 .hero h1{writing-mode:vertical-rl;letter-spacing:.14em;line-height:1.75;padding:clamp(32px,5vw,64px) clamp(24px,5vw,76px) 32px max(5vw,16px);white-space:nowrap}
-.hero>img{width:100%;height:clamp(420px,52vw,640px);object-fit:cover;object-position:50% 40%}
+.hero picture{display:contents}.hero source{display:none}#calm{white-space:nowrap}.hero img{width:100%;height:clamp(420px,52vw,640px);object-fit:cover;object-position:50% 43%}
 .hero>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 48px;align-items:center;padding:28px max(5vw,16px) 36px}.hero>div>p{grid-column:1}.acts{grid-area:1/2/3/3}
 .lead{max-width:30em}.acts{display:flex;flex-wrap:wrap;gap:12px}
 .today{background:var(--pink);color:#fff;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px 48px;align-items:center;padding:36px max(5vw,16px)}
@@ -72,7 +72,7 @@ dialog{width:min(94vw,520px);border:0;border-radius:3px;padding:28px;color:var(-
 .x{position:absolute;top:14px;right:14px;width:44px;font-size:1.6rem;line-height:1}
 @media(max-width:1000px){nav{display:none}#calm{margin-left:auto}#roomlist{grid-template-columns:repeat(6,minmax(0,1fr))}#roomlist button{grid-column:span 2}#roomlist button:nth-child(n+4){grid-column:span 3}#roomlist button:nth-child(n+4) img{aspect-ratio:2/1}.feed,.today{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.top{gap:8px;padding-block:8px}.top .btn{display:none}.logo img{width:36px;height:auto;margin-right:4px}
-.hero,.coach,.trial,.foot{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:auto minmax(0,1fr)!important}.hero h1{font-size:1.9rem;line-height:1.6;padding:28px 12px 16px 16px}.hero>img{height:62vh;max-height:520px;object-position:24% 50%}.hero>div{grid-template-columns:minmax(0,1fr);padding:22px 16px 32px}.acts{grid-area:auto;margin-top:16px}.acts .btn{flex:1 1 100%}
+.hero,.coach,.trial,.foot{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:auto minmax(0,1fr)!important}.hero h1{font-size:1.9rem;line-height:1.6;padding:28px 12px 16px 16px}.hero img{height:62vh;max-height:520px;object-position:50% 80%}.hero>div{grid-template-columns:minmax(0,1fr);padding:22px 16px 32px}.acts{grid-area:auto;margin-top:16px}.acts .btn{flex:1 1 100%}
 #moods{gap:6px}#moods button{font-size:.82rem}#moods svg{width:34px;height:34px}
 #roomlist{grid-template-columns:minmax(0,1fr)}#roomlist button,#roomlist button:nth-child(n+4){grid-column:auto;flex-direction:row;align-items:center}#roomlist img,#roomlist button:nth-child(n+4) img{width:112px;height:104px;aspect-ratio:auto;flex:none}
 .gymhead{display:block}.arrows{display:none}.foot{padding-bottom:110px}
