@@ -1,4 +1,4 @@
-// エイトカの広場: 掲示板API・体験申込・写真・管理画面 (Cloudflare Workers + D1 + KV)
+// 8countコミュニティ: 掲示板API・体験申込・写真・管理画面 (Cloudflare Workers + D1 + KV)
 import { adminPage } from './admin.js';
 
 const HIROBA = [1, 2, 3, 4, 5, 6, 7, 8]; // 8つの広場(app.js の H と同じ番号)

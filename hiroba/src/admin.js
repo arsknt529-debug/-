@@ -19,9 +19,9 @@ document.getElementById('up').onchange = async e => {
 };`;
 
 export function adminPage({ trials, posts, joins, photos }) {
-  const html = `<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>エイトカの広場 管理</title>
+  const html = `<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8countコミュニティ 管理</title>
 <style>body{font:16px/1.7 "Hiragino Mincho ProN","Yu Mincho",serif;margin:24px auto;padding:0 16px;max-width:960px;color:#211916}h1,h2{color:#306cb2}h2{margin-top:44px}.i{border-top:1px solid #ddd8d5;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}.off{opacity:.5}button{font:inherit;min-height:44px;padding:0 16px;margin:6px 8px 0 0;border:1px solid #306cb2;background:#fff;color:#306cb2;cursor:pointer}</style>
-<h1>エイトカの広場 管理</h1><h2>体験・見学の申し込み</h2>
+<h1>8countコミュニティ 管理</h1><h2>体験・見学の申し込み</h2>
 ${trials.map(t => `<div class="i ${t.done ? 'off' : ''}"><b>${esc(t.name)}</b>　${esc(t.contact)}　${esc(t.store)}　対象：${esc(t.who)}　${when(t.stamp)}
 ${esc(t.note)}
 <button data-a="done" data-id="${t.id}">${t.done ? '未対応に戻す' : '対応済みにする'}</button><button data-a="drop" data-id="${t.id}">削除</button></div>`).join('') || '<p>まだありません。</p>'}

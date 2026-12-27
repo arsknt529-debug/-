@@ -1,4 +1,4 @@
-// エイトカの広場 のために描いた線画。どの線も pathLength=1 で、画面に入ると手で描くように伸びます
+// 8countコミュニティ のために描いた線画。どの線も pathLength=1 で、画面に入ると手で描くように伸びます
 const L = (...d) => d.map(x => `<path pathLength="1" d="${x}"/>`).join('');
 const C = (x, y, r) => `<circle pathLength="1" cx="${x}" cy="${y}" r="${r}"/>`;
 const petals = (x, y, n, s) => Array.from({ length: n }, (_, i) => `<g transform="translate(${x} ${y}) rotate(${i * 360 / n + 8}) scale(${s})">${L('M0-7C-19-20-15-46 1-47C17-45 18-21 0-7')}</g>`).join('') + C(x, y, 6 * s);
