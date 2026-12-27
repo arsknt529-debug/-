@@ -1,8 +1,9 @@
-// 8COUNT ひろば: 掲示板API・体験申込・写真・管理画面 (Cloudflare Workers + D1 + KV)
+// エイトカの広場: 掲示板API・体験申込・写真・管理画面 (Cloudflare Workers + D1 + KV)
 import { adminPage } from './admin.js';
 
-const SAMPLES = ['s1', 's2', 's3', 's4', 's5'];
-const EVENTS = ['e1', 'e2', 'e3'];
+const HIROBA = [1, 2, 3, 4, 5, 6, 7, 8]; // 8つの広場(app.js の H と同じ番号)
+const SAMPLES = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
+const JOINABLE = ['e1', 'e2', 'e3', ...HIROBA.map(n => 'r' + n)]; // e=集まり r=広場
 export const PHOTOS = ['smile', 'group', 'talk', 'together', 'coach', 'care', 'trainer', 'r-roller', 'r-ball', 'r-balls', 'r-shelf', 'r-plant'];
 const HIDE_AT = 3; // 別々の参加者からこの件数の報告で自動非表示
 const ITEM = 'id, kind, parent, name, body, topic, owner, stamp';
@@ -90,15 +91,15 @@ async function write(req, db, vid) {
 
   const found = parent && await db.prepare('SELECT kind FROM items WHERE id=? AND hidden=0').bind(parent).first();
   const target = found ? found.kind : SAMPLES.includes(parent) ? 'post' : '';
-  const topic = [1, 2, 3, 4, 5].includes(d.topic) ? d.topic : null;
+  const topic = HIROBA.includes(d.topic) ? d.topic : null;
   const talk = kind === 'post' || kind === 'reply';
   const name = talk ? text(d, 'name', 16) : '', body = talk ? text(d, 'body', 500) : '';
   const ok = {
     post: () => name && body && topic && !parent,
     reply: () => name && body && topic && target === 'post',
     heart: () => target === 'post',
-    join: () => EVENTS.includes(parent),
-    mood: () => parent === today() && topic,
+    join: () => JOINABLE.includes(parent),
+    mood: () => parent === today() && topic && topic <= 5,
     report: () => ['post', 'reply'].includes(target) && !SAMPLES.includes(parent),
   };
   if (!Object.hasOwn(ok, kind) || !ok[kind]()) return bad();

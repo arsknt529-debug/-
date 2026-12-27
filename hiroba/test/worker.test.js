@@ -110,3 +110,12 @@ test('写真は管理者だけが、決まった名前のJPEGを入れられる'
   assert.equal(res.headers.get('content-type'), 'image/jpeg');
   assert.equal((await res.arrayBuffer()).byteLength, 1000);
 });
+
+test('8つの広場に参加でき、投稿と報告もできる', async () => {
+  const a = await visitor();
+  assert.equal(await a.send({ kind: 'join', parent: 'r8' }), 200);
+  assert.equal(await a.send({ kind: 'join', parent: 'r9' }), 400);
+  assert.equal(await a.send({ ...post, topic: 8 }), 200);
+  assert.equal(await a.send({ kind: 'heart', parent: 's9' }), 200);
+  assert.equal((await a.list()).find(x => x.kind === 'join').parent, 'r8');
+});

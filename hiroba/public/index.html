@@ -3,66 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8COUNT ひろば</title>
-<meta name="claude:search" content="8COUNT ひろばは、静岡県東部の健康と暮らしのコミュニティサイトです。今日の調子をワンタップで伝え、話題の部屋で投稿・共感・返信をし、地域の集まりやジム体験に申し込みます。ジムの写真とロゴの青・緑・ピンク・黒の4色、明朝体と縦書きの見出しが特徴の掲示板、ランディングページです。">
-<meta name="description" content="静岡県東部で、健康と暮らしを語り合うエイトカウントのコミュニティ。読むだけでも、ワンタップでも参加できます。">
+<title>エイトカの広場</title>
+<meta name="claude:search" content="エイトカの広場（8COUNT COMMUNITY）は、静岡県東部の健康と暮らしのコミュニティです。はじめの一歩、ママ、歩こう・走ろう、筋トレ、食と健康、からだを整える、60代から、ご近所交流の8つの広場に参加し、投稿・共感・返信、今日の調子の記録、地域の集まりやジム体験の申し込みができます。写真と明朝体、オリーブ色と生成りの、雑誌のような掲示板です。">
+<meta name="theme-color" content="#F3EEE5">
+<meta name="description" content="静岡県東部で、健康と暮らしを語り合う8COUNTのコミュニティ。読むだけでも、ワンタップでも参加できます。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-mode="live">
+<body data-mode="site">
+<p id="note" hidden></p>
 <header class="top">
-  <a class="logo" href="#top"><img src="logo.svg" alt="" width="36" height="36">8COUNT ひろば</a>
-  <nav aria-label="メイン">
-    <a href="#rooms">話題の部屋</a><a href="#voices">みんなの声</a><a href="#meet">集まり</a><a href="#gym">ジム</a>
-  </nav>
-  <button id="calm" class="plain" aria-pressed="false">文字を大きく</button>
-  <button class="btn" data-post>投稿する</button>
+  <a class="brand" href="#top"><small>8COUNT COMMUNITY</small><b>エイトカの広場</b><i class="rule"></i></a>
+  <nav aria-label="メイン"><a href="#hirobas">広場をさがす</a><a href="#voices">みんなの声</a><a href="#meet">集まり</a><a href="#gym">ジム</a><button data-me>わたし</button></nav>
+  <button id="calm" class="pill" aria-pressed="false">文字を大きく</button>
 </header>
-<p id="preview" hidden>プレビュー表示です。投稿や申し込みは試せますが、送信も保存もされません。</p>
 
-<main id="top">
-<section class="hero">
-  <h1>健やかな毎日を、<br>いっしょに。</h1>
-  <picture><source media="(max-width:680px)" srcset="hero-sp.svg" width="600" height="1080"><img src="hero.svg" alt="富士山と茶畑を背に、子どもから年配の方まで6人が笑顔で一緒に体を伸ばしているイラスト" width="1600" height="1080"></picture>
-  <div>
-    <p>静岡県東部の健康コミュニティ</p>
-    <p class="lead">運動が得意でなくても、話すのが苦手でも大丈夫。読むだけ、押すだけから、あなたのペースで参加できます。</p>
-    <div class="acts"><a class="btn inv" href="#today">ワンタップで参加する</a><a class="btn line" href="#trial">ジムを体験する</a></div>
+<main id="home">
+<div id="top"></div>
+<section class="hero" id="hero">
+  <img class="shot" src="img/hero.jpg" alt="カフェのような明るい部屋で、世代のちがう人たちがお茶を手に話している様子（イメージ）">
+  <div class="veil"></div>
+  <svg class="guil" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+  <div class="say">
+    <h1><span class="l1">この街に、</span><span class="l2">もうひとつの</span><span class="l3"><em>居場所</em><i>を。</i></span></h1>
+    <p class="sub"><span>ひとりで頑張っていた毎日に、</span><span>仲間ができる。</span></p>
+    <p class="more">年齢も、目標も、歩幅もそれぞれ。<br>それでも、誰かと一緒なら、<br class="sp">毎日はもう少し楽しくなる。</p>
+  </div>
+</section>
+
+<section class="welcome" id="welcome" hidden></section>
+
+<section class="gate">
+  <div class="wrap">
+    <a class="big-cta" id="cta" href="#hirobas"><span><b>あなたの広場を見つける</b>気になる場所を、のぞいてみよう。</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i></a>
+    <div class="ways reveal">
+      <p class="h">読むだけでも、<br>押すだけでも。<em>あなた</em>の歩幅で。</p>
+      <p>名前も、会員登録もいりません。気になる広場をのぞいて、「わかる」と思ったら押してみる。話したくなったら、ひとことだけ。それで、もう仲間です。</p>
+    </div>
+  </div>
+  <svg id="fuji" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="find" id="hirobas">
+  <div id="find8" class="big8"></div>
+  <div class="wrap">
+    <div class="head reveal"><i class="rule"></i><p class="en">Find your community</p><h2><span>あなたの、</span><span class="xl"><em>居場所</em>を</span><span>見つけよう。</span></h2><p>同じ想いを持つ仲間が、<br class="sp">この街のどこかにいます。</p></div>
+    <div class="cards" id="cards"></div>
   </div>
 </section>
 
 <section class="today" id="today">
-  <div><h2>今日のからだ、どんな感じ？</h2><p id="moodmsg" role="status">近いものをひとつ押すだけ。名前も文章もいりません。</p></div>
-  <div id="moods"></div>
-</section>
-
-<section class="band" id="rooms">
-  <h2>話題の部屋</h2>
-  <p>気になる部屋をのぞいてみてください。</p>
-  <div id="roomlist"></div>
-</section>
-
-<section class="band feed" id="voices">
-  <div>
-    <h2 id="feedtitle">みんなの声</h2>
-    <div class="chips" id="chips"></div>
-    <button class="ask" data-post>最近の小さな変化を、ひとこと話してみませんか？</button>
-    <p id="err" role="alert"></p>
-    <div id="posts"></div>
+  <div class="wrap reveal">
+    <div><i class="rule"></i><h2><span>今日の<em>からだ</em>、</span><span>どんな感じ？</span></h2><p id="moodmsg" role="status">近いものを、ひとつ押すだけ。</p></div>
+    <div id="moods"></div>
   </div>
-  <aside id="meet">
-    <h2>地域の集まり</h2>
-    <p>企画中です。行ってみたい数が、開催を決める参考になります。</p>
-    <div id="events"></div>
-  </aside>
+</section>
+
+<section class="voices" id="voices">
+  <div class="wrap">
+    <div class="talk">
+      <div class="reveal"><i class="rule"></i><h2 id="feedtitle">みんなの<em>声</em></h2></div>
+      <label class="seek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ことばや #話題 でさがす" aria-label="投稿をさがす"></label>
+      <div class="chips" id="chips"></div>
+      <p id="err" role="alert"></p>
+      <div id="posts"></div>
+      <button class="btn line" id="moreposts" hidden>もっと読む</button>
+    </div>
+    <aside id="meet">
+      <div class="reveal"><i class="rule"></i><h2>街で、<em>会う</em>。</h2><p>企画中の集まりです。「行ってみたい」の数が、開催を決める参考になります。</p></div>
+      <div id="events"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="count" id="count">
+  <div class="wrap">
+    <div class="reveal"><i class="rule"></i><h2><span>座ったまま、</span><span class="xl"><em>8つ</em>数えよう。</span></h2><p>みんなで同じ24秒の、小さな体操。痛みやめまいがあるときは、見るだけにしてください。</p>
+      <p id="move" aria-live="polite">準備ができたら、下のボタンを。</p><button class="btn ivory" id="go">いっしょに8つ数える</button></div>
+    <svg id="track" viewBox="-250 -140 500 280" aria-hidden="true"></svg>
+  </div>
 </section>
 
 <section class="gym" id="gym">
-  <div class="gymhead">
-    <div><h2>画面の外でも、会えます。</h2><p>ひろばを運営する8COUNTは、静岡県東部のパーソナルジム「Xcount Fitness」も営んでいます。ここにあるのは、いつものジムの風景です。</p></div>
-    <div class="arrows"><button id="prev" aria-label="前の写真">←</button><button id="next" aria-label="次の写真">→</button></div>
+  <div class="gymhead wrap">
+    <div class="reveal"><i class="rule"></i><h2><span>画面の外でも、</span><span class="xl"><em>会え</em>ます。</span></h2><p>広場を運営する8COUNTは、静岡県東部のパーソナルジム「Xcount Fitness」も営んでいます。ここにあるのは、いつものジムの風景です。</p></div>
+    <div class="arrows"><button id="prev" aria-label="前の写真"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><button id="next" aria-label="次の写真"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
   </div>
   <div class="reel" id="reel" tabindex="0" aria-label="ジムの写真">
     <figure><img src="photos/smile.jpg" alt="トレーニング器具を頭上に持ち上げて笑う参加者とトレーナー" loading="lazy"><figcaption>持ち上げたら、笑っていた。</figcaption></figure>
@@ -75,21 +102,19 @@
 </section>
 
 <section class="coach">
+  <svg class="guil" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
   <img src="photos/trainer.jpg" alt="Xcountのネオンサインの前で腕を組むトレーナー" loading="lazy">
-  <blockquote>
-    <p>身体を動かせること。<br>行きたい場所へ行けること。<br>大切な人と、同じ時間を楽しめること。</p>
-    <footer>伏見店トレーナーのごあいさつより</footer>
-  </blockquote>
+  <blockquote><i class="rule"></i><p>身体を動かせること。<br>行きたい場所へ行けること。<br>大切な人と、同じ時間を<br class="sp">楽しめること。</p><footer>伏見店トレーナーのごあいさつより</footer></blockquote>
 </section>
 
-<section class="trial" id="trial">
+<section class="trial wrap" id="trial">
   <div>
-    <h2>まずは、見に来るだけでも。</h2>
-    <p>体験や見学のご希望をお送りください。担当者から折り返しご連絡し、日時を決めます。</p>
+    <div class="reveal"><i class="rule"></i><h2><span>まずは、</span><span><em>見に来る</em>だけでも。</span></h2><p>体験や見学のご希望をお送りください。担当者から折り返しご連絡し、日時を決めます。</p></div>
     <ol><li><b>送る</b>このフォームから希望を送信</li><li><b>話す</b>担当者と日時や不安な点を相談</li><li><b>来る</b>動きやすい服装でお店へ</li></ol>
     <details><summary>運動が苦手でも大丈夫ですか？</summary><p>はい。今の体力や気になることをうかがってから、内容を決めます。</p></details>
     <details><summary>大きな音や初めての場所が苦手です</summary><p>「伝えておきたいこと」に書いてください。ご来店の前に、対応できることをご相談します。</p></details>
     <details><summary>治療中・通院中でも参加できますか？</summary><p>先に主治医へご相談ください。ジムやひろばは、医療や療育に代わるものではありません。</p></details>
+  <p class="soudan">からだの悩みを先に相談したい方は<a href="https://claude.ai/artifact/TdqapZqC6VEjNSzHmcqs7y" target="_blank" rel="noreferrer">健康の相談窓口をひらく<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
   </div>
   <form id="trialform">
     <label for="t-who">どなたの体験ですか</label>
@@ -104,21 +129,26 @@
     <textarea id="t-note" name="note" maxlength="500" placeholder="ご都合のよい曜日や、不安なことなど"></textarea>
     <label class="check" for="t-ok"><input type="checkbox" id="t-ok" required>体験のご連絡に使うことに同意します</label>
     <p class="fine">いただいた情報は、株式会社8countが体験・見学のご連絡のためだけに使います。</p>
-    <button class="btn">体験・見学を申し込む</button>
+    <button class="btn">体験・見学を申し込む<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
     <p id="trialmsg" role="status"></p>
   </form>
 </section>
 </main>
 
-<footer class="foot">
-  <div><b>8COUNT ひろば</b><p>運営　株式会社8count（静岡県駿東郡清水町）</p></div>
-  <div><b>ひろばの約束</b><p>ちがいを否定しない。診断や病名をたずねない。本名・連絡先・詳しい病歴は書かない。困った投稿は「報告」から知らせてください。</p></div>
-  <button id="mine" class="plain">自分の投稿を見る</button>
-</footer>
+<main id="room" hidden></main>
 
-<div class="dock"><button class="btn" data-post>投稿する</button><a class="btn dark" href="#trial">ジムを体験</a></div>
+<footer class="foot"><div class="wrap">
+  <div id="foot8"></div>
+  <div><b>広場の約束</b><p>ちがいを否定しない。診断や病名をたずねない。本名・連絡先・詳しい病歴は書かない。勧誘や宣伝はしない。困った投稿は「報告」から知らせてください。</p><p id="privacy"></p></div>
+  <div><b>ひとりで抱えないで</b><p>とてもつらいときは、返信を待たずにお電話ください。</p><p><a href="tel:0570064556">0570-064-556</a> こころの健康相談統一ダイヤル<br><a href="tel:119">119</a> 緊急のとき（救急車）</p></div>
+  <div><b>株式会社8count</b><p>〒411-0911 静岡県駿東郡清水町久米田59-1<br>ヨーロピアンいづみ101号室<br><a href="tel:08067627829">080-6762-7829</a></p><p class="fine">冒頭と、筋トレ広場を除く各広場の写真は、画像生成でつくったイメージです。実在の人物ではありません。</p></div>
+</div></footer>
+
+<nav class="dock" aria-label="メニュー"><a href="#hirobas" id="dockhome"></a><a href="#voices"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z"/><path d="M8 8.500h8M8 12h5"/></svg>声</a><button class="say1" data-post><svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.400 3.600a2 2 0 0 1 3 3L7.400 18.600 3.500 20l1.300-3.900z"/></svg>ひとこと話す</button><button data-me><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 21c.7-4.500 3.600-6.500 7.500-6.500s6.800 2 7.500 6.500"/></svg>わたし</button></nav>
 
 <dialog id="dlg" aria-labelledby="dlgtitle"><button class="x" id="close" aria-label="閉じる">×</button><div id="dlgbody"></div></dialog>
+<script src="art.js"></script>
 <script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
