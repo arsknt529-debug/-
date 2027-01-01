@@ -58,7 +58,7 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
       <header>
         <div className="relative overflow-hidden" style={{ background: b.photos.hero.wall }}>
           <div className={`absolute inset-0 ${intro('hero-text')}`} style={{ animationDelay: '0.8s', animationDuration: '4s' }}>
-            <Guilloche className="text-[#8d573b] top-[-1.5rem] left-[43%] w-[108vw] opacity-45 [mask-image:linear-gradient(90deg,transparent_2%,#000_38%)] sm:left-[50%] sm:w-[68vw] lg:top-[-3vw] lg:left-[-8vw] lg:z-1 lg:w-[42vw] lg:opacity-40 lg:[mask-image:linear-gradient(90deg,#000_55%,transparent_96%)]" />
+            <Guilloche className="text-[#8d573b] top-[-1.5rem] left-[43%] w-[108vw] opacity-45 [mask-image:linear-gradient(90deg,transparent_2%,#000_38%)] sm:left-[50%] sm:w-[68vw] lg:top-[-3vw] lg:left-[-8vw] lg:z-1 lg:w-[42vw] mix-blend-multiply lg:opacity-40 lg:[mask-image:linear-gradient(90deg,#000_55%,transparent_96%)]" />
           </div>
           <div className="relative z-1 mx-auto max-w-[42rem] px-7 pt-[calc(3.25rem+env(safe-area-inset-top))] pb-6 lg:absolute lg:top-[7vw] lg:left-[4vw] lg:p-0">
             <p className={`${intro('hero-text')} font-serif text-[17px] leading-snug font-semibold tracking-[0.16em] text-deep lg:text-[max(17px,1.5vw)]`} style={{ animationDelay: '1.6s' }}>{b.service}<Rule className="mt-4 lg:mt-[1.4vw]" /></p>
@@ -68,10 +68,12 @@ export default function Home({ route, back, form, update, concernId, chooseCateg
           </div>
           <div className="relative overflow-hidden">
             {hero
-              ? <img src={hero} alt={b.photos.hero.alt} className={`${intro('hero-drift')} block h-[86vw] w-full object-cover object-[88%_50%] [mask-image:linear-gradient(transparent,#000_16%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_20%] lg:[mask-image:none]`} />
+              ? <img src={hero} alt={b.photos.hero.alt} className={`${intro('hero-drift')} block h-[86vw] w-full object-cover object-[90%_50%] [mask-image:linear-gradient(transparent,#000_24%)] sm:h-[56vw] lg:h-[46vw] lg:object-[50%_38%] lg:[mask-image:none]`} />
               : <Photo fallback={RoomScene} className="h-[86vw] sm:h-[56vw] lg:h-[46vw]" />}
             {/* PCでは見出しの後ろを壁の色になじませて、文字を読みやすくする */}
-            <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[44%] lg:block" style={{ background: `linear-gradient(90deg, ${b.photos.hero.wall} 45%, transparent)` }} />
+            <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[36%] lg:block" style={{ background: `linear-gradient(90deg, ${b.photos.hero.wall} 20%, transparent)` }} />
+            {/* 下端を深緑に沈めて、写真に重なる案内バナーへつなぐ */}
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[34%] bg-linear-to-t from-[#33372a]/55 to-transparent" />
           </div>
           {/* 右上の無料相談。相談のしかたを選ぶ欄へ */}
           <button type="button" onClick={() => show(talk.current)} style={{ animationDelay: '1.6s' }}
